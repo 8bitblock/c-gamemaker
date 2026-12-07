@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <AssemblyName>YomiMakerClient</AssemblyName>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../../../src/TrainerStudio.Core/TrainerStudio.Core.csproj" Private="false" />
+    <Compile Include="../Portable/NetworkActionFrame.cs" Link="NetworkActionFrame.cs" />
+    <Compile Include="../Portable/CombatFrame.cs" Link="CombatFrame.cs" />
+    <EmbeddedResource Include="../../../src/TrainerStudio.MakerHost/Discovery/HustleNetworkMethods.json" LogicalName="HustleNetworkMethods.json" />
+  </ItemGroup>
+  <Target Name="EmitHustleRpcFacade" Inputs="$(MSBuildProjectDirectory)/generate-rpcs.cjs;$(MSBuildProjectDirectory)/../../../src/TrainerStudio.MakerHost/Discovery/HustleNetworkMethods.json" Outputs="$(IntermediateOutputPath)HustleNetwork.g.cs">
+    <Exec Command="node &quot;$(MSBuildProjectDirectory)/generate-rpcs.cjs&quot; &quot;$(MSBuildProjectDirectory)/../../../src/TrainerStudio.MakerHost/Discovery/HustleNetworkMethods.json&quot; &quot;$(IntermediateOutputPath)HustleNetwork.g.cs&quot;" />
+  </Target>
+  <Target Name="IncludeHustleRpcFacade" BeforeTargets="CoreCompile" DependsOnTargets="EmitHustleRpcFacade">
+    <ItemGroup>
+      <Compile Include="$(IntermediateOutputPath)HustleNetwork.g.cs" />
+    </ItemGroup>
+  </Target>
+</Project>

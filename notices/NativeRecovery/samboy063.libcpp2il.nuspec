@@ -1,0 +1,37 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<package xmlns="http://schemas.microsoft.com/packaging/2013/05/nuspec.xsd">
+  <metadata>
+    <id>Samboy063.LibCpp2IL</id>
+    <version>2022.1.0-pre-release.21</version>
+    <title>LibCpp2IL</title>
+    <authors>Samboy063</authors>
+    <license type="expression">MIT</license>
+    <licenseUrl>https://licenses.nuget.org/MIT</licenseUrl>
+    <description>Library for interacting with IL2CPP metadata and binaries</description>
+    <copyright>Copyright © Samboy063 2019-2023</copyright>
+    <repository type="git" url="https://github.com/SamboyCoding/Cpp2IL.git" branch="refs/heads/development" commit="58fc404ac503f4e512055cafc48c03088fc6e224" />
+    <dependencies>
+      <group targetFramework="net6.0">
+        <dependency id="Samboy063.WasmDisassembler" version="2022.1.0-pre-release.21" exclude="Build,Analyzers" />
+        <dependency id="AssetRipper.Primitives" version="3.2.0" exclude="Build,Analyzers" />
+      </group>
+      <group targetFramework="net7.0">
+        <dependency id="Samboy063.WasmDisassembler" version="2022.1.0-pre-release.21" exclude="Build,Analyzers" />
+        <dependency id="AssetRipper.Primitives" version="3.2.0" exclude="Build,Analyzers" />
+      </group>
+      <group targetFramework="net8.0">
+        <dependency id="Samboy063.WasmDisassembler" version="2022.1.0-pre-release.21" exclude="Build,Analyzers" />
+        <dependency id="AssetRipper.Primitives" version="3.2.0" exclude="Build,Analyzers" />
+      </group>
+      <group targetFramework="net9.0">
+        <dependency id="Samboy063.WasmDisassembler" version="2022.1.0-pre-release.21" exclude="Build,Analyzers" />
+        <dependency id="AssetRipper.Primitives" version="3.2.0" exclude="Build,Analyzers" />
+      </group>
+      <group targetFramework=".NETStandard2.0">
+        <dependency id="Samboy063.WasmDisassembler" version="2022.1.0-pre-release.21" exclude="Build,Analyzers" />
+        <dependency id="AssetRipper.Primitives" version="3.2.0" exclude="Build,Analyzers" />
+        <dependency id="System.Memory" version="4.6.3" exclude="Build,Analyzers" />
+      </group>
+    </dependencies>
+  </metadata>
+</package>

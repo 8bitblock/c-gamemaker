@@ -1,0 +1,184 @@
+{
+  "artifact": "B:/SteamLibrary/steamapps/common/Barotrauma/Barotrauma.dll",
+  "assembly_version": "1.13.4.0",
+  "sha256": "bf61bb1b1e0c4b225924ac4cbf023091457acfb2802e1c32b9e022b5c023a756",
+  "mvid": "734834fe-76bf-4d8f-8e20-14bc5dda6e1d",
+  "evidence_id": "ev_4cbd3cacca7ce5a690927f71619e74d8811b133adcd9c3214b7418f4850dc410",
+  "fields": [
+    {
+      "type": "Barotrauma.Character",
+      "name": "controlled",
+      "token": "0x04000283",
+      "field_type": "class:144",
+      "flags": 17
+    },
+    {
+      "type": "Barotrauma.Character",
+      "name": "info",
+      "token": "0x040002cf",
+      "field_type": "class:152",
+      "flags": 1
+    },
+    {
+      "type": "Barotrauma.Character",
+      "name": "<CharacterHealth>k__BackingField",
+      "token": "0x040002e7",
+      "field_type": "class:164",
+      "flags": 1
+    },
+    {
+      "type": "Barotrauma.Character",
+      "name": "GodMode",
+      "token": "0x040002f5",
+      "field_type": "bool",
+      "flags": 6
+    },
+    {
+      "type": "Barotrauma.CharacterInfo",
+      "name": "Name",
+      "token": "0x04000356",
+      "field_type": "string",
+      "flags": 6
+    },
+    {
+      "type": "Barotrauma.CharacterHealth",
+      "name": "Unkillable",
+      "token": "0x040003de",
+      "field_type": "bool",
+      "flags": 6
+    },
+    {
+      "type": "Barotrauma.CharacterHealth",
+      "name": "oxygenLowAffliction",
+      "token": "0x040003e3",
+      "field_type": "class:1784",
+      "flags": 1
+    },
+    {
+      "type": "Barotrauma.DebugConsole",
+      "name": "CheatsEnabled",
+      "token": "0x0400050d",
+      "field_type": "bool",
+      "flags": 22
+    },
+    {
+      "type": "Barotrauma.GameMain",
+      "name": "gameSession",
+      "token": "0x040006e8",
+      "field_type": "class:424",
+      "flags": 17
+    },
+    {
+      "type": "Barotrauma.GameMain",
+      "name": "Client",
+      "token": "0x040006fc",
+      "field_type": "class:4296",
+      "flags": 22
+    },
+    {
+      "type": "Barotrauma.CampaignMode",
+      "name": "CheatsEnabled",
+      "token": "0x04000793",
+      "field_type": "bool",
+      "flags": 6
+    },
+    {
+      "type": "Barotrauma.GameSession",
+      "name": "GameMode",
+      "token": "0x040007d5",
+      "field_type": "class:400",
+      "flags": 6
+    },
+    {
+      "type": "Barotrauma.AchievementManager",
+      "name": "CheatsEnabled",
+      "token": "0x04001605",
+      "field_type": "bool",
+      "flags": 22
+    },
+    {
+      "type": "Barotrauma.Affliction",
+      "name": "activeEffectDirty",
+      "token": "0x040019b8",
+      "field_type": "bool",
+      "flags": 4
+    },
+    {
+      "type": "Barotrauma.Affliction",
+      "name": "_strength",
+      "token": "0x040019b9",
+      "field_type": "r4",
+      "flags": 4
+    },
+    {
+      "type": "Barotrauma.GameMain",
+      "name": "LightManager",
+      "token": "0x040006e5",
+      "field_type": "class:4764",
+      "flags": 22
+    },
+    {
+      "type": "Barotrauma.Wallet",
+      "name": "balance",
+      "token": "0x04000770",
+      "field_type": "i4",
+      "flags": 1
+    },
+    {
+      "type": "Barotrauma.CampaignMode",
+      "name": "Bank",
+      "token": "0x0400079f",
+      "field_type": "class:396",
+      "flags": 6
+    },
+    {
+      "type": "Barotrauma.LosMode",
+      "name": "value__",
+      "token": "0x04002259",
+      "field_type": "i4",
+      "flags": 1542
+    },
+    {
+      "type": "Barotrauma.LosMode",
+      "name": "None",
+      "token": "0x0400225a",
+      "field_type": "valuetype:3248",
+      "flags": 32854
+    },
+    {
+      "type": "Barotrauma.LosMode",
+      "name": "Transparent",
+      "token": "0x0400225b",
+      "field_type": "valuetype:3248",
+      "flags": 32854
+    },
+    {
+      "type": "Barotrauma.LosMode",
+      "name": "Opaque",
+      "token": "0x0400225c",
+      "field_type": "valuetype:3248",
+      "flags": 32854
+    },
+    {
+      "type": "Barotrauma.Lights.LightManager",
+      "name": "LosEnabled",
+      "token": "0x04002a1b",
+      "field_type": "bool",
+      "flags": 6
+    },
+    {
+      "type": "Barotrauma.Lights.LightManager",
+      "name": "LosMode",
+      "token": "0x04002a1d",
+      "field_type": "valuetype:3248",
+      "flags": 6
+    },
+    {
+      "type": "Barotrauma.Lights.LightManager",
+      "name": "LightingEnabled",
+      "token": "0x04002a1e",
+      "field_type": "bool",
+      "flags": 6
+    }
+  ]
+}

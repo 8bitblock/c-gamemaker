@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net48</TargetFramework>
+    <AssemblyName>TrainerStudio.HelperRuntime.ClrFramework</AssemblyName>
+    <AssemblyVersion>1.0.0.0</AssemblyVersion>
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <EnableWindowsTargeting>false</EnableWindowsTargeting>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Remove="SelfTest/**/*.cs" />
+    <InternalsVisibleTo Include="TrainerStudio.ClrFramework.SelfTest" />
+    <ProjectReference Include="../../../src/TrainerStudio.HelperRuntime/TrainerStudio.HelperRuntime.csproj" />
+    <PackageReference Include="Lib.Harmony" Version="2.4.2" />
+    <PackageReference Include="Microsoft.NETFramework.ReferenceAssemblies.net48" Version="1.0.3" PrivateAssets="all" />
+  </ItemGroup>
+  <ItemGroup Condition="'$(RustNativeRuntime)' == 'true'">
+    <Compile Remove="FrameworkProvider.cs;GameAppDomainManager.cs;HarmonyMethodHooks.cs;TerrariaClientAccess.cs" />
+    <Compile Include="../../../rust/compat/TrainerStudio.ManagedTarget/ClrFramework/*.cs" Link="RustNative/%(Filename)%(Extension)" />
+  </ItemGroup>
+</Project>

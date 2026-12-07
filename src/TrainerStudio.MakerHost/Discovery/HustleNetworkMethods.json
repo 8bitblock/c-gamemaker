@@ -1,0 +1,735 @@
+{
+  "executableSha256": "9cb277ae5c9d1c89058426270cdc0c58e22a4d9b148ac3aebf1fe20b50a62bfd",
+  "packSha256": "9466f7e4fefb3232ce99847df2d096e28dc14dcaf963ea9b111b935516bbf566",
+  "methods": [
+    {
+      "owner": "Network",
+      "name": "broadcast_rpc",
+      "signature": "broadcast_rpc(function_name: String, arg = null)",
+      "evidence": "Local dispatcher. Chooses a Steam lobby broadcast or a remote match RPC.",
+      "source": "Network.gd:161"
+    },
+    {
+      "owner": "Network",
+      "name": "rpc_",
+      "signature": "rpc_(function_name: String, arg = null, type = \"remotesync\")",
+      "evidence": "Local dispatcher. Routes through direct Godot RPC, Steam P2P or relay peer 1.",
+      "source": "Network.gd:172"
+    },
+    {
+      "owner": "Network",
+      "name": "_setup_rpc_whitelist",
+      "signature": "_setup_rpc_whitelist()",
+      "evidence": "Local helper. Adds script methods to the allowlist unless explicitly blacklisted.",
+      "source": "Network.gd:220"
+    },
+    {
+      "owner": "Network",
+      "name": "check_valid_rpc",
+      "signature": "check_valid_rpc(function_name)",
+      "evidence": "Local helper. Checks whether a method name is in the allowlist.",
+      "source": "Network.gd:230"
+    },
+    {
+      "owner": "Network",
+      "name": "send_match_data",
+      "signature": "send_match_data(match_data)",
+      "evidence": "Declared remotesync RPC. Emits match_locked_in with the match data.",
+      "source": "Network.gd:236",
+      "rpcMode": "remotesync",
+      "minArgs": 1,
+      "maxArgs": 1
+    },
+    {
+      "owner": "Network",
+      "name": "server_error",
+      "signature": "server_error(message)",
+      "evidence": "Declared remote RPC. Emits game_error with the supplied message.",
+      "source": "Network.gd:306",
+      "rpcMode": "remote",
+      "minArgs": 1,
+      "maxArgs": 1
+    },
+    {
+      "owner": "Network",
+      "name": "player_disconnected",
+      "signature": "player_disconnected(id)",
+      "evidence": "Declared remote RPC. Handles a player leaving the session.",
+      "source": "Network.gd:449",
+      "rpcMode": "remote",
+      "minArgs": 1,
+      "maxArgs": 1
+    },
+    {
+      "owner": "Network",
+      "name": "receive_player_timer",
+      "signature": "receive_player_timer(id, timer)",
+      "evidence": "Declared remotesync RPC. Emits sync_timer_request with the player and timer.",
+      "source": "Network.gd:489",
+      "rpcMode": "remotesync",
+      "minArgs": 2,
+      "maxArgs": 2
+    },
+    {
+      "owner": "Network",
+      "name": "submit_action",
+      "signature": "submit_action(action, data, extra)",
+      "evidence": "Local helper. Saves action, data and extra for the local seat and announces readiness.",
+      "source": "Network.gd:497"
+    },
+    {
+      "owner": "Network",
+      "name": "turn_ready",
+      "signature": "turn_ready(id)",
+      "evidence": "Local helper. Requires matching simulation ticks and both ready flags.",
+      "source": "Network.gd:505"
+    },
+    {
+      "owner": "Network",
+      "name": "receive_match_list",
+      "signature": "receive_match_list(list)",
+      "evidence": "Declared remote RPC. Emits match_list_received.",
+      "source": "Network.gd:531",
+      "rpcMode": "remote",
+      "minArgs": 1,
+      "maxArgs": 1
+    },
+    {
+      "owner": "Network",
+      "name": "receive_player_count",
+      "signature": "receive_player_count(count)",
+      "evidence": "Declared remote RPC. Emits player_count_received.",
+      "source": "Network.gd:534",
+      "rpcMode": "remote",
+      "minArgs": 1,
+      "maxArgs": 1
+    },
+    {
+      "owner": "Network",
+      "name": "player_emote",
+      "signature": "player_emote(player_id, message)",
+      "evidence": "Declared remotesync RPC. Processes an emote for the supplied match player.",
+      "source": "Network.gd:537",
+      "rpcMode": "remotesync",
+      "minArgs": 2,
+      "maxArgs": 2
+    },
+    {
+      "owner": "Network",
+      "name": "player_forfeit",
+      "signature": "player_forfeit(player_id)",
+      "evidence": "Declared remotesync RPC. Passes the player ID to the active game for forfeiture.",
+      "source": "Network.gd:616",
+      "rpcMode": "remotesync",
+      "minArgs": 1,
+      "maxArgs": 1
+    },
+    {
+      "owner": "Network",
+      "name": "opponent_tick",
+      "signature": "opponent_tick()",
+      "evidence": "Declared remote RPC. Marks the game ready to simulate after an idle frame.",
+      "source": "Network.gd:646",
+      "rpcMode": "remote",
+      "minArgs": 0,
+      "maxArgs": 0
+    },
+    {
+      "owner": "Network",
+      "name": "check_opponent_sent_action",
+      "signature": "check_opponent_sent_action()",
+      "evidence": "Declared remote RPC. Resends the last submitted action when available.",
+      "source": "Network.gd:683",
+      "rpcMode": "remote",
+      "minArgs": 0,
+      "maxArgs": 0
+    },
+    {
+      "owner": "Network",
+      "name": "my_turn_started",
+      "signature": "my_turn_started(player_id)",
+      "evidence": "Declared remote RPC. Can emit opponent_ready.",
+      "source": "Network.gd:690",
+      "rpcMode": "remote",
+      "minArgs": 1,
+      "maxArgs": 1
+    },
+    {
+      "owner": "Network",
+      "name": "receive_match_code",
+      "signature": "receive_match_code(code)",
+      "evidence": "Declared remote RPC. Emits match_code_received without passing the supplied code.",
+      "source": "Network.gd:694",
+      "rpcMode": "remote",
+      "minArgs": 1,
+      "maxArgs": 1
+    },
+    {
+      "owner": "Network",
+      "name": "send_action",
+      "signature": "send_action(action, data, extra, player_id)",
+      "evidence": "Declared remote RPC. Records the committed action, data and extra for the supplied player and acknowledges receipt.",
+      "source": "Network.gd:697",
+      "rpcMode": "remote",
+      "minArgs": 4,
+      "maxArgs": 4
+    },
+    {
+      "owner": "Network",
+      "name": "opponent_received_action",
+      "signature": "opponent_received_action()",
+      "evidence": "Declared remote RPC. Clears the possible softlock flag after the peer acknowledges the action.",
+      "source": "Network.gd:706",
+      "rpcMode": "remote",
+      "minArgs": 0,
+      "maxArgs": 0
+    },
+    {
+      "owner": "Network",
+      "name": "check_tick_sync",
+      "signature": "check_tick_sync(tick)",
+      "evidence": "Declared remote RPC. The body is a pass statement.",
+      "source": "Network.gd:710",
+      "rpcMode": "remote",
+      "minArgs": 1,
+      "maxArgs": 1
+    },
+    {
+      "owner": "Network",
+      "name": "send_chat_message",
+      "signature": "send_chat_message(player_id, message)",
+      "evidence": "Declared remotesync RPC. Emits chat_message_received with the player ID and message.",
+      "source": "Network.gd:713",
+      "rpcMode": "remotesync",
+      "minArgs": 2,
+      "maxArgs": 2
+    },
+    {
+      "owner": "Network",
+      "name": "end_turn_simulation",
+      "signature": "end_turn_simulation(tick, player_id)",
+      "evidence": "Declared remotesync RPC. Updates the opposite seat tick and can reopen the action controls when both ticks agree.",
+      "source": "Network.gd:716",
+      "rpcMode": "remotesync",
+      "minArgs": 2,
+      "maxArgs": 2
+    },
+    {
+      "owner": "Network",
+      "name": "wait_for_client_actionable",
+      "signature": "wait_for_client_actionable()",
+      "evidence": "Declared remote RPC. Waits for the game to be waiting for a player.",
+      "source": "Network.gd:737",
+      "rpcMode": "remote",
+      "minArgs": 0,
+      "maxArgs": 0
+    },
+    {
+      "owner": "Network",
+      "name": "client_turn_synced",
+      "signature": "client_turn_synced()",
+      "evidence": "Declared remotesync RPC. Emits both_players_actionable.",
+      "source": "Network.gd:742",
+      "rpcMode": "remotesync",
+      "minArgs": 0,
+      "maxArgs": 0
+    },
+    {
+      "owner": "Network",
+      "name": "client_actionable",
+      "signature": "client_actionable()",
+      "evidence": "Declared remote RPC. Emits client_actionable.",
+      "source": "Network.gd:745",
+      "rpcMode": "remote",
+      "minArgs": 0,
+      "maxArgs": 0
+    },
+    {
+      "owner": "Network",
+      "name": "multiplayer_turn_ready",
+      "signature": "multiplayer_turn_ready(id)",
+      "evidence": "Declared remotesync RPC. Records readiness for the seat and sends the local committed action when both are ready at the same tick.",
+      "source": "Network.gd:748",
+      "rpcMode": "remotesync",
+      "minArgs": 1,
+      "maxArgs": 1
+    },
+    {
+      "owner": "Network",
+      "name": "send_current_action",
+      "signature": "send_current_action()",
+      "evidence": "Local sender. Calls send_action with the last committed action, data, extra and player ID.",
+      "source": "Network.gd:772"
+    },
+    {
+      "owner": "Network",
+      "name": "wait_for_client_turn_end",
+      "signature": "wait_for_client_turn_end()",
+      "evidence": "Declared remote RPC. Waits for the game to be waiting for a player.",
+      "source": "Network.gd:785",
+      "rpcMode": "remote",
+      "minArgs": 0,
+      "maxArgs": 0
+    },
+    {
+      "owner": "Network",
+      "name": "client_turn_end_synced",
+      "signature": "client_turn_end_synced()",
+      "evidence": "Declared remotesync RPC. Emits both_players_turn_end.",
+      "source": "Network.gd:790",
+      "rpcMode": "remotesync",
+      "minArgs": 0,
+      "maxArgs": 0
+    },
+    {
+      "owner": "Network",
+      "name": "client_turn_end",
+      "signature": "client_turn_end()",
+      "evidence": "Declared remote RPC. Emits client_turn_end.",
+      "source": "Network.gd:793",
+      "rpcMode": "remote",
+      "minArgs": 0,
+      "maxArgs": 0
+    },
+    {
+      "owner": "Network",
+      "name": "check_players_ready",
+      "signature": "check_players_ready()",
+      "evidence": "Declared remotesync RPC. Emits check_players_ready.",
+      "source": "Network.gd:796",
+      "rpcMode": "remotesync",
+      "minArgs": 0,
+      "maxArgs": 0
+    },
+    {
+      "owner": "Network (base)",
+      "name": "register_player",
+      "signature": "register_player(new_player_name, id, version)",
+      "evidence": "Declared remotesync RPC. Base declaration. The installed cl_port/Network.gd overrides this method.",
+      "source": "Network.gd:800",
+      "rpcMode": "remotesync",
+      "minArgs": 3,
+      "maxArgs": 3
+    },
+    {
+      "owner": "Network",
+      "name": "sync_ids",
+      "signature": "sync_ids(network_ids)",
+      "evidence": "Declared remotesync RPC. Stores the supplied network IDs.",
+      "source": "Network.gd:815",
+      "rpcMode": "remotesync",
+      "minArgs": 1,
+      "maxArgs": 1
+    },
+    {
+      "owner": "Network",
+      "name": "send_rematch_request",
+      "signature": "send_rematch_request(player_id)",
+      "evidence": "Declared remotesync RPC. Marks the requesting seat as ready for a rematch.",
+      "source": "Network.gd:823",
+      "rpcMode": "remotesync",
+      "minArgs": 1,
+      "maxArgs": 1
+    },
+    {
+      "owner": "Network",
+      "name": "sync_character_selection",
+      "signature": "sync_character_selection(player_id, character, style = null)",
+      "evidence": "Declared remotesync RPC. Records the style and emits the selected character.",
+      "source": "Network.gd:837",
+      "rpcMode": "remotesync",
+      "minArgs": 2,
+      "maxArgs": 3
+    },
+    {
+      "owner": "Network",
+      "name": "open_chara_select",
+      "signature": "open_chara_select()",
+      "evidence": "Declared remotesync RPC. Emits start_game.",
+      "source": "Network.gd:842",
+      "rpcMode": "remotesync",
+      "minArgs": 0,
+      "maxArgs": 0
+    },
+    {
+      "owner": "Network",
+      "name": "send_resim_request",
+      "signature": "send_resim_request()",
+      "evidence": "Declared remote RPC. Emits resim_requested.",
+      "source": "Network.gd:850",
+      "rpcMode": "remote",
+      "minArgs": 0,
+      "maxArgs": 0
+    },
+    {
+      "owner": "Network",
+      "name": "deny_resim",
+      "signature": "deny_resim()",
+      "evidence": "Declared remote RPC. Sends a denial chat message and emits resim_denied.",
+      "source": "Network.gd:859",
+      "rpcMode": "remote",
+      "minArgs": 0,
+      "maxArgs": 0
+    },
+    {
+      "owner": "Network",
+      "name": "receive_style_save_request",
+      "signature": "receive_style_save_request(target_player_id, requester_name, style_name)",
+      "evidence": "Declared remote RPC. Handles a request to save a player style.",
+      "source": "Network.gd:872",
+      "rpcMode": "remote",
+      "minArgs": 3,
+      "maxArgs": 3
+    },
+    {
+      "owner": "Network",
+      "name": "receive_style_save_response",
+      "signature": "receive_style_save_response(target_player_id, requester_id, requester_name, allowed)",
+      "evidence": "Declared remote RPC. Handles the reply to a style save request.",
+      "source": "Network.gd:884",
+      "rpcMode": "remote",
+      "minArgs": 4,
+      "maxArgs": 4
+    },
+    {
+      "owner": "Network",
+      "name": "multiplayer_resim",
+      "signature": "multiplayer_resim()",
+      "evidence": "Declared remote RPC. Sets the automatic resimulation and undo flags.",
+      "source": "Network.gd:895",
+      "rpcMode": "remote",
+      "minArgs": 0,
+      "maxArgs": 0
+    },
+    {
+      "owner": "Network",
+      "name": "send_opponent_replay_for_resim",
+      "signature": "send_opponent_replay_for_resim(replay, p1_undo_action, p2_undo_action)",
+      "evidence": "Declared remote RPC. Stores the supplied replay frames for resimulation.",
+      "source": "Network.gd:900",
+      "rpcMode": "remote",
+      "minArgs": 3,
+      "maxArgs": 3
+    },
+    {
+      "owner": "Network",
+      "name": "finalize_resim",
+      "signature": "finalize_resim()",
+      "evidence": "Declared remotesync RPC. Finalizes the pending resimulation when the game exists.",
+      "source": "Network.gd:908",
+      "rpcMode": "remotesync",
+      "minArgs": 0,
+      "maxArgs": 0
+    },
+    {
+      "owner": "Network",
+      "name": "test_relay",
+      "signature": "test_relay()",
+      "evidence": "Declared remote RPC. Prints the relay test message.",
+      "source": "Network.gd:916",
+      "rpcMode": "remote",
+      "minArgs": 0,
+      "maxArgs": 0
+    },
+    {
+      "owner": "Network",
+      "name": "room_join_confirm",
+      "signature": "room_join_confirm()",
+      "evidence": "Declared remote RPC. Emits relay_match_joined.",
+      "source": "Network.gd:919",
+      "rpcMode": "remote",
+      "minArgs": 0,
+      "maxArgs": 0
+    },
+    {
+      "owner": "Network",
+      "name": "room_join_deny",
+      "signature": "room_join_deny(message)",
+      "evidence": "Declared remote RPC. Emits game_error with the supplied message.",
+      "source": "Network.gd:922",
+      "rpcMode": "remote",
+      "minArgs": 1,
+      "maxArgs": 1
+    },
+    {
+      "owner": "Network",
+      "name": "receive_match_id",
+      "signature": "receive_match_id(match_id)",
+      "evidence": "Declared remote RPC. Emits match_code_received with the supplied match ID.",
+      "source": "Network.gd:925",
+      "rpcMode": "remote",
+      "minArgs": 1,
+      "maxArgs": 1
+    },
+    {
+      "owner": "Network (base)",
+      "name": "player_connected_relay",
+      "signature": "player_connected_relay()",
+      "evidence": "Declared remote RPC. Base declaration. The installed cl_port/Network.gd overrides this method.",
+      "source": "Network.gd:929",
+      "rpcMode": "remote",
+      "minArgs": 0,
+      "maxArgs": 0
+    },
+    {
+      "owner": "Network",
+      "name": "rpc_steam",
+      "signature": "rpc_steam(function_name, arg)",
+      "evidence": "Local dispatcher. Delegates the function name and argument to SteamLobby.rpc_.",
+      "source": "Network.gd:939"
+    },
+    {
+      "owner": "Network",
+      "name": "register_player_steam",
+      "signature": "register_player_steam(steam_id)",
+      "evidence": "Local helper. Records a player using a Steam ID and persona name.",
+      "source": "Network.gd:950"
+    },
+    {
+      "owner": "Network",
+      "name": "register_player",
+      "signature": "register_player(new_player_name, id, mods, isSteam = false)",
+      "evidence": "Declared remotesync RPC. Installed override. Checks version and mod compatibility before registering a peer.",
+      "source": "cl_port/Network.gd:37",
+      "rpcMode": "remotesync",
+      "minArgs": 3,
+      "maxArgs": 4
+    },
+    {
+      "owner": "Network",
+      "name": "player_connected_relay",
+      "signature": "player_connected_relay()",
+      "evidence": "Declared remote RPC. Installed override. Sends the local player name, ID and mod/version information to register_player.",
+      "source": "cl_port/Network.gd:107",
+      "rpcMode": "remote",
+      "minArgs": 0,
+      "maxArgs": 0
+    },
+    {
+      "owner": "Network",
+      "name": "go_button_activate",
+      "signature": "go_button_activate()",
+      "evidence": "Declared remotesync RPC. Updates the character select Go button.",
+      "source": "cl_port/Network.gd:144",
+      "rpcMode": "remotesync",
+      "minArgs": 0,
+      "maxArgs": 0
+    },
+    {
+      "owner": "Network",
+      "name": "go_button_pressed",
+      "signature": "go_button_pressed()",
+      "evidence": "Declared remotesync RPC. Buffers the character select Go input for the non-host.",
+      "source": "cl_port/Network.gd:148",
+      "rpcMode": "remotesync",
+      "minArgs": 0,
+      "maxArgs": 0
+    },
+    {
+      "owner": "Network",
+      "name": "character_list",
+      "signature": "character_list(chars)",
+      "evidence": "Declared remotesync RPC. Stores the opponent character list.",
+      "source": "cl_port/Network.gd:165",
+      "rpcMode": "remotesync",
+      "minArgs": 1,
+      "maxArgs": 1
+    },
+    {
+      "owner": "SteamLobby",
+      "name": "steam_id_for_match_side",
+      "signature": "steam_id_for_match_side(player_id: int) -> int",
+      "evidence": "Local lookup. Resolves a match seat to a Steam ID.",
+      "source": "SteamLobby.gd:172"
+    },
+    {
+      "owner": "SteamLobby",
+      "name": "spectator_turn_ready",
+      "signature": "spectator_turn_ready(id)",
+      "evidence": "Local sender. Sends the spectator_turn_ready payload to spectators.",
+      "source": "SteamLobby.gd:419"
+    },
+    {
+      "owner": "SteamLobby",
+      "name": "_on_Lobby_Match_List",
+      "signature": "_on_Lobby_Match_List(lobbies: Array) -> void",
+      "evidence": "Steam lobby_match_list callback. Emits the returned lobby list.",
+      "source": "SteamLobby.gd:535"
+    },
+    {
+      "owner": "SteamLobby",
+      "name": "_read_All_P2P_Packets",
+      "signature": "_read_All_P2P_Packets(read_count: int = 0)",
+      "evidence": "Local receiver. Reads available packets up to the stock per-pass limit.",
+      "source": "SteamLobby.gd:562"
+    },
+    {
+      "owner": "SteamLobby",
+      "name": "_read_P2P_Packet",
+      "signature": "_read_P2P_Packet()",
+      "evidence": "Local receiver. Reads channel 0, records the peer ID and dispatches decoded packets.",
+      "source": "SteamLobby.gd:574"
+    },
+    {
+      "owner": "SteamLobby",
+      "name": "set_status",
+      "signature": "set_status(status)",
+      "evidence": "Local lobby helper. Updates the local Steam lobby member status.",
+      "source": "SteamLobby.gd:866"
+    },
+    {
+      "owner": "SteamLobby",
+      "name": "_get_Auth_Session_Ticket_Response",
+      "signature": "_get_Auth_Session_Ticket_Response(auth_ticket: int, result: int) -> void",
+      "evidence": "Steam get_auth_session_ticket_response callback. Logs the result and ticket handle.",
+      "source": "SteamLobby.gd:875"
+    },
+    {
+      "owner": "SteamLobby",
+      "name": "_validate_Auth_Ticket_Response",
+      "signature": "_validate_Auth_Ticket_Response(authID: int, response: int, ownerID: int) -> void",
+      "evidence": "Steam validate_auth_ticket_response callback. Handles the Steam auth ticket result.",
+      "source": "SteamLobby.gd:880"
+    },
+    {
+      "owner": "SteamLobby",
+      "name": "_on_spectate_turn_ready",
+      "signature": "_on_spectate_turn_ready(id)",
+      "evidence": "Local spectator packet handler. Emits player_turn_ready.",
+      "source": "SteamLobby.gd:959"
+    },
+    {
+      "owner": "SteamLobby",
+      "name": "_on_Persona_Change",
+      "signature": "_on_Persona_Change(steam_id: int, _flag: int) -> void",
+      "evidence": "Steam persona_state_change callback. Handles persona changes while in a lobby.",
+      "source": "SteamLobby.gd:1032"
+    },
+    {
+      "owner": "SteamLobby",
+      "name": "_on_Lobby_Created",
+      "signature": "_on_Lobby_Created(connect: int, lobby_id: int)",
+      "evidence": "Steam lobby_created callback.",
+      "source": "SteamLobby.gd:1044"
+    },
+    {
+      "owner": "SteamLobby",
+      "name": "_on_Lobby_Message",
+      "signature": "_on_Lobby_Message(lobby_id: int, user: int, message: String, chat_type: int)",
+      "evidence": "Steam lobby_message callback. Handles messages for the current lobby.",
+      "source": "SteamLobby.gd:1072"
+    },
+    {
+      "owner": "SteamLobby",
+      "name": "request_match_settings",
+      "signature": "request_match_settings()",
+      "evidence": "Local lobby helper. Reads published match settings or requests them from the lobby owner.",
+      "source": "SteamLobby.gd:1123"
+    },
+    {
+      "owner": "SteamLobby",
+      "name": "_on_Lobby_Joined",
+      "signature": "_on_Lobby_Joined(lobby_id: int, _permissions: int, _locked: bool, response: int) -> void",
+      "evidence": "Steam lobby_joined callback. Handles the join result.",
+      "source": "SteamLobby.gd:1164"
+    },
+    {
+      "owner": "SteamLobby",
+      "name": "_on_Lobby_Join_Requested",
+      "signature": "_on_Lobby_Join_Requested(lobby_id: int, friendID: int) -> void",
+      "evidence": "Steam join_requested callback. Handles the lobby join request.",
+      "source": "SteamLobby.gd:1233"
+    },
+    {
+      "owner": "SteamLobby",
+      "name": "_make_P2P_Handshake",
+      "signature": "_make_P2P_Handshake() -> void",
+      "evidence": "Local sender. Broadcasts a Steam P2P handshake to the lobby.",
+      "source": "SteamLobby.gd:1300"
+    },
+    {
+      "owner": "SteamLobby",
+      "name": "_on_P2P_Session_Request",
+      "signature": "_on_P2P_Session_Request(remote_id: int) -> void",
+      "evidence": "Steam p2p_session_request callback. Accepts the session and initiates a handshake.",
+      "source": "SteamLobby.gd:1304"
+    },
+    {
+      "owner": "SteamLobby",
+      "name": "rpc_",
+      "signature": "rpc_(function_name, arg)",
+      "evidence": "Local sender. Addresses an rpc_data envelope containing func and arg to OPPONENT_ID.",
+      "source": "SteamLobby.gd:1314"
+    },
+    {
+      "owner": "SteamLobby",
+      "name": "broadcast_rpc",
+      "signature": "broadcast_rpc(function_name, arg)",
+      "evidence": "Local sender. Sends an rpc_broadcast envelope to lobby members.",
+      "source": "SteamLobby.gd:1330"
+    },
+    {
+      "owner": "SteamLobby",
+      "name": "_send_P2P_Packet",
+      "signature": "_send_P2P_Packet(target: int, packet_data: Dictionary) -> void",
+      "evidence": "Local sender. Serializes the dictionary and sends it reliably on Steam channel 0.",
+      "source": "SteamLobby.gd:1342"
+    },
+    {
+      "owner": "SteamLobby",
+      "name": "_on_Lobby_Data_Update",
+      "signature": "_on_Lobby_Data_Update(success, lobby_id, member_id)",
+      "evidence": "Steam lobby_data_update callback. Refreshes owner and settings lock information and emits lobby_data_update.",
+      "source": "SteamLobby.gd:1363"
+    },
+    {
+      "owner": "SteamLobby",
+      "name": "_on_P2P_Session_Connect_Fail",
+      "signature": "_on_P2P_Session_Connect_Fail(steamID: int, session_error: int) -> void",
+      "evidence": "Steam p2p_session_connect_fail callback.",
+      "source": "SteamLobby.gd:1382"
+    },
+    {
+      "owner": "SteamLobby",
+      "name": "get_status",
+      "signature": "get_status()",
+      "evidence": "Local lookup. Reads the local member status from Steam lobby metadata.",
+      "source": "SteamLobby.gd:1416"
+    },
+    {
+      "owner": "SteamLobby",
+      "name": "_on_Lobby_Chat_Update",
+      "signature": "_on_Lobby_Chat_Update(lobby_id: int, change_id: int, making_change_id: int, chat_state: int) -> void",
+      "evidence": "Steam lobby_chat_update callback. Handles member participation changes.",
+      "source": "SteamLobby.gd:1749"
+    },
+    {
+      "owner": "SteamLobby",
+      "name": "update_match_settings",
+      "signature": "update_match_settings(match_settings, id = 0)",
+      "evidence": "Local helper. Updates match settings and sends match_settings_updated.",
+      "source": "SteamLobby.gd:1801"
+    },
+    {
+      "owner": "SteamLobby",
+      "name": "_receive_rpc",
+      "signature": "_receive_rpc(data)",
+      "evidence": "Local receiver. Checks the peer against OPPONENT_ID and checks the Network allowlist before dispatch.",
+      "source": "SteamLobby.gd:1826"
+    },
+    {
+      "owner": "SteamLobby",
+      "name": "_receive_broadcast_rpc",
+      "signature": "_receive_broadcast_rpc(data)",
+      "evidence": "Local receiver. Checks the Network allowlist before dispatching lobby broadcast RPCs.",
+      "source": "SteamLobby.gd:1842"
+    },
+    {
+      "owner": "SteamLobby",
+      "name": "_read_P2P_Packet_custom",
+      "signature": "_read_P2P_Packet_custom(readable)",
+      "evidence": "Local receiver. Calls the base packet handler and handles extension character and selection packets.",
+      "source": "cl_port/SteamLobby.gd:23"
+    }
+  ]
+}

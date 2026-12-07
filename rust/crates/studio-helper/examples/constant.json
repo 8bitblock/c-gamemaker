@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "assemblyName": "RustEmitterProof",
+  "types": [{
+    "id": "proof",
+    "name": "RustEmitterProof",
+    "methods": [{
+      "id": "answer",
+      "name": "Answer",
+      "static": true,
+      "returnType": "i4",
+      "body": [
+        {"op": "ldc.i4", "value": 42},
+        {"op": "ret"}
+      ]
+    }]
+  }]
+}

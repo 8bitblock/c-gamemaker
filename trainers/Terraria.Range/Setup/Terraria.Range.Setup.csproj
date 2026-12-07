@@ -1,0 +1,11 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <AssemblyName>Terraria.Range.Setup</AssemblyName>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../../../src/TrainerStudio.Core/TrainerStudio.Core.csproj" />
+    <ProjectReference Include="../Patcher/Terraria.Range.Patcher.csproj" />
+    <Compile Include="../../../src/TrainerStudio.App/Services/ProfileStore.cs" Link="ProfileStore.cs" />
+  </ItemGroup>
+</Project>

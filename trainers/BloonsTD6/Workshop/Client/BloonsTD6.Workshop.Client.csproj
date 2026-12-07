@@ -1,0 +1,10 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <AssemblyName>BloonsTD6.Workshop.Client</AssemblyName>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="../Protocol.cs" Link="Protocol.cs" />
+    <Compile Remove="SelfTest/**/*.cs" />
+  </ItemGroup>
+</Project>

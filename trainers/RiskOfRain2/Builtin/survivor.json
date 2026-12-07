@@ -1,0 +1,73 @@
+[
+  {
+    "name": "Heal survivor",
+    "description": "Request healing worth 1–100% of maximum health. The survivor's normal healing modifiers apply.",
+    "script": "survivor/heal.csx",
+    "kind": "Script",
+    "hotkey": "Ctrl+Shift+F1",
+    "timeoutSeconds": 60
+  },
+  {
+    "name": "Recharge shield",
+    "description": "Refill the survivor's existing shield capacity and report the shield remaining.",
+    "script": "survivor/recharge-shield.csx",
+    "kind": "Script",
+    "timeoutSeconds": 60
+  },
+  {
+    "name": "Gain temporary barrier",
+    "description": "Add 1–100% of barrier capacity, capped by the game. The barrier absorbs damage and decays normally.",
+    "script": "survivor/gain-barrier.csx",
+    "kind": "Script",
+    "timeoutSeconds": 60
+  },
+  {
+    "name": "Switch god mode",
+    "description": "Switch damage immunity on or off for this survivor's current master. Run again to reverse it, or end the run.",
+    "script": "survivor/god-mode.csx",
+    "kind": "Script",
+    "timeoutSeconds": 60
+  },
+  {
+    "name": "Jade Elephant armor",
+    "description": "Apply the Jade Elephant armor buff to your survivor for 1–60 seconds.",
+    "script": "survivor/armor.csx",
+    "kind": "Script",
+    "timeoutSeconds": 60
+  },
+  {
+    "name": "Full critical strikes",
+    "description": "Apply the game's full-crit buff to your survivor for 1–60 seconds.",
+    "script": "survivor/crit.csx",
+    "kind": "Script",
+    "timeoutSeconds": 60
+  },
+  {
+    "name": "Cloak survivor",
+    "description": "Apply the game's cloak to your survivor for 1–60 seconds.",
+    "script": "survivor/cloak.csx",
+    "kind": "Script",
+    "timeoutSeconds": 60
+  },
+  {
+    "name": "Life steal",
+    "description": "Apply the game's life-steal buff for 1–60 seconds so eligible hits can restore health.",
+    "script": "survivor/lifesteal.csx",
+    "kind": "Script",
+    "timeoutSeconds": 60
+  },
+  {
+    "name": "Warbanner rally",
+    "description": "Apply the Warbanner movement and attack speed buff for 1–60 seconds.",
+    "script": "survivor/warbanner.csx",
+    "kind": "Script",
+    "timeoutSeconds": 60
+  },
+  {
+    "name": "Set survivor jump allowance",
+    "description": "Set 1–8 base jumps on your current survivor body. The game adds item bonuses and restores its usual base when the body is replaced.",
+    "script": "survivor/jumps.csx",
+    "kind": "Script",
+    "timeoutSeconds": 60
+  }
+]

@@ -1,0 +1,232 @@
+[
+  {
+    "key": "inspect",
+    "name": "Inspect current character",
+    "description": "Read the current character's protection, oxygen and pressure, and whether the game's console cheats are enabled, using the attached generated helper.",
+    "script": "modules/inspect.csx",
+    "kind": "Script",
+    "requiresRuntime": false,
+    "timeoutSeconds": 60
+  },
+  {
+    "key": "god-mode",
+    "name": "God mode — current character",
+    "description": "Set the current character's generated GodMode field. A living local character is required.",
+    "script": "modules/god-mode.csx",
+    "kind": "ScriptToggle",
+    "requiresRuntime": false,
+    "timeoutSeconds": 60,
+    "disableScript": "modules/god-mode.off.csx"
+  },
+  {
+    "key": "unkillable",
+    "name": "Unkillable — current character",
+    "description": "Keep the current character alive using the game's Unkillable setter.",
+    "script": "modules/unkillable.csx",
+    "kind": "ScriptToggle",
+    "requiresRuntime": true,
+    "timeoutSeconds": 60,
+    "disableScript": "modules/unkillable.off.csx"
+  },
+  {
+    "key": "heal",
+    "name": "Heal negative afflictions",
+    "description": "Clear negative afflictions while preserving beneficial and genetic effects; does not revive a corpse.",
+    "script": "modules/heal.csx",
+    "kind": "Script",
+    "requiresRuntime": true,
+    "timeoutSeconds": 60
+  },
+  {
+    "key": "oxygen",
+    "name": "Restore character oxygen",
+    "description": "Clear the oxygen-low affliction through its Strength setter, including while God mode or Unkillable is active.",
+    "script": "modules/oxygen.csx",
+    "kind": "Script",
+    "requiresRuntime": true,
+    "timeoutSeconds": 60
+  },
+  {
+    "key": "stun",
+    "name": "Clear current stun",
+    "description": "Remove the character's current stun. Future attacks can stun again.",
+    "script": "modules/stun.csx",
+    "kind": "Script",
+    "requiresRuntime": true,
+    "timeoutSeconds": 60
+  },
+  {
+    "key": "bloodloss",
+    "name": "Restore lost blood",
+    "description": "Reset the blood-loss affliction through its real Strength setter.",
+    "script": "modules/bloodloss.csx",
+    "kind": "Script",
+    "requiresRuntime": true,
+    "timeoutSeconds": 60
+  },
+  {
+    "key": "revive-crew",
+    "name": "Revive selected crewmate",
+    "description": "Revive the selected friendly corpse and remove its afflictions. Select a crewmate's body first.",
+    "script": "modules/revive-crew.csx",
+    "kind": "Script",
+    "requiresRuntime": true,
+    "timeoutSeconds": 60
+  },
+  {
+    "key": "repair-inventory",
+    "name": "Repair carried equipment",
+    "description": "Repair exposed items in carried inventory slots and nested containers. Hidden items beneath stacks are not exposed by this helper API.",
+    "script": "modules/repair-inventory.csx",
+    "kind": "Script",
+    "requiresRuntime": true,
+    "timeoutSeconds": 180
+  },
+  {
+    "key": "refill-ammo",
+    "name": "Refill carried magazines and ammo boxes",
+    "description": "Refill existing condition-based ammunition containers in exposed inventory slots; does not create spent loose rounds. Ctrl+Shift+F5 tops them up during a fight.",
+    "script": "modules/refill-ammo.csx",
+    "kind": "Script",
+    "requiresRuntime": true,
+    "timeoutSeconds": 180,
+    "hotkey": "Ctrl+Shift+F5"
+  },
+  {
+    "key": "repair-held",
+    "name": "Repair held equipment and contents",
+    "description": "Repair equipment in both hand slots and the items inside it.",
+    "script": "modules/repair-held.csx",
+    "kind": "Script",
+    "requiresRuntime": true,
+    "timeoutSeconds": 120
+  },
+  {
+    "key": "marks",
+    "name": "Add campaign marks",
+    "description": "Give a chosen amount to the single-player campaign bank through Wallet.Give.",
+    "script": "modules/marks.csx",
+    "kind": "Script",
+    "requiresRuntime": true,
+    "timeoutSeconds": 60
+  },
+  {
+    "key": "experience",
+    "name": "Grant character experience",
+    "description": "Add experience using the game's GiveExperience method so level-up effects run.",
+    "script": "modules/experience.csx",
+    "kind": "Script",
+    "requiresRuntime": true,
+    "timeoutSeconds": 60
+  },
+  {
+    "key": "talent-points",
+    "name": "Grant bonus talent points",
+    "description": "Add bonus talent points without discarding existing talents.",
+    "script": "modules/talent-points.csx",
+    "kind": "Script",
+    "requiresRuntime": true,
+    "timeoutSeconds": 60
+  },
+  {
+    "key": "respec",
+    "name": "Grant talent respec token",
+    "description": "Give one talent refund token through the game's AddRefundPoints method. Use the game's talent screen to choose when to respec.",
+    "script": "modules/respec.csx",
+    "kind": "Script",
+    "requiresRuntime": true,
+    "timeoutSeconds": 60
+  },
+  {
+    "key": "submarine-protection",
+    "name": "Protect main submarine",
+    "description": "Enable the game's main-submarine GodMode flag; disable returns the current main submarine to normal damage handling.",
+    "script": "modules/submarine-protection.csx",
+    "kind": "ScriptToggle",
+    "requiresRuntime": true,
+    "timeoutSeconds": 60,
+    "disableScript": "modules/submarine-protection.off.csx"
+  },
+  {
+    "key": "drain-room",
+    "name": "Drain current room",
+    "description": "Set water volume to zero using the room's setter. Unrepaired breaches can flood the room again.",
+    "script": "modules/drain-room.csx",
+    "kind": "Script",
+    "requiresRuntime": true,
+    "timeoutSeconds": 60
+  },
+  {
+    "key": "room-oxygen",
+    "name": "Refill current room oxygen",
+    "description": "Restore the room's oxygen to 100% through the game's percentage setter.",
+    "script": "modules/room-oxygen.csx",
+    "kind": "Script",
+    "requiresRuntime": true,
+    "timeoutSeconds": 60
+  },
+  {
+    "key": "item-protection",
+    "name": "Set held item damage protection",
+    "description": "Choose a hand and apply or remove damage protection on its equipped item.",
+    "script": "modules/item-protection.csx",
+    "kind": "Script",
+    "requiresRuntime": true,
+    "timeoutSeconds": 60
+  },
+  {
+    "key": "item-fireproof",
+    "name": "Set held item fire protection",
+    "description": "Choose a hand and apply or remove fire protection on its equipped item.",
+    "script": "modules/item-fireproof.csx",
+    "kind": "Script",
+    "requiresRuntime": true,
+    "timeoutSeconds": 60
+  },
+  {
+    "key": "enable-cheats",
+    "name": "Enable console cheats (this session)",
+    "description": "Run the game's own enablecheats command, which Spawn item and See through walls need. The game turns off achievements for this play session and marks the current campaign save as cheated.",
+    "script": "modules/enable-cheats.csx",
+    "kind": "Script",
+    "requiresRuntime": true,
+    "timeoutSeconds": 60
+  },
+  {
+    "key": "see-through-walls",
+    "name": "See through walls",
+    "description": "Turn off line-of-sight shadows with the game's los console command; Off turns them back on. Needs Enable console cheats first. Camera transitions such as starting a new round restore line of sight, so switch it Off and On again.",
+    "script": "modules/see-through-walls.csx",
+    "kind": "ScriptToggle",
+    "requiresRuntime": true,
+    "timeoutSeconds": 60,
+    "disableScript": "modules/see-through-walls.off.csx"
+  },
+  {
+    "key": "spawn-item",
+    "name": "Spawn item",
+    "description": "Put up to 32 items into your inventory with the game's spawnitem console command. Enter an identifier such as smgmagazine, assaultriflemagazine, revolverround, shotgunshell, riflebullet, coilgunammobox, railgunshell, oxygentank, weldingfueltank or fuelrod. Needs Enable console cheats first.",
+    "script": "modules/spawn-item.csx",
+    "kind": "Script",
+    "requiresRuntime": true,
+    "timeoutSeconds": 60
+  },
+  {
+    "key": "extinguish-room",
+    "name": "Extinguish fires in current room",
+    "description": "Clear up to 32 real fires in the room occupied by your character and report how many remain.",
+    "script": "modules/extinguish-room.csx",
+    "kind": "Script",
+    "requiresRuntime": true,
+    "timeoutSeconds": 60
+  },
+  {
+    "key": "held-item-quality",
+    "name": "Set held item quality",
+    "description": "Choose a hand and set the quality of its equipped item through the game's quality setter.",
+    "script": "modules/held-item-quality.csx",
+    "kind": "Script",
+    "requiresRuntime": true,
+    "timeoutSeconds": 60
+  }
+]

@@ -1,0 +1,88 @@
+[
+  { "name": "Inspect solo battle", "description": "Show the current turn, each side's energy, and how many hull compartments remain in solo or multiplayer.", "script": "modules/battle-report.csx" },
+  { "name": "Reveal enemy fleet", "description": "List the opponent ships, each occupied square, and damage markers. Coordinates start at one.", "script": "modules/reveal-fleet.csx" },
+  { "name": "Find a direct hit", "description": "Find an intact opponent compartment where the game's own shot prediction returns a hit. Leaves the shot to you.", "script": "modules/find-hit.csx" },
+  { "name": "Inspect enemy square", "description": "Check the contents, state and predicted shot outcome at a specific opponent board coordinate.", "script": "modules/inspect-square.csx" },
+  { "name": "Inspect your fleet damage", "description": "List the location of each damaged compartment by ship and show which ships are still afloat.", "script": "modules/damage-report.csx" },
+  { "name": "Repair a hull compartment", "description": "Repair a hit on one of your still-afloat ships and make its square attackable again. Solo only because the game has no synchronized repair action.", "script": "modules/repair-hull.csx" },
+  { "name": "Shield a hull compartment", "description": "Protect an undamaged compartment of your fleet with the game's shield state. In multiplayer the native shield action is sent to the other player.", "script": "modules/shield-hull.csx" },
+  { "name": "Place a sea trap", "description": "Place a mine or decoy in a clear, unshot square on your own board. Multiplayer uses the game's synchronized action and requires that ability in your fleet.", "script": "modules/sea-trap.csx" },
+  { "name": "Set commander energy", "description": "Set your current battle energy to a chosen amount from 0 to 99. Multiplayer sends the delta through the game's synchronized energy action.", "script": "modules/set-energy.csx" },
+  { "name": "Inspect fleet abilities", "description": "Show the ability IDs in your fleet and the energy cost the game currently charges for each.", "script": "modules/list-abilities.csx" },
+  { "name": "Adjust an ability's energy cost", "description": "Change the effective cost of one of your fleet's abilities in a solo battle. Enter -1 to restore its base cost from the game definition.", "script": "modules/ability-cost.csx" },
+  {
+    "name": "Ship ESP",
+    "description": "Show or hide every opponent ship footprint on the in-game attack grid after deployment, including online and local multiplayer. The stock reveal colors also show mines, decoys and shields. You still aim and fire normally.",
+    "script": "modules/ship-esp.csx",
+    "hotkey": "Ctrl+Shift+F1",
+    "kind": "Script",
+    "timeoutSeconds": 60
+  },
+  {
+    "name": "Place any commander ability",
+    "description": "Choose from all ten abilities in this build's seven commander fleets. Solo can grant a foreign specialty. Multiplayer can target abilities already owned by your fleet, while foreign grants stay solo-only because the peer validates fleet ownership. Aim and confirm or cancel on the game board.",
+    "script": "modules/place-commander-ability.csx",
+    "parameters": [
+      {
+        "key": "ability",
+        "label": "Commander ability",
+        "kind": "Choice",
+        "valueKind": "Int32",
+        "defaultValue": "6",
+        "choices": [
+          {
+            "label": "Airstrike",
+            "value": "6"
+          },
+          {
+            "label": "Archers",
+            "value": "19"
+          },
+          {
+            "label": "Bomb",
+            "value": "4"
+          },
+          {
+            "label": "Bombardment",
+            "value": "18"
+          },
+          {
+            "label": "Mine",
+            "value": "5"
+          },
+          {
+            "label": "Projectiles",
+            "value": "8"
+          },
+          {
+            "label": "Salvo",
+            "value": "9"
+          },
+          {
+            "label": "Sonar",
+            "value": "3"
+          },
+          {
+            "label": "Surgical Strike",
+            "value": "10"
+          },
+          {
+            "label": "Torpedo",
+            "value": "7"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Plan a shot from visible marks",
+    "description": "Rank up to five shootable squares by the straight ship placements that fit the visible board. Choose a length and optionally a hit to follow up. Scores count placements, not confirmed ship locations.",
+    "script": "modules/plan-shot.csx",
+    "timeoutSeconds": 90
+  },
+  {
+    "name": "Compare gunnery statistics",
+    "description": "Compare each fleet’s shot accuracy, hits, misses, longest hit chain and ships sunk in a solo or multiplayer battle using the game's own counters.",
+    "script": "modules/compare-gunnery.csx"
+  }
+]

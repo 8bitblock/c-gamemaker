@@ -1,0 +1,7 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup><TargetFramework>net8.0-windows</TargetFramework><PlatformTarget>x64</PlatformTarget><ImplicitUsings>enable</ImplicitUsings><Nullable>enable</Nullable><LangVersion>12</LangVersion></PropertyGroup>
+  <ItemGroup>
+    <Compile Include="../../AdapterContracts.cs" Link="AdapterContracts.cs" Condition="Exists('../../AdapterContracts.cs')" />
+    <Compile Include="../../../src/TrainerStudio.Core/AdapterContracts.cs" Link="AdapterContracts.cs" Condition="!Exists('../../AdapterContracts.cs')" />
+  </ItemGroup>
+</Project>

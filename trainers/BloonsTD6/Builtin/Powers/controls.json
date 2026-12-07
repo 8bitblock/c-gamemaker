@@ -1,0 +1,109 @@
+[
+  {
+    "name": "Place Road Spikes",
+    "description": "Place a pile of spikes on the track. Position 0: point over the map and use the hotkey. Position 1: use X/Y map coordinates. Spawns the power into this match.",
+    "script": "road-spikes.csx",
+    "kind": "Script",
+    "requiresRuntime": true,
+    "hotkey": "Ctrl+F1"
+  },
+  {
+    "name": "Place Glue Trap",
+    "description": "Place a trap that slows Bloons. Position 0: point over the map and use the hotkey. Position 1: use X/Y map coordinates. Spawns the power into this match.",
+    "script": "glue-trap.csx",
+    "kind": "Script",
+    "requiresRuntime": true,
+    "hotkey": "Ctrl+F2"
+  },
+  {
+    "name": "Place Camo Trap",
+    "description": "Place a trap that removes camo from passing Bloons. Position 0: point over the map and use the hotkey. Position 1: use X/Y map coordinates. Spawns the power into this match.",
+    "script": "camo-trap.csx",
+    "kind": "Script",
+    "requiresRuntime": true,
+    "hotkey": "Ctrl+F3"
+  },
+  {
+    "name": "Place MOAB Mine",
+    "description": "Place an explosive trap for MOAB class Bloons. Position 0: point over the map and use the hotkey. Position 1: use X/Y map coordinates. Spawns the power into this match.",
+    "script": "moab-mine.csx",
+    "kind": "Script",
+    "requiresRuntime": true,
+    "hotkey": "Ctrl+F4"
+  },
+  {
+    "name": "Place Portable Lake",
+    "description": "Create water for water towers on valid land. Position 0: point over the map and use the hotkey. Position 1: use X/Y map coordinates. Places the power's tower in this match after the game's placement check, without using account power stock.",
+    "script": "portable-lake.csx",
+    "kind": "Script",
+    "requiresRuntime": true,
+    "hotkey": "Ctrl+F5"
+  },
+  {
+    "name": "Place Pontoon",
+    "description": "Create a platform for land towers on valid water. Position 0: point over the map and use the hotkey. Position 1: use X/Y map coordinates. Places the power's tower in this match after the game's placement check, without using account power stock.",
+    "script": "pontoon.csx",
+    "kind": "Script",
+    "requiresRuntime": true,
+    "hotkey": "Ctrl+F6"
+  },
+  {
+    "name": "Place Tech Bot",
+    "description": "Place a Tech Bot and link it to a tower to automate its abilities. Position 0: point over the map and use the hotkey. Position 1: use X/Y map coordinates. Places the power's tower in this match after the game's placement check, without using account power stock.",
+    "script": "tech-bot.csx",
+    "kind": "Script",
+    "requiresRuntime": true,
+    "hotkey": "Ctrl+F7"
+  },
+  {
+    "name": "Place Banana Farmer",
+    "description": "Place a Banana Farmer to collect nearby bananas. Position 0: point over the map and use the hotkey. Position 1: use X/Y map coordinates. Places the power's tower in this match after the game's placement check, without using account power stock.",
+    "script": "banana-farmer.csx",
+    "kind": "Script",
+    "requiresRuntime": true,
+    "hotkey": "Ctrl+F8"
+  },
+  {
+    "name": "Monkey Boost",
+    "description": "Activate a temporary attack speed boost for your towers. Spawns the power into this match.",
+    "script": "monkey-boost.csx",
+    "kind": "Script",
+    "requiresRuntime": true
+  },
+  {
+    "name": "Super Monkey Storm",
+    "description": "Call in the Super Monkey Storm against the current wave. Spawns the power into this match.",
+    "script": "super-monkey-storm.csx",
+    "kind": "Script",
+    "requiresRuntime": true
+  },
+  {
+    "name": "Thrive",
+    "description": "Activate the Thrive income bonus for the current match. Spawns the power into this match.",
+    "script": "thrive.csx",
+    "kind": "Script",
+    "requiresRuntime": true
+  },
+  {
+    "name": "Time Stop",
+    "description": "Activate the Time Stop power against the current wave. Spawns the power into this match.",
+    "script": "time-stop.csx",
+    "kind": "Script",
+    "requiresRuntime": true
+  },
+  {
+    "name": "Fast forward",
+    "description": "Toggle the game's normal fast forward speed. Switch off to return to normal speed.",
+    "script": "fast-forward-on.csx",
+    "disableScript": "fast-forward-off.csx",
+    "kind": "ScriptToggle",
+    "requiresRuntime": true
+  },
+  {
+    "name": "Start next round",
+    "description": "Start the next round when the game says it is ready.",
+    "script": "next-round.csx",
+    "kind": "Script",
+    "requiresRuntime": true
+  }
+]

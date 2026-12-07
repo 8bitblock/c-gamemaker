@@ -1,0 +1,11 @@
+int amount = Inputs.Number<int>("amount", 1000, "Team XP to give (1–100,000)");
+if (amount < 1 || amount > 100000) throw new InvalidOperationException("Choose 1 to 100,000 XP.");
+var teamManager = game.Types.TeamManager.instance ?? throw new InvalidOperationException("The team manager is not ready.");
+var team = master.get_teamIndex();
+ulong before = teamManager.GetTeamExperience(team);
+if (before > ulong.MaxValue - (ulong)amount) throw new InvalidOperationException("This grant would exceed the experience limit.");
+master.GiveExperience((ulong)amount);
+ulong after = teamManager.GetTeamExperience(team);
+uint level = teamManager.GetTeamLevel(team);
+ReportState("ror2.team-level", "Team level", $"{level}", "Current run");
+Log($"Team XP: {before} → {after}. Team level: {level}.");

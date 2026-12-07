@@ -1,0 +1,272 @@
+/* ElectUI's featured material palettes. Keep the translucent surface colors from
+   themes/*.json and an opaque companion for window fallbacks and editor popups. */
+:is(:root[data-ui-preset=aqua_flow], body[data-overlay-material=aqua_flow], [data-appearance-preset=aqua_flow]) {
+  --material-background: #103d46; --material-shell: #103d46ef; --material-sidebar: #0e3841e2;
+  --material-panel: #155a63ca; --material-input: #103f49dd; --material-accent: #92f1df;
+  --material-text: #e8fffb; --material-muted: #b8ded9; --material-border: #81d7d59e; --material-success: #b8f0bf;
+  --material-radius: 18px; --material-control-radius: 12px; --material-scheme: dark;
+  --material-editor-panel: #155a63; --material-selection: #336b70; --material-strong: #78bdb9; --material-ink: #103d46;
+  --material-surface:
+    radial-gradient(ellipse at 32% -65%, transparent 49%, #8de9df30 58%, transparent 69%) 0 50% / 150% 115%,
+    radial-gradient(ellipse at 76% 144%, transparent 42%, #6bd5de24 53%, transparent 66%) 0 50% / 160% 120%,
+    var(--material-panel);
+  --material-lighting: electui-light-shift;
+}
+:is(:root[data-ui-preset=frosted_quartz], body[data-overlay-material=frosted_quartz], [data-appearance-preset=frosted_quartz]) {
+  --material-background: #e9e3ed; --material-shell: #e9e3eded; --material-sidebar: #ddd6e3e5;
+  --material-panel: #f7f3f9cf; --material-input: #e7dfebda; --material-accent: #6b497b;
+  --material-text: #372e3e; --material-muted: #5d5066; --material-border: #b9a9c4ca; --material-success: #476b5a;
+  --material-radius: 15px; --material-control-radius: 9px; --material-scheme: light;
+  --material-editor-panel: #f7f3f9; --material-selection: #d7c5df; --material-strong: #97839e; --material-ink: #fffaff;
+  --material-surface:
+    radial-gradient(.8px .7px at 1px 1px, #66507935 60%, transparent) 0 0 / 5px 3px,
+    radial-gradient(.8px .8px at 2px 2px, #ffffffb3 60%, transparent) 0 0 / 3px 4px,
+    linear-gradient(120deg, #fff4, #9d7daf17 64%, #fff4), var(--material-panel);
+  --material-lighting: none;
+}
+:is(:root[data-ui-preset=liquid_chrome], body[data-overlay-material=liquid_chrome], [data-appearance-preset=liquid_chrome]) {
+  --material-background: #aab4bf; --material-shell: #aab4bff7; --material-sidebar: #96a3b0f6;
+  --material-panel: #d4dce4ea; --material-input: #b8c2cfed; --material-accent: #34475a;
+  --material-text: #1e2d3a; --material-muted: #2b3846; --material-border: #647889db; --material-success: #315d55;
+  --material-radius: 12px; --material-control-radius: 8px; --material-scheme: light;
+  --material-editor-panel: #d4dce4; --material-selection: #94a7b8; --material-strong: #53697b; --material-ink: #f5f9ff;
+  --material-surface:
+    linear-gradient(116deg, #4d64751f 5%, #fff9 26%, #e5f4ff6b 34%, #53718d42 45%, #fff8 59%, #5a6b7b30 80%)
+    0 50% / 145% 100%, var(--material-panel);
+  --material-lighting: electui-light-shift;
+}
+:is(:root[data-ui-preset=molten_amber], body[data-overlay-material=molten_amber], [data-appearance-preset=molten_amber]) {
+  --material-background: #352012; --material-shell: #352012f6; --material-sidebar: #301b0bf2;
+  --material-panel: #5f3819df; --material-input: #41260eeb; --material-accent: #ffca73;
+  --material-text: #fff4da; --material-muted: #e8ceab; --material-border: #cd8c49b4; --material-success: #cde6a4;
+  --material-radius: 18px; --material-control-radius: 12px; --material-scheme: dark;
+  --material-editor-panel: #5f3819; --material-selection: #76502c; --material-strong: #ca9a60; --material-ink: #352012;
+  --material-surface:
+    radial-gradient(ellipse at 74% 0%, #ffdf9944, transparent 48%) 0 50% / 140% 100%,
+    linear-gradient(155deg, transparent 19%, #e7952830 45%, #6a351314 65%, #f8bd561a) 0 50% / 160% 110%,
+    var(--material-panel);
+  --material-lighting: electui-light-shift;
+}
+:is(:root[data-ui-preset=gel_drop], body[data-overlay-material=gel_drop], [data-appearance-preset=gel_drop]) {
+  --material-background: #41253f; --material-shell: #41253ff6; --material-sidebar: #3b203df3;
+  --material-panel: #633a5cde; --material-input: #472841eb; --material-accent: #ffabd6;
+  --material-text: #fff1fa; --material-muted: #eccbe0; --material-border: #e799c3ad; --material-success: #a8e8c7;
+  --material-radius: 24px; --material-control-radius: 24px; --material-scheme: dark;
+  --material-editor-panel: #633a5c; --material-selection: #794868; --material-strong: #d095b8; --material-ink: #41253f;
+  --material-surface:
+    radial-gradient(ellipse at 30% -35%, #ffc9e65c, transparent 60%),
+    radial-gradient(ellipse at 82% 125%, #fc85ba30, transparent 51%),
+    linear-gradient(180deg, transparent 30%, #280d331a), var(--material-panel);
+  --material-lighting: none;
+}
+:is(:root[data-ui-preset=bioluminescence], body[data-overlay-material=bioluminescence], [data-appearance-preset=bioluminescence]) {
+  --material-background: #031e20; --material-shell: #031e20f9; --material-sidebar: #031a20f4;
+  --material-panel: #0b333bdc; --material-input: #08242bed; --material-accent: #65f7d7;
+  --material-text: #e5fff7; --material-muted: #addacf; --material-border: #4eb9b4b3; --material-success: #9af4aa;
+  --material-radius: 16px; --material-control-radius: 10px; --material-scheme: dark;
+  --material-editor-panel: #0b333b; --material-selection: #1c504e; --material-strong: #56a9a2; --material-ink: #031e20;
+  --material-surface:
+    radial-gradient(ellipse at 20% 93%, #29cead35, transparent 33%) 0 50% / 145% 100%,
+    radial-gradient(ellipse at 83% 12%, #30a9bb29, transparent 34%) 0 50% / 130% 100%,
+    var(--material-panel);
+  --material-lighting: electui-light-shift;
+}
+:is(:root[data-ui-preset=soap_film], body[data-overlay-material=soap_film], [data-appearance-preset=soap_film]) {
+  --material-background: #30283f; --material-shell: #30283fe8; --material-sidebar: #29253cd5;
+  --material-panel: #4a3f5bbb; --material-input: #332e46d9; --material-accent: #e6c3ff;
+  --material-text: #fff4ff; --material-muted: #decde7; --material-border: #bda5d9ab; --material-success: #afeadf;
+  --material-radius: 24px; --material-control-radius: 19px; --material-scheme: dark;
+  --material-editor-panel: #4a3f5b; --material-selection: #62506f; --material-strong: #b49dca; --material-ink: #30283f;
+  --material-surface:
+    radial-gradient(ellipse at 75% -28%, transparent 43%, #63d8ce3b 49%, #cbaaed38 55%, transparent 63%) 0 50% / 150% 125%,
+    radial-gradient(ellipse at 8% 134%, transparent 41%, #95b9f63d 47%, #e6a6b82b 52%, transparent 62%) 0 50% / 150% 125%,
+    var(--material-panel);
+  --material-lighting: electui-light-shift;
+}
+
+/* Light & Line follows the current native ElectUI catalog. The paper textures
+   share viewport coordinates so translucent cards do not restart the pattern. */
+:is(:root[data-ui-preset=lumen], body[data-overlay-material=lumen], [data-appearance-preset=lumen]) {
+  --material-background: #0e0f12; --material-shell: #0e0f12; --material-sidebar: #0b0c0f;
+  --material-panel: #16181c; --material-input: #0a0b0d; --material-accent: #ffdda8;
+  --material-text: #eef0f3; --material-muted: #9ba2ac; --material-border: #2a2e35; --material-success: #a9d9b4;
+  --material-radius: 14px; --material-control-radius: 9px; --material-scheme: dark;
+  --material-editor-panel: #16181c; --material-selection: #494137; --material-strong: #8b7a60; --material-ink: #0e0f12;
+  --material-surface: var(--material-panel); --material-lighting: none;
+}
+:is(:root[data-ui-preset=tracer], body[data-overlay-material=tracer], [data-appearance-preset=tracer]) {
+  --material-background: #101318; --material-shell: #101318; --material-sidebar: #0d1014;
+  --material-panel: #171b22; --material-input: #0c0f13; --material-accent: #7cc4ff;
+  --material-text: #e6ebf2; --material-muted: #8e99a8; --material-border: #2d3540; --material-success: #8fe0b8;
+  --material-radius: 10px; --material-control-radius: 6px; --material-scheme: dark;
+  --material-editor-panel: #171b22; --material-selection: #28445e; --material-strong: #5485ab; --material-ink: #101318;
+  --material-surface: var(--material-panel); --material-lighting: none;
+}
+:is(:root[data-ui-preset=blueprint], body[data-overlay-material=blueprint], [data-appearance-preset=blueprint]) {
+  --material-background: #143a6b; --material-shell: #143a6b; --material-sidebar: #10315c;
+  --material-panel: #1d4c8590; --material-input: #0e2c54cc; --material-accent: #e8f1ff;
+  --material-text: #f3f8ff; --material-muted: #aecaee; --material-border: #9dc0edb8; --material-success: #a8e6c8;
+  --material-radius: 2px; --material-control-radius: 0px; --material-scheme: dark;
+  --material-editor-panel: #1d4c85; --material-selection: #426998; --material-strong: #b4d0f5; --material-ink: #143a6b;
+  --material-paper:
+    linear-gradient(#aecaee20 1px, transparent 1px) 0 0 / 96px 96px,
+    linear-gradient(90deg, #aecaee20 1px, transparent 1px) 0 0 / 96px 96px,
+    linear-gradient(#aecaee0f 1px, transparent 1px) 0 0 / 24px 24px,
+    linear-gradient(90deg, #aecaee0f 1px, transparent 1px) 0 0 / 24px 24px;
+  --material-surface: var(--material-panel); --material-lighting: none;
+}
+:is(:root[data-ui-preset=halftone], body[data-overlay-material=halftone], [data-appearance-preset=halftone]) {
+  --material-background: #f1ebdd; --material-shell: #f1ebdd; --material-sidebar: #e8e0cf;
+  --material-panel: #fbf7ec; --material-input: #f4eee0; --material-accent: #2f4be0;
+  --material-text: #1e1b18; --material-muted: #5e574e; --material-border: #1e1b18e6; --material-success: #2e7d5b;
+  --material-radius: 10px; --material-control-radius: 6px; --material-scheme: light;
+  --material-editor-panel: #fbf7ec; --material-selection: #cdd2f7; --material-strong: #1e1b18; --material-ink: #fffdf6;
+  --material-surface: radial-gradient(circle, #1e1b1814 .55px, transparent .8px) 0 0 / 5px 5px, var(--material-panel);
+  --material-lighting: none;
+}
+:is(:root[data-ui-preset=contour], body[data-overlay-material=contour], [data-appearance-preset=contour]) {
+  --material-background: #e7ece1; --material-shell: #e7ece1; --material-sidebar: #dde4d6;
+  --material-panel: #f7f9f3b8; --material-input: #e1e7dae6; --material-accent: #2f6b55;
+  --material-text: #22302a; --material-muted: #52635a; --material-border: #a5b5a8; --material-success: #3e7b4f;
+  --material-radius: 16px; --material-control-radius: 10px; --material-scheme: light;
+  --material-editor-panel: #f7f9f3; --material-selection: #c4d6c8; --material-strong: #6b8975; --material-ink: #f7f9f3;
+  --material-paper:
+    repeating-radial-gradient(ellipse at 22% 26%, transparent 0 19px, #2f6b5511 19px 20px, transparent 20px 38px),
+    repeating-radial-gradient(ellipse at 91% 83%, transparent 0 27px, #2f6b550e 27px 28px, transparent 28px 48px);
+  --material-surface: var(--material-panel); --material-lighting: none;
+}
+
+/* Native status tones use darker ink on pale finishes. User color overrides
+   are shared with the desktop settings without changing the saved palette. */
+:is(:root[data-ui-material], body[data-overlay-material], [data-appearance-preset][data-ui-material]) {
+  --material-warning: #f0b85c; --material-danger: #f07070;
+}
+:is(:root, body, [data-appearance-preset]):is([data-ui-material=frosted_quartz], [data-ui-material=liquid_chrome], [data-ui-material=halftone], [data-ui-material=contour],
+  [data-overlay-material=frosted_quartz], [data-overlay-material=liquid_chrome], [data-overlay-material=halftone], [data-overlay-material=contour],
+  [data-overlay-material=light], [data-overlay-material=pearl], [data-overlay-material=porcelain]) {
+  --material-warning: #99610a; --material-danger: #b82933;
+}
+body.overlay-mode[data-overlay-material] {
+  --overlay-error: var(--ui-danger-override, var(--material-danger));
+  --warning: var(--ui-warning-override, var(--material-warning));
+  --danger: var(--ui-danger-override, var(--material-danger));
+}
+:root[data-ui-material] {
+  color-scheme: var(--material-scheme);
+  --bg: var(--material-background); --panel: var(--material-panel); --panel-2: var(--material-editor-panel);
+  --raised: var(--material-editor-panel); --line: var(--material-border); --text: var(--material-text);
+  --muted: var(--material-muted); --accent: var(--material-accent); --accent-2: var(--material-selection);
+  --status: var(--material-success); --good: var(--material-success);
+  --warning: var(--ui-warning-override, var(--material-warning));
+  --danger: var(--ui-danger-override, var(--material-danger)); --bad: var(--danger);
+  --radius: var(--material-radius); --ui-control-radius: var(--material-control-radius);
+  --ui-input: var(--material-input); --ui-sidebar: var(--material-sidebar); --ui-surface: var(--material-surface);
+  --ui-hover: color-mix(in srgb, var(--material-panel), var(--material-accent) 12%);
+  --ui-pressed: color-mix(in srgb, var(--material-panel), var(--material-accent) 22%);
+  --ui-on-accent: var(--material-ink); --ui-selection: var(--material-selection); --ui-border-strong: var(--material-strong);
+  --ui-editor-bg: var(--material-background); --ui-editor-panel: var(--material-editor-panel);
+  --ui-shadow: 0 3px 9px rgb(23 17 33 / calc(.16 * var(--ui-shadow-strength, 1))), inset 0 1px 0 rgb(255 255 255 / calc(.15 * var(--ui-shadow-strength, 1)));
+  --ui-button-shadow: 0 2px 3px rgb(21 16 26 / calc(.17 * var(--ui-shadow-strength, 1))), inset 0 1px 0 rgb(255 255 255 / calc(.19 * var(--ui-shadow-strength, 1)));
+  --ui-field-shadow: inset 0 2px 3px rgb(22 17 26 / calc(.19 * var(--ui-shadow-strength, 1))), inset 0 -1px 0 rgb(255 255 255 / calc(.07 * var(--ui-shadow-strength, 1)));
+}
+:root[data-ui-material] body:not(.overlay-mode) :is(.game-card, .project-tile):hover:not(:disabled) {
+  background: var(--material-surface); border-color: var(--material-accent);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / calc(.21 * var(--ui-shadow-strength, 1))), 0 5px 13px rgb(21 16 26 / calc(.21 * var(--ui-shadow-strength, 1)));
+}
+.appearance-preset[data-ui-material] .appearance-swatch {
+  background: var(--material-surface); background-color: var(--material-editor-panel);
+  border-color: var(--material-border); border-radius: min(12px, var(--material-radius));
+  box-shadow: inset 0 1px 0 #ffffff3b;
+}
+.appearance-preset[data-ui-material] .appearance-swatch::before {
+  background: var(--material-input); border: 1px solid var(--material-border);
+  border-radius: var(--material-control-radius); box-shadow: inset 0 1px 2px #20162a14;
+}
+.appearance-preset[data-ui-material] .appearance-swatch::after {
+  background: var(--material-accent); border-radius: var(--material-control-radius);
+  box-shadow: inset 0 1px 0 #ffffff55, 0 1px 2px #20162a22;
+}
+
+:root:is([data-ui-material=blueprint], [data-ui-material=contour]) body:not(.overlay-mode),
+body.overlay-mode:is([data-overlay-material=blueprint], [data-overlay-material=contour]) {
+  background: var(--material-paper), var(--material-background); background-attachment: fixed;
+}
+.appearance-preset:is([data-ui-material=blueprint], [data-ui-material=contour]) .appearance-swatch {
+  background: var(--material-paper), var(--material-editor-panel);
+}
+.appearance-preset[data-ui-material=blueprint] .appearance-swatch { background-size: 48px 48px, 48px 48px, 12px 12px, 12px 12px; }
+.appearance-preset[data-ui-material=lumen] .appearance-swatch {
+  background: radial-gradient(ellipse at 80% 25%, #ffdda826, transparent 65%), var(--material-panel);
+  border-color: #8b7a60;
+}
+.appearance-preset[data-ui-material=tracer] .appearance-swatch { border-color: var(--material-accent); box-shadow: inset 0 0 9px #7cc4ff1c; }
+
+/* Drafting and print retain their intentionally flat controls. */
+:root[data-ui-material=blueprint], body.overlay-mode[data-overlay-material=blueprint] {
+  --ui-shadow: none; --ui-button-shadow: none; --ui-field-shadow: none;
+  --material-shadow: none; --material-field-shadow: none; --material-button: var(--material-input);
+}
+:root[data-ui-material=blueprint] body:not(.overlay-mode) :is(.button, .actions button, .row > button, .search-field):is(:hover, :focus-within):not(:disabled),
+body.overlay-mode[data-overlay-material=blueprint] :is(.button, .overlay-home, .overlay-shortcut, .search-field):is(:hover, :focus-within):not(:disabled) {
+  background-image: repeating-linear-gradient(135deg, transparent 0 5px, #e8f1ff12 5px 6px);
+}
+:root[data-ui-material=blueprint] body:not(.overlay-mode) :is(.button, .actions button, .row > button):active:not(:disabled),
+body.overlay-mode[data-overlay-material=blueprint] :is(.button, .overlay-home, .overlay-shortcut):active:not(:disabled) {
+  background-image: repeating-linear-gradient(135deg, transparent 0 4px, #e8f1ff29 4px 5px);
+}
+:root[data-ui-material=blueprint] body:not(.overlay-mode) :is(.game-card, .project-tile):hover:not(:disabled) { box-shadow: none; }
+
+:root[data-ui-material=halftone], body.overlay-mode[data-overlay-material=halftone] {
+  --ui-shadow: 4px 4px 0 rgb(30 27 24 / calc(.32 * var(--ui-shadow-strength, 1)));
+  --ui-button-shadow: 2px 2px 0 rgb(30 27 24 / calc(.42 * var(--ui-shadow-strength, 1)));
+  --ui-field-shadow: none; --material-shadow: var(--ui-button-shadow); --material-field-shadow: none;
+  --material-button: var(--material-input);
+}
+:root[data-ui-material=halftone] body:not(.overlay-mode) :is(.game-card, .project-tile, .tool-card, .card, .detail-icon),
+body.overlay-mode[data-overlay-material=halftone] :is(.control-row, .detail-icon) { border-width: 1.5px; box-shadow: var(--ui-shadow); }
+:root[data-ui-material=halftone] body:not(.overlay-mode) :is(.game-card, .project-tile):hover:not(:disabled) { box-shadow: var(--ui-shadow); }
+.appearance-preset[data-ui-material=halftone] .appearance-swatch { border-width: 1.5px; box-shadow: 3px 3px 0 #1e1b184d; }
+:root:is([data-ui-material=lumen], [data-ui-material=tracer]) {
+  --ui-shadow: 0 3px 9px rgb(0 0 0 / calc(.25 * var(--ui-shadow-strength, 1)));
+  --ui-button-shadow: 0 2px 3px rgb(0 0 0 / calc(.2 * var(--ui-shadow-strength, 1)));
+}
+body.overlay-mode:is([data-overlay-material=lumen], [data-overlay-material=tracer]) {
+  --material-button: var(--material-input);
+  --material-shadow: 0 2px 3px rgb(0 0 0 / calc(.2 * var(--ui-shadow-strength, 1)));
+}
+
+/* Only the gel face compresses. Its parent retains the original hit target and focus ring. */
+:root:is([data-ui-material=gel_drop], :has(> body.overlay-mode[data-overlay-material=gel_drop])) :is(.button, .actions button) {
+  position: relative; isolation: isolate; --gel-face: var(--material-editor-panel);
+  background: transparent; border-color: transparent; box-shadow: none;
+}
+:root:is([data-ui-material=gel_drop], :has(> body.overlay-mode[data-overlay-material=gel_drop])) :is(.button, .actions button):is(:hover, :active):not(:disabled) {
+  background: transparent; border-color: transparent; box-shadow: none;
+}
+:root:is([data-ui-material=gel_drop], :has(> body.overlay-mode[data-overlay-material=gel_drop])) :is(.button, .actions button).primary { --gel-face: var(--accent); }
+:root:is([data-ui-material=gel_drop], :has(> body.overlay-mode[data-overlay-material=gel_drop])) :is(.button, .actions button)::before {
+  content: ''; position: absolute; inset: -1px; z-index: -1; pointer-events: none;
+  border: 1px solid var(--material-border); border-radius: inherit;
+  background: radial-gradient(ellipse at 30% -25%, #ffffff4d, transparent 68%), var(--gel-face);
+  box-shadow: var(--ui-button-shadow); transition: transform var(--ui-fast-duration);
+}
+:root:is([data-ui-material=gel_drop], :has(> body.overlay-mode[data-overlay-material=gel_drop])) :is(.button, .actions button):hover:not(:disabled)::before {
+  border-color: var(--material-accent);
+}
+:root:is([data-ui-material=gel_drop], :has(> body.overlay-mode[data-overlay-material=gel_drop])) :is(.button, .actions button):active:not(:disabled)::before {
+  box-shadow: var(--ui-field-shadow);
+}
+@media (prefers-reduced-motion: no-preference) {
+  :root[data-ui-motion=on]:is([data-ui-material=gel_drop], :has(> body.overlay-mode[data-overlay-material=gel_drop])) :is(.button, .actions button):active:not(:disabled)::before {
+    transform: scale(.98, .87);
+  }
+}
+
+@keyframes electui-light-shift { from { background-position: 0% 50%; } to { background-position: 100% 50%; } }
+@media (prefers-reduced-motion: no-preference) {
+  :root[data-ui-motion=on][data-ui-material] body:not(.overlay-mode) :is(.game-card, .project-tile):is(:hover, :focus-visible),
+  :root[data-ui-motion=on][data-ui-material] body:not(.overlay-mode) .detail-icon,
+  :root[data-ui-motion=on] .appearance-preset[data-ui-material]:is(:hover, :focus-visible) .appearance-swatch {
+    animation: var(--material-lighting) calc(9s / var(--ui-motion-speed, 1)) ease-in-out infinite alternate;
+  }
+}

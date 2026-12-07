@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup><OutputType>Exe</OutputType><TargetFramework>net10.0-windows</TargetFramework><AssemblyName>Barotrauma.Extended.Setup</AssemblyName></PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../../../src/TrainerStudio.Core/TrainerStudio.Core.csproj" />
+    <Compile Include="../GameCompatibility.cs" Link="GameCompatibility.cs" />
+    <Compile Include="../../../src/TrainerStudio.App/Services/ProfileStore.cs" Link="ProfileStore.cs" />
+    <Compile Include="../../../src/TrainerStudio.App/Services/TrainerPackageService.cs" Link="TrainerPackageService.cs" />
+    <EmbeddedResource Include="../../Barotrauma.Basic/scripts/*.csx" LogicalName="Legacy.%(Filename)%(Extension)" />
+    <Compile Remove="SelfTest/**/*.cs" />
+    <InternalsVisibleTo Include="Barotrauma.Extended.Setup.SelfTest" />
+  </ItemGroup>
+</Project>

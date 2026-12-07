@@ -1,0 +1,5 @@
+- Added a dedicated x64 Bloons TD 6 adapter loader with explicit process identity, accepted-build, and DLL hash checks.
+- Restricted loading to the fixed native adapter filename and `LoadLibraryW`; rejected already loaded adapters.
+- Acquired the shared Trainer Studio coordinator and worker leases before write/thread access so an existing trainer or debugger attachment blocks loading.
+- Resolved forwarded system exports through the actual containing module and matching target path.
+- Added bounded waiting, pending-thread buffer preservation, exact loaded-module confirmation, and argument/address self-tests without game access.

@@ -1,0 +1,42 @@
+[
+  {
+    "name": "Inspect run and survivor",
+    "description": "Show the current survivor, health and shield, stage, run clock, difficulty, team level and gold.",
+    "script": "run/inspect-run.csx"
+  },
+  {
+    "name": "Give gold",
+    "description": "Award 1–100,000 run gold. Items that convert gold to experience keep their normal behavior.",
+    "script": "run/give-gold.csx"
+  },
+  {
+    "name": "Give team experience",
+    "description": "Grant 1–100,000 experience to the local survivor’s team for this run.",
+    "script": "run/give-team-xp.csx"
+  },
+  {
+    "name": "Set difficulty clock",
+    "description": "Set the elapsed run time in whole minutes. The game uses this clock to scale difficulty.",
+    "script": "run/set-clock.csx"
+  },
+  {
+    "name": "Pause or resume difficulty clock",
+    "description": "Switch the run clock’s forced pause on or off. Enemies and the rest of the game keep moving.",
+    "script": "run/pause-clock.csx"
+  },
+  {
+    "name": "Finish teleporter charge",
+    "description": "Fill an active teleporter’s charge bar. The encounter still requires its bosses to be defeated.",
+    "script": "run/charge-teleporter.csx"
+  },
+  {
+    "name": "Request a stage portal",
+    "description": "Ask the current teleporter to attempt a blue Bazaar portal or a gold Gilded Coast portal when its event completes.",
+    "script": "run/request-portal.csx"
+  },
+  {
+    "name": "Add a Mountain Shrine challenge",
+    "description": "Add one Mountain Shrine stack to an idle teleporter, up to ten total. The game increases its boss challenge and rewards.",
+    "script": "run/mountain-shrine.csx"
+  }
+]

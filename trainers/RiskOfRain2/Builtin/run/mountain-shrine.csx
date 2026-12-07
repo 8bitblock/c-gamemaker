@@ -1,0 +1,10 @@
+var teleporter = game.Types.TeleporterInteraction.instance ?? throw new InvalidOperationException("This stage has no teleporter.");
+if (!teleporter.get_isIdle()) throw new InvalidOperationException("Add the challenge before activating the teleporter.");
+int before = teleporter.get_shrineBonusStacks();
+if (before < 0 || before >= 10) throw new InvalidOperationException("The teleporter already has the maximum supported shrine stacks or is unavailable.");
+if (teleporter.bossGroup == null) throw new InvalidOperationException("The teleporter's boss group is not ready.");
+teleporter.AddShrineStack();
+int after = teleporter.get_shrineBonusStacks();
+if (after <= before) throw new InvalidOperationException("The teleporter did not add a Mountain Shrine stack.");
+ReportState("ror2.mountain", "Mountain Shrine stacks", $"{after}", "Current teleporter");
+Log($"Mountain Shrine stacks: {before} → {after}.");

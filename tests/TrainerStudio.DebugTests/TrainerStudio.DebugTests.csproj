@@ -1,0 +1,5 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup><OutputType>Exe</OutputType></PropertyGroup>
+  <ItemGroup><ProjectReference Include="../../src/TrainerStudio.Core/TrainerStudio.Core.csproj" /><ProjectReference Include="../../src/TrainerStudio.DebugWorker/TrainerStudio.DebugWorker.csproj" /></ItemGroup>
+  <ItemGroup><Compile Remove="Fixture/**/*.cs" /></ItemGroup>
+</Project>

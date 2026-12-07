@@ -1,0 +1,1 @@
+SwitchGroup(KerbalSpaceProgramKSPActionGroup.RCS, "RCS");

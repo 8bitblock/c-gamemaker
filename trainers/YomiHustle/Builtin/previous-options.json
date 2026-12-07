@@ -1,0 +1,118 @@
+{
+  "schemaVersion": 1,
+  "previousNames": {
+    "actions/inspect.csx": ["Inspect fighter"],
+    "actions/turn.csx": ["Inspect turn"],
+    "actions/health.csx": ["Set health percentage"],
+    "actions/super.csx": ["Set super bars"],
+    "actions/burst.csx": ["Refill burst"],
+    "actions/air.csx": ["Refresh air moves"],
+    "actions/cancels.csx": ["Refill free cancels"],
+    "actions/option.csx": ["Refill air option meter"],
+    "actions/resources.csx": ["Set infinite resources"],
+    "actions/burst-meter.csx": ["Set burst meter"],
+    "actions/free-cancels.csx": ["Set free cancel count"],
+    "actions/di.csx": ["Set directional influence"],
+    "actions/parry.csx": ["Set perfect parry assist"]
+  },
+  "controls": {
+    "actions/inspect.csx": [
+      "befb3c0501f233dd610771bee7a6bca2e72887b9ea8283bbd033dac7e77f006e",
+      "03e5bc39731f737a99ed0588058bcb82ae33f51b3684e3c254286cb1e7902974",
+      "2ed90f26afde59c9d1e582d11166a99e4ee00141e62e053a9cc1808729314506",
+      "3c27dbdc8f81c64a9461363b0191740a9af78baf675ad824593235bac123b9bd",
+      "6345e4eb473763d3cbac1e6d0512d51d7dac36833292a26e816bf95a700da7e5"
+    ],
+    "actions/turn.csx": [
+      "1611066a696eae09ff966b855f1ad08f7e09c1db7023859ed3f3aeaa3355d10f",
+      "ad1e769da0421e3f87ea8807236351014b9a0fef52b8cf8ff05768ca754acc8b",
+      "473c736a59fdb2030b094ca884f78cff4ed1bd028dd7717384a238030837abf2",
+      "1c9e6c75494c015f24ce945edcb59f3deadacacc368232b4d143b0075bfa1580"
+    ],
+    "actions/mp-ready.csx": [
+      "be59d52883c05ed89502d246cf1ae62abebe24de961a2e09a70ab7de0b871839",
+      "1ff83a167ab1fe67765fb54a3cc80e9c4e3e46ac5e14b0cafb2066577f8a62af",
+      "12462f089b64d3083a7e32191a41dc97b1942598a8794a936d80673318105993",
+      "f64cb99c6252f6eaf3aa6e9584ac1f70562936340e76a31158ece2f946db1713"
+    ],
+    "actions/mp-read.csx": [
+      "3cbc3ab2efd19d2c0cce7b65289871620c9af566afc9915bfa59f72a1463fbe8",
+      "038e8c151b4af4a2862ca7d1194d14d0a913f5cc1094bb577a4d87cf756c7595",
+      "f43cfa73642d37a25cd4d32238d5b12bcf53208407cf8cc8c55cb88bd81b03b8",
+      "ebd598f72e785f4373ed1e1e2f825a9dcbc6e385a0af30527f982f3703927c36"
+    ],
+    "actions/health.csx": [
+      "6d9fd276f3dac88c421cff9d177905c10eecdb752ab526f35405631f9ab23b3f",
+      "36d71caee283840a85d4a9c5ddf30e0dcae51cb0a3fb14ddf76abb03474f7ff6",
+      "e9a350bc5d6d6268ab69af52799c042fecdb90cceaa3b2cbf4aefc519794b5aa",
+      "0093449363d7aa4bb991f675cf02e4be0b7eed7437c4b5aad3c0d1f564997dfe",
+      "e45205fc4abcef81c35f33efd218efbc8e0571c5cbc60d55b6cee3702f3fbdcd"
+    ],
+    "actions/super.csx": [
+      "eb6fd0c2e79b24ab2911941182741106314465fbe5c48502ca241ba6d76f0af6",
+      "f922f5d904268292c77f8f460091c52b988063579240002c600d6c253f53ca3f",
+      "db4cf848b9cf2d578bf98f6d092e66672efe80a29db2e420879bc149421d0a6f",
+      "3235cef6fb7163f8b4a4473dda9d91bdaedd1c964099d5ef6136db20c07e7116",
+      "158908006f47b041e1cd78342540891e37c272c7e80e4931f61b6ea5ea2566a0"
+    ],
+    "actions/burst.csx": [
+      "4e5e9d9f3ad1722afbb771222a78ec233e0c28708125e17c39848da5aa02d3c2",
+      "c00b57248a0b350fe9c6ca95e1b076a15e2882f4bf752e7f3d728a35c7b3c823",
+      "d93eb15f2502ac914c556e73c2f40f1036321f8117d6b9bfb849b5349397b1e3",
+      "cca0e5927f149face1215a35d8f620cbc52fe7e6a13a57dc319d04f2bca451a4",
+      "38a3af05f82bed2a9b3674d88ad74402d01739b54251863687880f20aeb9e36e"
+    ],
+    "actions/air.csx": [
+      "5448b551cbe63304408885804a9a81b589c2b01152abeaeb61f4c4772c1752e8",
+      "e6fd589f3eb51f7b1d358f0e34c37e0418e89c8b830589f4d616d2ba7c7d9394",
+      "1ca0a6c945e123deef48201ade14bb354c040d5962a969737df5a69e58f80848",
+      "29f6d32af6eb34a5b1b115b664e6b2aa617152a76eefdcd0550c5e90872fec55",
+      "9c2db777c7cd79f37730d5e14f4745ea8baf0601a4a8c6ff0bfd1ea4c90573b0"
+    ],
+    "actions/cancels.csx": [
+      "55eb0196ac103e0a12204fea8ee838efdb3d3d0515b024f78ac9c09f994833b2",
+      "bb8d55e2cb1f1c305651438bc549407a5c2116991e2011d44dbbc5b379c7c73b",
+      "e0795249f6fd6304bb1cc2c1c7b39f70545942a57a9ffac51b2e026ace73e182",
+      "a5b3b54d2dd5f2ff889c2d1d126c46f151e63fe11c99ab04a9727081b579b020",
+      "38b05591d80be7a03736c4cd7bfa4bf773e6983f7f546875f9ac5637303674cc"
+    ],
+    "actions/option.csx": [
+      "ca0d673dd8966e07dde56d282bd1e74dad072b816d8782278e4b76d33282a538",
+      "b6b66615e89359a107642e02343b76e8282acfee373de17d717059c1d04e7168",
+      "5e47e3c5707b63b587926c71c1fbac05a74e83cb7c43c0660841c8c2e147e78b",
+      "b4c8a7f2a14375077ac918b0304b5097b69e2b328e51431b0225cec66331c0c2",
+      "053a321e67dfc57c00ce6d645856e8d4b5918c6643f0c0996e98b1aac2a77c6b"
+    ],
+    "actions/resources.csx": [
+      "b56c0a26239c306e166a73dcdbc33ad606686fd06eb78236b7cecfde7ed9636a",
+      "19ed2967930fb8e6a58c9e41cc3c1a4cf3282d48b07616038c85f9b2c0ee2a58",
+      "4a5cfed4f5a19ca74b0df553d9cbc48aa0de80ff7d81f74d7ef22b8b83168df4",
+      "3ff9b6882d5dee37c8ba6394cee16b0705c1478790f765487a276eed5c3ee832",
+      "5132efcffe46a113f29ae8b6705e326a27c60056281939c69ef1ed832dc92c18"
+    ],
+    "actions/burst-meter.csx": [
+      "a5be0a9b4239907529890297d90e5e0e5dfc526c13eced02d00b77f30a36fbf9",
+      "0b8970a45ba12aa9aeeda5f5f86ab83c01564883b2ac2d6ea35a0e527cb0f989",
+      "8165808b3c0aae9b87369332b42f13f527776927a3cab2381ebcd5ed6135760a",
+      "1dfdbb7539dd21cdfe3a863202efdf175d9d8854b12e9acf808139c16a985ea2"
+    ],
+    "actions/free-cancels.csx": [
+      "890deada880a960de12683b736e431fe9833dfc688f89b0d7d622b6298e92b0a",
+      "cc76b73b896b6612a84235cfaf33a00ae139179ef699bcc3220e7adbeba7604e",
+      "c7b953a60f7831b51fe648c13e3e1f713c720a883aa72c03d16a6ce2c5cd6e5c",
+      "76f20d5bf648e71ae7c02bf89b300213e01e1b0409404cb41ce0d578be4b9b63"
+    ],
+    "actions/di.csx": [
+      "4bfd8b5c3ef7fbbd9516a11d3e31b6ef55bb0c16e268719dd1987eadc666a7f5",
+      "6bdb8f67cdce09759bb2182c7807a97e647088ac067f000313369fb83b381aab",
+      "d0584e07107355cfc8f9741a0944f08708ab5d107c1071666b75326cb2f1802a",
+      "91c7ad8d522da85c333be94b61b2bd03f490f6aa5eb46a398a5aba620092eb87"
+    ],
+    "actions/parry.csx": [
+      "741d749ce3310c48712f979b3fe92f2e3c9ca33d3b67617922df6a32671b89b1",
+      "63a76bdcbf9e225f9306075c9de626fdd1021a3fbf501c9b0bf018948abd7fea",
+      "8c0a796471b05725e77fbe433c4050b398c89d6c5ebbe8c95dfb7d41860560c3",
+      "1060733488ce8329f30c6d28376f906ec9ca3655119722f2be0dce47ff5e9246"
+    ]
+  }
+}

@@ -1,0 +1,70 @@
+{
+  "InspectOnly": true,
+  "ExecutablePath": "B:\\SteamLibrary\\steamapps\\common\\BloonsTD6\\BloonsTD6.exe",
+  "Fields": [
+    {
+      "Recipe": {
+        "Kind": "PointerChain",
+        "Module": "GameAssembly.dll",
+        "PointerOffsets": [
+          184,
+          0,
+          192,
+          40,
+          600,
+          24,
+          48,
+          16,
+          40
+        ],
+        "Offset": 82986608
+      },
+      "Name": "Cash",
+      "Minimum": "0",
+      "ValueKind": "Float64",
+      "Id": "a3c69060-edb7-4a5a-808d-fcc2f2084555",
+      "Maximum": "1000000000"
+    },
+    {
+      "Recipe": {
+        "Kind": "PointerChain",
+        "Module": "GameAssembly.dll",
+        "PointerOffsets": [
+          184,
+          0,
+          192,
+          40,
+          656,
+          40
+        ],
+        "Offset": 82986608
+      },
+      "Name": "Lives",
+      "Minimum": "0",
+      "ValueKind": "Float64",
+      "Id": "92205e5b-576b-4d5a-b09d-b6351a5ddd0f",
+      "Maximum": "1000000000"
+    },
+    {
+      "Recipe": {
+        "Kind": "PointerChain",
+        "Module": "GameAssembly.dll",
+        "PointerOffsets": [
+          184,
+          0,
+          192,
+          40,
+          624,
+          40
+        ],
+        "Offset": 82986608
+      },
+      "Name": "Shield",
+      "Minimum": "0",
+      "ValueKind": "Float64",
+      "Id": "e1eee8a8-cc17-4aac-a6aa-05306938df48",
+      "Maximum": "1000000000"
+    }
+  ],
+  "Name": "Bloons TD 6 - verified match inspector"
+}

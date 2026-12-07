@@ -1,0 +1,10 @@
+[
+  { "name": "Find an item in the catalog", "description": "Search this build's internal item names, or enter * to browse. Shows up to eight matches with their numeric IDs, translated names and availability in this run.", "script": "inventory/find-items.csx" },
+  { "name": "Give or remove item stacks", "description": "Enter a droppable item's internal name or numeric ID. A positive amount adds regular run stacks and a negative amount removes them. Temporary and rented stacks are left alone.", "script": "inventory/adjust-item-stacks.csx" },
+  { "name": "Inspect held items", "description": "Read a page of the survivor's item acquisition order with item IDs, names, regular stacks and total stacks.", "script": "inventory/inspect-items.csx" },
+  { "name": "Browse equipment catalog", "description": "List twelve equipment definitions starting at a numeric ID. Shows internal names, translated names and which equipment can be selected this run.", "script": "inventory/browse-equipment.csx" },
+  { "name": "Equip gear in the active slot", "description": "Replace the currently selected equipment with a droppable, available item from the equipment catalog. Other equipment slots and sets are preserved.", "script": "inventory/equip-gear.csx" },
+  { "name": "Recharge active equipment", "description": "Restock the missing charges of the currently selected equipment up to the game's charge limit.", "script": "inventory/recharge-equipment.csx", "hotkey": "Ctrl+Shift+F2" },
+  { "name": "Refill one skill", "description": "Choose primary, secondary, utility or special to refill that skill to the survivor's current stock limit.", "script": "inventory/refill-skill.csx" },
+  { "name": "Apply an ammo pack", "description": "Use the game's ammo-pack action once on the survivor. Each eligible skill gains its normal recharge amount.", "script": "inventory/ammo-pack.csx", "hotkey": "Ctrl+Shift+F3" }
+]

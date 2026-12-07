@@ -1,0 +1,27 @@
+{
+  "name": "trainer-launcher",
+  "version": "0.1.0",
+  "private": true,
+  "description": "A dedicated library for trainers published from Trainer Maker",
+  "author": "Trainer Studio",
+  "license": "UNLICENSED",
+  "main": "index.cjs",
+  "engines": {
+    "node": "^22.22.2 || ^24.15.0 || >=26.0.0"
+  },
+  "scripts": {
+    "start": "electron .",
+    "test": "node --test tests/*.test.cjs",
+    "test:isolated": "node --require ./tests/helpers/no-processes.cjs --experimental-test-isolation=none --test tests/no-processes.test.cjs tests/appearance.test.cjs tests/material-pointer.test.cjs tests/maker-authoring.test.cjs tests/maker-shell.test.cjs tests/maker-helper.test.cjs tests/maker-discovery-handoff.test.cjs tests/maker-memory-debug.test.cjs tests/maker-project-workflow.test.cjs tests/maker-portable.test.cjs tests/maker-completion.test.cjs tests/maker-main.test.cjs tests/maker-mode.test.cjs tests/renderer.test.cjs tests/main.test.cjs tests/validation.test.cjs tests/keybindings.test.cjs tests/notifications.test.cjs tests/search.test.cjs tests/overlay-lock.test.cjs tests/overlay-preferences.test.cjs tests/drawing.test.cjs",
+    "package": "electron-packager . \"Trainer Launcher\" --platform=win32 --arch=x64 --out=../../artifacts/launcher --overwrite --asar --ignore=tests --ignore=package-lock.json --ignore=\"/node_modules/monaco-editor/(esm|dev)/\"",
+    "maker": "electron . --maker"
+  },
+  "devDependencies": {
+    "@electron/packager": "20.3.0",
+    "electron": "45.0.0",
+    "jsdom": "30.1.3"
+  },
+  "dependencies": {
+    "monaco-editor": "0.57.0"
+  }
+}

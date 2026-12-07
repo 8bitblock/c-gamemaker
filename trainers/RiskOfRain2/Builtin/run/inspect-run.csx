@@ -1,0 +1,17 @@
+var sceneInfo = game.Types.SceneInfo.get_instance();
+var scene = sceneInfo?.get_sceneDef2();
+var teamManager = game.Types.TeamManager.instance;
+var sceneName = scene?.get_baseSceneName() ?? "Unknown stage";
+var clock = run.GetRunStopwatch();
+var survivor = body.GetDisplayName();
+var funds = master.get_money();
+var level = teamManager?.GetTeamLevel(master.get_teamIndex());
+ReportState("ror2.survivor", "Survivor", survivor, "Local player");
+ReportState("ror2.health", "Health", $"{health.health:0.#} / {health.get_fullHealth():0.#}", survivor);
+ReportState("ror2.shield", "Shield / barrier", $"{health.shield:0.#} / {health.barrier:0.#}", survivor);
+ReportState("ror2.stage", "Current scene", sceneName, $"{run.stageClearCount} stages cleared");
+ReportState("ror2.time", "Run clock", $"{(int)(clock / 60)}m {(int)(clock % 60)}s", run.get_isRunStopwatchPaused() ? "Paused" : "Running");
+ReportState("ror2.difficulty", "Difficulty coefficient", $"{run.difficultyCoefficient:0.00}", "Current run");
+ReportState("ror2.gold", "Gold", $"{funds}", survivor);
+if (level.HasValue) ReportState("ror2.team-level", "Team level", $"{level.Value}", "Current run");
+Log($"{survivor} in {sceneName}. Gold: {funds}.");

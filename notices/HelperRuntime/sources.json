@@ -1,0 +1,26 @@
+[
+  {
+    "Source": "https://github.com/BepInEx/BepInEx/archive/b782da4.zip",
+    "SourceSha256": "53F87CA8E5AB9891AB3E22AF0DC021A17B5BDC3F0FA917F815D6D0667D90B259",
+    "License": "https://raw.githubusercontent.com/BepInEx/BepInEx/b782da4/LICENSE",
+    "Name": "BepInEx-791"
+  },
+  {
+    "Source": "https://github.com/BepInEx/BepInEx/archive/refs/tags/v5.4.23.6.zip",
+    "SourceSha256": "CED5FEC76C315E54A775C56F3F04A2A0E62B5C3FB16B2D98F00A2A550BA7197E",
+    "License": "https://raw.githubusercontent.com/BepInEx/BepInEx/v5.4.23.6/LICENSE",
+    "Name": "BepInEx-5.4.23.6"
+  },
+  {
+    "Source": "https://github.com/BepInEx/Il2CppInterop/archive/refs/tags/v1.5.3.zip",
+    "SourceSha256": "32C37DC7CBD94AEB97A26BDCF14C551118062633D2E2D5491D258570F8B5DD9A",
+    "License": "https://raw.githubusercontent.com/BepInEx/Il2CppInterop/v1.5.3/LICENSE",
+    "Name": "Il2CppInterop-1.5.3"
+  },
+  {
+    "Source": "https://github.com/NeighTools/UnityDoorstop/archive/refs/tags/v4.6.0.zip",
+    "SourceSha256": "95A3D62F5CB2FC792F1DFC61E6B09F78E685E0966401E6F9E6FA58540249E0EA",
+    "License": "https://raw.githubusercontent.com/NeighTools/UnityDoorstop/v4.6.0/LICENSE",
+    "Name": "UnityDoorstop-4.6.0"
+  }
+]

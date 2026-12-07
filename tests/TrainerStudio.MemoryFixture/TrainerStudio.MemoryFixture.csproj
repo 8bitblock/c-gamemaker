@@ -1,0 +1,4 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup><OutputType>Exe</OutputType><PlatformTarget>AnyCPU</PlatformTarget></PropertyGroup>
+  <ItemGroup><Compile Include="../../src/TrainerStudio.TrainerWorker/NativeStoppedProcess.cs" Link="NativeStoppedProcess.cs" /></ItemGroup>
+</Project>

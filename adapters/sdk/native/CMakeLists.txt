@@ -1,0 +1,8 @@
+cmake_minimum_required(VERSION 3.21)
+project(TrainerStudioAdapter LANGUAGES CXX)
+set(CMAKE_MSVC_RUNTIME_LIBRARY "MultiThreaded$<$<CONFIG:Debug>:Debug>")
+add_library(TrainerStudioAdapter SHARED trainer_adapter.cpp adapter.cpp)
+target_include_directories(TrainerStudioAdapter PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}")
+target_compile_features(TrainerStudioAdapter PRIVATE cxx_std_20)
+target_compile_definitions(TrainerStudioAdapter PRIVATE UNICODE _UNICODE NOMINMAX)
+target_link_libraries(TrainerStudioAdapter PRIVATE windowsapp advapi32)

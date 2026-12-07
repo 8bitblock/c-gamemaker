@@ -1,0 +1,3 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup><TargetFramework>net8.0-windows</TargetFramework><OutputType>Exe</OutputType><PlatformTarget>x64</PlatformTarget><AssemblyName>AdapterFixture</AssemblyName></PropertyGroup>
+</Project>

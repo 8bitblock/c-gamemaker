@@ -1,0 +1,10 @@
+extends "res://StockPanel.gdc"
+
+const Widgets = preload("res://PredictionWidgets.gd")
+
+# Only the graphical control values are supplied by the fixture. Buffering,
+# delayed emission, stock extras and opposing category refresh run the
+# original ActionButtons functions in the companion pack excerpt.
+func preview(action,data,extra):
+    Widgets.choose(self, action, data, extra)
+    send_ui_action(action)

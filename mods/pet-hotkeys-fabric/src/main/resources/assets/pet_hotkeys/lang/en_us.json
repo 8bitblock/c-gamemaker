@@ -1,0 +1,12 @@
+{
+  "key.category.pet_hotkeys.pets": "Pet Hotkeys",
+  "key.pet_hotkeys.tame": "Auto-tame reachable mobs",
+  "key.pet_hotkeys.sit": "Sit reachable pets",
+  "key.pet_hotkeys.stand": "Stand reachable pets",
+  "message.pet_hotkeys.not_ready": "Stop using items, sneaking or riding first.",
+  "message.pet_hotkeys.none": "No eligible pets in reach. Move closer or let parrots land.",
+  "message.pet_hotkeys.started": "Pets: %s nearby. Press the same hotkey to cancel.",
+  "message.pet_hotkeys.cancelled": "Pet Hotkeys: stopped.",
+  "message.pet_hotkeys.dismount": "Pet Hotkeys: stopped. Dismount manually before starting again.",
+  "message.pet_hotkeys.finished": "Pets: %s confirmed, %s clicks, %s skipped, %s need items"
+}

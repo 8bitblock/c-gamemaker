@@ -1,0 +1,60 @@
+#r "trainer-helper:17137b155871a229c279fa368dcc739ede479b05f9f94fe12e5908fc6cc4cb36"
+using System;
+
+Cancellation.ThrowIfCancellationRequested();
+var game = new BloonsTD6TowerAndPowerWorkshopGame(Api);
+var match = game.Types.InGame.instance;
+var bridge = match?.bridge;
+if (match == null || bridge == null)
+    throw new InvalidOperationException("Start a single player match first.");
+if (match.get_IsCoop() || match.coopGame != null || bridge.get_IsSpectatorMode() || bridge.GetPlayerCount() != 1)
+    throw new InvalidOperationException("This control requires one local player.");
+if (match.get_IsActiveRace())
+    throw new InvalidOperationException("This control is unavailable during a race.");
+var simulation = bridge.get_Simulation();
+var player = match.get_PlayerOne();
+if (simulation == null || simulation.get_IsDestroyed() || simulation.get_GameOver() || player == null)
+    throw new InvalidOperationException("An active match is required.");
+var model = simulation.model ?? throw new InvalidOperationException("The match model is unavailable.");
+
+const string PowerId = "GlueTrap";
+var power = model.GetPowerWithId(PowerId);
+if (power == null || power.get_PowerId() != PowerId)
+    throw new InvalidOperationException("Glue Trap is not available in this match.");
+if (power.isDisabledByGameMode || match.lockPowerActivations)
+    throw new InvalidOperationException("Glue Trap is disabled in this match.");
+if (!power.canBeActivatedBetweenRounds && !bridge.AreRoundsActive())
+    throw new InvalidOperationException("Start the next round before using Glue Trap.");
+
+// Assign the listed hotkey and keep the pointer over the map for cursor mode.
+// Use coordinate mode for the trainer button; X/Y are map coordinates.
+int positionMode = Inputs.Number<int>("positionMode", 0, "Position: 0 = cursor, 1 = coordinates");
+float x = Inputs.Number<float>("x", 0f, "Map X");
+float y = Inputs.Number<float>("y", 0f, "Map Y");
+GameVector2 location;
+if (positionMode == 0)
+{
+    var input = player.get_inputManager();
+    if (input == null || !input.cursorInWorld || !match.IsCursorInWorld(input))
+        throw new InvalidOperationException("Keep the pointer over the map and use this control's hotkey, or select coordinate mode.");
+    location = input.get_CursorPositionWorld();
+}
+else if (positionMode == 1)
+{
+    if (float.IsNaN(x) || float.IsInfinity(x) || float.IsNaN(y) || float.IsInfinity(y) ||
+        Math.Abs(x) > 1000f || Math.Abs(y) > 1000f)
+        throw new InvalidOperationException("Enter finite map coordinates between -1000 and 1000.");
+    location = new GameVector2(x, y);
+}
+else
+{
+    throw new InvalidOperationException("Position mode must be 0 for cursor or 1 for coordinates.");
+}
+
+if (!bridge.CheckPowerLocation(location, power))
+    throw new InvalidOperationException("The game rejected this location for Glue Trap.");
+Cancellation.ThrowIfCancellationRequested();
+// The game's map-spawn path is separate from ordinary account-stock consumption.
+bridge.ActivateEditorPower(location, power);
+Log("Glue Trap activation requested for the current match.");
+

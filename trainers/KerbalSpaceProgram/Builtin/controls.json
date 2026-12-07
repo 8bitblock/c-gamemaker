@@ -1,0 +1,150 @@
+[
+  {
+    "name": "Inspect active vessel",
+    "description": "Read the active vessel, reference body, crew, mass, altitude and velocity.",
+    "script": "scripts/flight.csx",
+    "kind": "Script",
+    "hotkey": "Ctrl+Shift+F1",
+    "timeoutSeconds": 60
+  },
+  {
+    "name": "Inspect orbit",
+    "description": "Read periapsis, apoapsis, orbital period, inclination and eccentricity. Open trajectories have no apoapsis or period.",
+    "script": "scripts/orbit.csx",
+    "kind": "Script",
+    "timeoutSeconds": 60
+  },
+  {
+    "name": "Inspect delta-v",
+    "description": "Read KSP’s current, sea-level and vacuum delta-v estimates once the vessel calculation is ready.",
+    "script": "scripts/delta-v.csx",
+    "kind": "Script",
+    "timeoutSeconds": 60
+  },
+  {
+    "name": "Inspect CommNet link",
+    "description": "Read the active vessel’s home connection, control state and signal strength.",
+    "script": "scripts/commnet.csx",
+    "kind": "Script",
+    "timeoutSeconds": 60
+  },
+  {
+    "name": "Set main throttle",
+    "description": "Set the controllable vessel’s throttle to 0–100%. Pilot or controller input can take over immediately.",
+    "script": "scripts/throttle.csx",
+    "kind": "Script",
+    "timeoutSeconds": 60
+  },
+  {
+    "name": "Return to normal time",
+    "description": "Cancel automatic warp and return to 1×. Works while the active vessel is on rails.",
+    "script": "scripts/normal-time.csx",
+    "kind": "Script",
+    "timeoutSeconds": 60
+  },
+  {
+    "name": "Switch brakes",
+    "description": "Switch the active vessel’s brake action group and report its state.",
+    "script": "scripts/brakes.csx",
+    "kind": "Script",
+    "timeoutSeconds": 60
+  },
+  {
+    "name": "Switch landing gear",
+    "description": "Switch the gear action group. Deployment depends on the parts assigned to it.",
+    "script": "scripts/gear.csx",
+    "kind": "Script",
+    "timeoutSeconds": 60
+  },
+  {
+    "name": "Switch vessel lights",
+    "description": "Switch the light action group and report its state.",
+    "script": "scripts/lights.csx",
+    "kind": "Script",
+    "timeoutSeconds": 60
+  },
+  {
+    "name": "Switch RCS",
+    "description": "Switch the reaction control system action group on a controllable vessel.",
+    "script": "scripts/rcs.csx",
+    "kind": "Script",
+    "timeoutSeconds": 60
+  },
+  {
+    "name": "Switch SAS",
+    "description": "Switch the stability assist action group and report its state.",
+    "script": "scripts/sas.csx",
+    "kind": "Script",
+    "timeoutSeconds": 60
+  },
+  {
+    "name": "Set SAS guidance mode",
+    "description": "Select a stock SAS mode by name. Pilot, probe and target availability are checked by the game.",
+    "script": "scripts/sas-mode.csx",
+    "kind": "Script",
+    "timeoutSeconds": 60
+  },
+  {
+    "name": "Switch custom action group",
+    "description": "Run any of your vessel’s ten configured action groups using its slot number.",
+    "script": "scripts/custom-group.csx",
+    "kind": "Script",
+    "timeoutSeconds": 60
+  },
+  {
+    "name": "Load engine propellant",
+    "description": "Deliver a chosen amount of liquid fuel, oxidizer or xenon gas through the vessel’s normal resource routes. Reports the amount accepted.",
+    "script": "scripts/load-propellant.csx",
+    "kind": "Script",
+    "timeoutSeconds": 60
+  },
+  {
+    "name": "Load monopropellant",
+    "description": "Deliver monopropellant for RCS. Reachable tank capacity limits the transfer.",
+    "script": "scripts/monopropellant.csx",
+    "kind": "Script",
+    "timeoutSeconds": 60
+  },
+  {
+    "name": "Recharge batteries",
+    "description": "Deliver ElectricCharge up to available battery capacity, including on unpowered vessels.",
+    "script": "scripts/recharge.csx",
+    "kind": "Script",
+    "timeoutSeconds": 60
+  },
+  {
+    "name": "Switch infinite propellant",
+    "description": "Switch KSP’s stock infinite propellant cheat for the game. Run again to reverse it.",
+    "script": "scripts/infinite-propellant.csx",
+    "kind": "Script",
+    "timeoutSeconds": 60
+  },
+  {
+    "name": "Switch infinite electricity",
+    "description": "Switch KSP’s stock infinite electricity cheat for the game. Run again to reverse it.",
+    "script": "scripts/infinite-electricity.csx",
+    "kind": "Script",
+    "timeoutSeconds": 60
+  },
+  {
+    "name": "Switch thermal protection",
+    "description": "Switch the game-wide stock cheat that ignores maximum part temperature. Run again to reverse it.",
+    "script": "scripts/thermal-protection.csx",
+    "kind": "Script",
+    "timeoutSeconds": 60
+  },
+  {
+    "name": "Switch unbreakable joints",
+    "description": "Switch the game-wide stock joint-strength cheat. Run again to reverse it.",
+    "script": "scripts/reinforce-joints.csx",
+    "kind": "Script",
+    "timeoutSeconds": 60
+  },
+  {
+    "name": "Switch crash protection",
+    "description": "Switch the stock no-crash-damage setting for the game. Run again to reverse it.",
+    "script": "scripts/crash-protection.csx",
+    "kind": "Script",
+    "timeoutSeconds": 60
+  }
+]

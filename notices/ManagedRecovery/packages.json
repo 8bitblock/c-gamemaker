@@ -1,0 +1,12 @@
+{
+  "id": "ICSharpCode.Decompiler",
+  "declaredDependencies": {
+    "System.Collections.Immutable": "9.0.0",
+    "System.Reflection.Metadata": "9.0.0"
+  },
+  "commit": "a6909b2e1062d2404a52711926fa74030bd96119",
+  "sha256": "1F76DF4D35193BA4EEB50FFCD84EAE381A2C48C67F95C1104DC406759448A811",
+  "version": "11.1.0.9782",
+  "repository": "https://github.com/icsharpcode/ILSpy",
+  "license": "MIT"
+}

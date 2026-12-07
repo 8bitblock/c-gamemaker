@@ -1,0 +1,13 @@
+[package]
+name = "studio-overlay"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+egui.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+studio-core = { path = "../studio-core" }
+studio-trainer = { path = "../studio-trainer" }
+studio-ui = { path = "../studio-ui" }

@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup><OutputType>Exe</OutputType><AllowUnsafeBlocks>true</AllowUnsafeBlocks><Platforms>AnyCPU;x64;x86</Platforms></PropertyGroup>
+  <ItemGroup>
+    <Compile Remove="third_party/**/*.cs" />
+    <Content Include="Licenses/*;THIRD-PARTY-NOTICES.md" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <ProjectReference Include="third_party/Mono.Debugger.Soft/Mono.Debugger.Soft.csproj" />
+    <ProjectReference Include="../TrainerStudio.Core/TrainerStudio.Core.csproj" />
+    <PackageReference Include="ClrDebug" Version="0.4.2" />
+    <PackageReference Include="dnlib" Version="4.5.0" />
+    <PackageReference Include="Microsoft.Diagnostics.DbgShim" Version="9.0.661903" GeneratePathProperty="true" />
+  </ItemGroup>
+</Project>

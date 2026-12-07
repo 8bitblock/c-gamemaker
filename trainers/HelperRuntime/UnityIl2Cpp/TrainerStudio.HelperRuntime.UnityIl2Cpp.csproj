@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net6.0</TargetFramework><AssemblyName>TrainerStudio.HelperRuntime.UnityIl2Cpp</AssemblyName><PlatformTarget>x64</PlatformTarget>
+    <CopyLocalLockFileAssemblies>true</CopyLocalLockFileAssemblies>
+    <CheckEolTargetFramework>false</CheckEolTargetFramework>
+    <HelperRuntimeComponents Condition="'$(HelperRuntimeComponents)' == ''">$(MSBuildThisFileDirectory)../../../.cache/helper-runtime-components</HelperRuntimeComponents>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../../../src/TrainerStudio.HelperRuntime/TrainerStudio.HelperRuntime.csproj" />
+    <Reference Include="BepInEx.Core"><HintPath>$(HelperRuntimeComponents)/il2cpp-791/BepInEx/core/BepInEx.Core.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="BepInEx.Unity.IL2CPP"><HintPath>$(HelperRuntimeComponents)/il2cpp-791/BepInEx/core/BepInEx.Unity.IL2CPP.dll</HintPath><Private>false</Private></Reference>
+  </ItemGroup>
+  <ItemGroup Condition="'$(RustNativeRuntime)' == 'true'">
+    <Compile Remove="Plugin.cs" />
+    <Compile Include="../../../rust/compat/TrainerStudio.ManagedTarget/UnityIl2Cpp/*.cs" Link="RustNative/%(Filename)%(Extension)" />
+  </ItemGroup>
+</Project>

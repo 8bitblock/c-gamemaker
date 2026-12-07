@@ -1,0 +1,8 @@
+cmake_minimum_required(VERSION 3.21)
+project(TrainerStudioAdapterFixture LANGUAGES CXX)
+set(CMAKE_MSVC_RUNTIME_LIBRARY "MultiThreaded$<$<CONFIG:Debug>:Debug>")
+add_executable(AdapterNativeFixture fixture.cpp)
+target_include_directories(AdapterNativeFixture PRIVATE ../../sdk/native)
+target_compile_features(AdapterNativeFixture PRIVATE cxx_std_20)
+target_compile_definitions(AdapterNativeFixture PRIVATE UNICODE _UNICODE NOMINMAX)
+target_link_libraries(AdapterNativeFixture PRIVATE windowsapp)

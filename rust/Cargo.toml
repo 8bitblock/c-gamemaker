@@ -1,0 +1,21 @@
+[workspace]
+members = ["crates/studio-core", "crates/studio-ui", "crates/studio-trainer", "crates/studio-maker", "crates/studio-overlay", "crates/studio-desktop", "crates/studio-helper", "crates/studio-planner", "crates/studio-discovery", "crates/studio-runtime", "crates/studio-services", "crates/studio-target-common", "crates/studio-managed-target", "crates/studio-native-game-target", "crates/studio-il2cpp-target"]
+resolver = "2"
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.88"
+
+[workspace.dependencies]
+egui = "=0.32.3"
+eframe = { version = "=0.32.3", default-features = false, features = ["default_fonts", "glow", "persistence", "accesskit"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+uuid = { version = "1", features = ["v4"] }
+rfd = "=0.15.4"
+
+[profile.release]
+lto = "thin"
+strip = "debuginfo"
+

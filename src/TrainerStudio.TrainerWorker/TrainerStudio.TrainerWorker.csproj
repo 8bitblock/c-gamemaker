@@ -1,0 +1,9 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup><OutputType>Exe</OutputType><PlatformTarget Condition="'$(RuntimeIdentifier)' != 'win-x86'">x64</PlatformTarget></PropertyGroup>
+  <!-- The x86 build is the managed-field resolver for 32-bit games. A RID does not flow to project
+       references, so build an x86 TrainerStudio.Memory.dll under its own bin and obj folders. -->
+  <ItemGroup Condition="'$(RuntimeIdentifier)' != 'win-x86'"><ProjectReference Include="../TrainerStudio.Memory/TrainerStudio.Memory.csproj" /></ItemGroup>
+  <ItemGroup Condition="'$(RuntimeIdentifier)' == 'win-x86'"><ProjectReference Include="../TrainerStudio.Memory/TrainerStudio.Memory.csproj" AdditionalProperties="Platform=x86;PlatformTarget=x86" /></ItemGroup>
+  <ItemGroup><PackageReference Include="Microsoft.Diagnostics.Runtime" Version="4.0.732401" /></ItemGroup>
+  <ItemGroup><Compile Include="../../trainers/HelperRuntime/ClrFramework/TerrariaClientAccess.cs" Link="TerrariaClientAccess.cs" /></ItemGroup>
+</Project>

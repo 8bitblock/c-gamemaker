@@ -1,0 +1,273 @@
+{
+  "glacierHashes": [
+    "0E0DC96305BF26C2D9B1D3E65C31F549987A779901FA2750D2F93CB0D4A441EF",
+    "0A337C7979A48B1C2D2E4CF7E80A63BF634C527B6BD301DFE46DB8BB7F977B52"
+  ],
+  "apex": {
+    "sha256": "33C8306E52C5541A5B87E4AF576F4149F3DA0C23B36775372EC6C41ADBAB73CA",
+    "anchors": [
+      {
+        "evidence": "Local CPlayer resolver, including the -0x10 interface adjustment",
+        "rva": 6804144,
+        "bytesHex": "40574883EC20488B05BB4117024885C07454488B78604885FF744B488BBF600100004885FF743F488B470848895C243048634804488B5C3908E89213A4FF488BD0488B4708486348044883C1084803CFFF5310488B5C243084C0740A488D47F04883C4205FC333C04883C4205FC3"
+      },
+      {
+        "evidence": "Character pointer from the player interface (+0x10 + 0x58)",
+        "rva": 2063360,
+        "bytesHex": "488B4158C3"
+      },
+      {
+        "evidence": "HUD caller supplies the resolved CCharacter and local CPlayer separately",
+        "rva": 12506324,
+        "bytesHex": "498D4E10E823A760FF488BD84885C00F848A010000410F28DC410F28D1488BD0488BCFE8F4A800008B875C02000083F8020F846801000083F8050F845F0100004D8BC6488BD3488BCFE85EC4FFFF488BD3488BCF"
+      },
+      {
+        "evidence": "CCharacter health storage at +0x220",
+        "rva": 6800816,
+        "bytesHex": "0FB78120020000C3"
+      },
+      {
+        "evidence": "HUD m_PlayerHealth: signed health and maximum (+0x1B8), lower-clamped ratio",
+        "rva": 12491627,
+        "bytesHex": "498B06498BCEFF90980000000FBFC8410FBF86B8010000660F6ED10F5BD2660F6EC00F5BC0F30F5ED00F57C0F30F5FD0488D1546013601488BCEE8A60D0600488BCF"
+      },
+      {
+        "evidence": "HUD takes the CCharacter location (+0x2294/+0x2298/+0x229C) for its positional wind query",
+        "rva": 12491298,
+        "bytesHex": "F3410F108694220000488D542430F3410F108E98220000488DB730030000F30F11442430488BC8F3410F10869C220000488BD8F30F11442438F30F114C2434E81A3171FF"
+      },
+      {
+        "evidence": "HUD m_Visibility getter",
+        "rva": 11041616,
+        "bytesHex": "F30F1081C0240000C3"
+      },
+      {
+        "evidence": "HUD m_PlayerNoise getter",
+        "rva": 11035264,
+        "bytesHex": "F30F1081D0240000C3"
+      },
+      {
+        "evidence": "HUD m_BackgroundNoise getter",
+        "rva": 11024656,
+        "bytesHex": "F30F1081E0240000C3"
+      },
+      {
+        "evidence": "CCharacter setter preserves prior health and applies its signed minimum",
+        "rva": 7630032,
+        "bytesHex": "40534883EC500FB78120020000488BD9663BD0750D663B81220200000F8419010000668981220200000FB7C2668991200200000FB789BA0100006685C9740F663BD17D0A66898B200200000FB7C1"
+      },
+      {
+        "evidence": "CPlayer interface update receives float delta in XMM1",
+        "rva": 11240720,
+        "bytesHex": "48895C24084889742410574881ECA0000000F30F1081E4260000488BD9440F29542450440F28D1440F295C2440450F57DB410F2FC3760DF3410F5CC2F30F1181E4260000"
+      },
+      {
+        "evidence": "CCharacter scheduled update calls its controller +0x10 vtable slot; return RVA 0x6B41CF",
+        "rva": 7029176,
+        "bytesHex": "488B8F002400004885C9740B488B01F30F104D00FF5010"
+      },
+      {
+        "evidence": "Engine job wrapper adjusts CCharacter's base interface and calls its scheduled update",
+        "rva": 7029568,
+        "bytesHex": "40534883EC2033C0488D59F84885C9480F44D8488BCBE8E5FCFFFF488D4B084883C4205BE98772E7FF"
+      },
+      {
+        "evidence": "Engine healing path passes null attribution to the virtual health setter",
+        "rva": 7596288,
+        "bytesHex": "40534883EC200FB78120020000488BD9440FBFC26685C0790933C0668981200200000FBF89B80100000FB7D0488B034103D03BCA660F4CD14533C0488BCB66899322020000FF9090000000"
+      }
+    ],
+    "module": "theHunterCotW_F.exe",
+    "imageSize": 44097536
+  },
+  "enfusion": {
+    "sha256": "1D221A990FA16C78FE02F685A7BA1330BE115CA93CD3B641E67E5D3F1B40D9C9",
+    "anchors": [
+      {
+        "evidence": "Native method-binding thunk forwards the named wrapper to the script registry.",
+        "rva": 9060768,
+        "bytesHex": "0FB644242888442428E932DF0600"
+      },
+      {
+        "evidence": "Registration resolves the named class method before storing its wrapper.",
+        "rva": 9511136,
+        "bytesHex": "48895C240848896C2410488974241848897C242041564881EC500400004D8BF1498BE8488BFA488BF1498BD0488BCFE85CFEF8FF33DB83F8FF740C8BC8488B47"
+      },
+      {
+        "evidence": "IEntity class construction uses its actual name and descriptor.",
+        "rva": 13120640,
+        "bytesHex": "48895C24084889742418574883EC30488BFA488BF1BA09000000B9C8000000E8DC6CB9FF488BD848894424484885C07436E8AA1CC1FF488944242041B9F80000004C8D05F82ACA00488B5710488BCBE86CEEC0FF488D052DD8DE00488903816350FFFDFF"
+      },
+      {
+        "evidence": "IEntity method-registration block carries the class descriptor and literal name/wrapper pair.",
+        "rva": 13121888,
+        "bytesHex": "48895C2408574883EC30498BF9C644242001488BDA4C8D0DA42E0400488BD74C8D058A43C200488BCBE81208C2FF"
+      },
+      {
+        "evidence": "GetOrigin resolves native IEntity and copies its slot-14 vector result.",
+        "rva": 13397104,
+        "bytesHex": "48895C24084889742410574883EC20488BFA488BD933D2E87463BCFF488B0B488BD0488B09E81660BCFF488BC84C8B0041FF5070488B5F08488BF0488BCBE85D55BCFF84C0740E488B0F4C8BC6488BD3E81B69BCFF488B5C2430488B7424384883C4205FC3"
+      },
+      {
+        "evidence": "GetName resolves native IEntity and passes its name string to the VM result.",
+        "rva": 4839280,
+        "bytesHex": "48895C24084889742410574883EC20488BFA488BD933D2E874F83E00488B0B488BD0488B09E816F53E00488B5F08488D35DFBCCC01488B88E00000004885C9480F45F14885DB74398B431025000000F03D00000050752A8B4314C1E806A8017520488B3F488BCFE824F93E0084C075114533C94C8BC7488BD3488BCEE82FEF3E00488B5C2430488B7424384883C4205FC3"
+      },
+      {
+        "evidence": "ChimeraCharacter origin getter selects the current component or entity origin.",
+        "rva": 3184160,
+        "bytesHex": "40534883EC204883B9C000000000488BD97533488B81200100004885C07427488B48704885C9741EE8D3B94A0084C07515488B8320010000488B40704883C0584883C4205BC3488D83A40000004883C4205BC3"
+      }
+    ],
+    "module": "ArmaReforgerSteam.exe",
+    "imageSize": 38821888,
+    "version": "1.8.0.13",
+    "registerBinding": 9060768,
+    "constructType": 8987456,
+    "searchableCatalog": false,
+    "requiredBindings": [
+      {
+        "owner": "IEntity",
+        "name": "GetName",
+        "wrapperRva": 4839280,
+        "signature": "string GetName()"
+      },
+      {
+        "owner": "IEntity",
+        "name": "GetOrigin",
+        "wrapperRva": 13397104,
+        "signature": "vector GetOrigin()"
+      }
+    ]
+  },
+  "enfusion19037": {
+    "module": "ArmaReforgerSteam.exe",
+    "sha256": "E8774B0473D9C68BA99D1261CABAE7267661AEA51D8864D19AD8DF6D7319249E",
+    "version": "1.9.0.37",
+    "imageSize": 39497728,
+    "registerBinding": 9168240,
+    "constructType": 9095424,
+    "anchors": [
+      {
+        "evidence": "Named binding thunk forwards the wrapper to the registry.",
+        "rva": 9168240,
+        "bytesHex": "0FB644242888442428E9C2000600"
+      },
+      {
+        "evidence": "IEntity constructor passes the type name to the type registry.",
+        "rva": 13313265,
+        "bytesHex": "4C8D0558C9CD00488B5710488BCBE8FCA3BFFF"
+      },
+      {
+        "evidence": "IEntity constructor hands its descriptor to the method block.",
+        "rva": 13313331,
+        "bytesHex": "4C8D0516C9CD00488B5710488BCE488B5C2440488B7424504883C4305FE93B040000"
+      },
+      {
+        "evidence": "IEntity method block supplies GetOrigin and its wrapper to the binding thunk.",
+        "rva": 13315424,
+        "bytesHex": "4C8D0DC9230400C6442420014C8D0585B8D200488BD7488BCBE8F2B7C0FF"
+      },
+      {
+        "evidence": "IEntity method block supplies GetName and its wrapper to the binding thunk.",
+        "rva": 13315634,
+        "bytesHex": "4C8D0D57077FFFC6442420014C8D05BB97C200488BD7488BCBE820B7C0FF"
+      },
+      {
+        "evidence": "ChimeraGame name passed to its specialized constructor.",
+        "rva": 1756067,
+        "bytesHex": "4C8D056EFB7201488B5710488BCBE8BA9C7000"
+      },
+      {
+        "evidence": "ChimeraGame tail call forwards its name to the method block.",
+        "rva": 1756126,
+        "bytesHex": "4C8D0533FB7201488B5710488BCE488B5C2440488B7424504883C4305FE9805C0000"
+      },
+      {
+        "evidence": "PlayerController name passed to its specialized constructor.",
+        "rva": 2586903,
+        "bytesHex": "4C8D0552A96901488B5310488BC8E8C6050000"
+      },
+      {
+        "evidence": "PlayerController tail call forwards its name to the method block.",
+        "rva": 2586949,
+        "bytesHex": "4C8D0524A96901488B5310488BCF488B5C24404883C4305FE90E4E0000"
+      },
+      {
+        "evidence": "PlayerManager constructs its named descriptor.",
+        "rva": 1711269,
+        "bytesHex": "4C8D058C8F7301488B5710488BCBE8B84B7100"
+      },
+      {
+        "evidence": "PlayerManager passes its name to the player list registration block.",
+        "rva": 1711328,
+        "bytesHex": "4C8D05518F7301488B5710488BCE488B5C2440488B7424504883C4305FE94E690000"
+      }
+    ],
+    "searchableCatalog": true,
+    "specializedConstructors": [
+      {
+        "owner": "ChimeraGame",
+        "functionRva": 1755856,
+        "constructorRva": 9136240
+      },
+      {
+        "owner": "PlayerController",
+        "functionRva": 2586784,
+        "constructorRva": 2588400
+      },
+      {
+        "owner": "PlayerManager",
+        "functionRva": 1711184,
+        "constructorRva": 9136240
+      }
+    ],
+    "requiredBindings": [
+      {
+        "owner": "IEntity",
+        "name": "GetName",
+        "wrapperRva": 4863376,
+        "signature": "string GetName()"
+      },
+      {
+        "owner": "IEntity",
+        "name": "GetOrigin",
+        "wrapperRva": 13586736,
+        "signature": "vector GetOrigin()"
+      },
+      {
+        "owner": "ChimeraGame",
+        "name": "GetPlayerController",
+        "wrapperRva": 1769872
+      },
+      {
+        "owner": "PlayerController",
+        "name": "GetControlledEntity",
+        "wrapperRva": 2603120
+      },
+      {
+        "owner": "PlayerController",
+        "name": "GetPlayerId",
+        "wrapperRva": 2609664
+      },
+      {
+        "owner": "PlayerManager",
+        "name": "GetPlayers",
+        "wrapperRva": 1746832,
+        "signature": "int GetPlayers(out notnull array<int> outPlayers)"
+      },
+      {
+        "owner": "PlayerManager",
+        "name": "GetAllPlayers",
+        "wrapperRva": 1743600,
+        "signature": "int GetAllPlayers(out notnull array<int> outPlayers)"
+      },
+      {
+        "owner": "PlayerManager",
+        "name": "GetDisconnectedPlayers",
+        "wrapperRva": 1743968,
+        "signature": "int GetDisconnectedPlayers(out notnull array<int> outPlayers)"
+      }
+    ]
+  }
+}

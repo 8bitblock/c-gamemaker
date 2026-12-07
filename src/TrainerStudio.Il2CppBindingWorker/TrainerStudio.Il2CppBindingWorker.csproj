@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <PlatformTarget>x64</PlatformTarget>
+    <HelperRuntimeComponents Condition="'$(HelperRuntimeComponents)' == ''">$(MSBuildThisFileDirectory)..\..\.cache\helper-runtime-components</HelperRuntimeComponents>
+    <Il2CppToolRoot>$(HelperRuntimeComponents)\il2cpp-791</Il2CppToolRoot>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../TrainerStudio.Core/TrainerStudio.Core.csproj" />
+    <Reference Include="$(Il2CppToolRoot)\BepInEx\core\*.dll" Exclude="$(Il2CppToolRoot)\BepInEx\core\dobby.dll" />
+    <Reference Include="$(Il2CppToolRoot)\dotnet\Microsoft.Extensions.Logging.Abstractions.dll" />
+  </ItemGroup>
+  <Target Name="RequirePinnedIl2CppTools" BeforeTargets="ResolveReferences">
+    <Error Condition="!Exists('$(Il2CppToolRoot)\BepInEx\core\Cpp2IL.Core.dll')" Text="Run scripts/Prepare-HelperRuntimeComponents.ps1 to download the pinned IL2CPP helper toolchain." />
+  </Target>
+</Project>

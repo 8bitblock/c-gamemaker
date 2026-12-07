@@ -1,0 +1,55 @@
+{
+  "schemaVersion": 1,
+  "note": "Exact original control fingerprints captured on 2026-11-05. Only inactive manifest entries can retire. Changed code, helper reference, name, shortcut, inputs or settings are preserved. This manifest never targets the custom helper starter.",
+  "controls": [
+    {
+      "script": "scripts/inspect-player.csx",
+      "name": "Inspect player",
+      "fingerprints": [
+        "22758556d47db358c3e0a6239b0f3dcb82ceddfe0bdcf497d359422a5f3fa3e2"
+      ]
+    },
+    {
+      "script": "scripts/inspect-camera.csx",
+      "name": "Inspect camera",
+      "fingerprints": [
+        "50660b90077a92b9322709ad9c9a4b611435d99ee97f3abe23e17b1ff876fb78"
+      ]
+    },
+    {
+      "script": "scripts/find-entities.csx",
+      "name": "Find scene entities",
+      "fingerprints": [
+        "a0971da6b807300c910d173870751382a14b56bf875411f8fa91811f2cf99be5"
+      ]
+    },
+    {
+      "script": "scripts/inspect-entity.csx",
+      "name": "Inspect selected entity",
+      "fingerprints": [
+        "9e50d5ca13b807753a1ecec10927fc7b137e4e6d7b9deff7eb397428fb766dd9"
+      ]
+    },
+    {
+      "script": "scripts/set-number.csx",
+      "name": "Set observed player number",
+      "fingerprints": [
+        "c486b80adf7ed24cab1f2f033bb743b744278a55e16acb44589e085e2f045b06"
+      ]
+    },
+    {
+      "script": "scripts/set-bool.csx",
+      "name": "Set observed player bool",
+      "fingerprints": [
+        "0bfdd91789f05993766d1271561c17839440ded2ee8889db780258fe17f14781"
+      ]
+    },
+    {
+      "script": "scripts/inspect-pins.csx",
+      "name": "Inspect player pins",
+      "fingerprints": [
+        "212147e494d69f63f3331dd1efaa63018861cd80bdc69b4299a0fd8200e44ad6"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+config_version=4
+
+[application]
+config/name="Trainer Studio Lock Display Fixture"
+
+[display]
+window/size/width=640
+window/size/height=360
+
+[rendering]
+quality/driver/driver_name="GLES2"
+environment/default_clear_color=Color(0.10, 0.11, 0.16, 1)
+
+[logging]
+file_logging/enable_file_logging=false

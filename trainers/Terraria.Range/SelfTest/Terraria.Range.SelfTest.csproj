@@ -1,0 +1,11 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup><OutputType>Exe</OutputType><PlatformTarget>x64</PlatformTarget></PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../Client/Terraria.Range.Client.csproj" />
+    <ProjectReference Include="../Patcher/Terraria.Range.Patcher.csproj" />
+    <Compile Include="../../../src/Shared/ScriptAssetResolvers.cs" Link="ScriptAssetResolvers.cs" />
+    <Compile Include="../../../src/TrainerStudio.ScriptWorker/ScriptCompilationCache.cs" Link="ScriptCompilationCache.cs" />
+    <PackageReference Include="Microsoft.CodeAnalysis.CSharp.Scripting" Version="4.14.0" />
+    <PackageReference Include="Mono.Cecil" Version="0.11.6" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,3 @@
+LIBRARY "TrainerStudio.ClrAttach.Native.dll"
+EXPORTS
+    Start=_Start@4

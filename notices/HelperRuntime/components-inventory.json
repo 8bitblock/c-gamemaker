@@ -1,0 +1,1472 @@
+[
+  {
+    "Component": "il2cpp-791",
+    "Path": "winhttp.dll",
+    "Version": "4.6.0",
+    "Sha256": "0F39399EBA05DEA9419781187AE2A6B0555AFCDF1859F1319B6213BE7729013B"
+  },
+  {
+    "Component": "il2cpp-791",
+    "Path": "BepInEx\\core\\0Harmony.dll",
+    "Version": "2.10.2",
+    "Sha256": "6C898933B52149E8BCF6722305C7E4D94ADD47C9E53B364096F91721624C0877"
+  },
+  {
+    "Component": "il2cpp-791",
+    "Path": "BepInEx\\core\\AsmResolver.dll",
+    "Version": "6.0.0-beta.5+124e161a9bc0ebb83b4d97276ae3da3c9cfe2fc5",
+    "Sha256": "64B50030B34654F12805EC4D2848551E431C5F0BCD65CD70D6FE2845F715FB12"
+  },
+  {
+    "Component": "il2cpp-791",
+    "Path": "BepInEx\\core\\AsmResolver.DotNet.dll",
+    "Version": "6.0.0-beta.5+124e161a9bc0ebb83b4d97276ae3da3c9cfe2fc5",
+    "Sha256": "045BCDF32427F9BD39BEE2620C470372583935C8E89B360931E467DD191D46D1"
+  },
+  {
+    "Component": "il2cpp-791",
+    "Path": "BepInEx\\core\\AsmResolver.PE.dll",
+    "Version": "6.0.0-beta.5+124e161a9bc0ebb83b4d97276ae3da3c9cfe2fc5",
+    "Sha256": "6BA6D56BF5FD3DD18233B56606A7ED1D42B8C93977B5375716771BF13EA36A1E"
+  },
+  {
+    "Component": "il2cpp-791",
+    "Path": "BepInEx\\core\\AsmResolver.PE.File.dll",
+    "Version": "6.0.0-beta.5+124e161a9bc0ebb83b4d97276ae3da3c9cfe2fc5",
+    "Sha256": "8246433A1A6FB4C012C1814ACEE8A4FF24F3A4FAC593569F6A1E343E68C9D8EE"
+  },
+  {
+    "Component": "il2cpp-791",
+    "Path": "BepInEx\\core\\AssetRipper.CIL.dll",
+    "Version": "1.2.2+06216e69825ccd6536dc17e9ca81c4d539ce9321",
+    "Sha256": "1EEFF8D76DDA5D65E5145AB0D43A3DAC672E096E5692C47E0382EBB3C7C817F9"
+  },
+  {
+    "Component": "il2cpp-791",
+    "Path": "BepInEx\\core\\AssetRipper.Primitives.dll",
+    "Version": "3.2.0+d759b3db98bf2a1cb8c2181faf5d405610aac585",
+    "Sha256": "681BA26FD356D9263FDF6AFEB1B8F8506802A9503FFA80C9D21E0C4A46743A28"
+  },
+  {
+    "Component": "il2cpp-791",
+    "Path": "BepInEx\\core\\BepInEx.Core.dll",
+    "Version": "6.0.0-be.791+b782da4ac54e1072d2857f4a2f77c80c3ef08005",
+    "Sha256": "A9C55B457259672EEFC34417E86E627BEAF90ACB11A8AE889191A7FF70F72143"
+  },
+  {
+    "Component": "il2cpp-791",
+    "Path": "BepInEx\\core\\BepInEx.Preloader.Core.dll",
+    "Version": "6.0.0-be.791+b782da4ac54e1072d2857f4a2f77c80c3ef08005",
+    "Sha256": "6689E6396597789C8DB32CF5F625595C9390448E36F1C8607E3934930762D3A4"
+  },
+  {
+    "Component": "il2cpp-791",
+    "Path": "BepInEx\\core\\BepInEx.Unity.Common.dll",
+    "Version": "6.0.0-be.791+b782da4ac54e1072d2857f4a2f77c80c3ef08005",
+    "Sha256": "3A8383C8AE0D1FAE1A063B544BBDA86E68F71F83BEF8A06A255D998605C7F3CD"
+  },
+  {
+    "Component": "il2cpp-791",
+    "Path": "BepInEx\\core\\BepInEx.Unity.IL2CPP.dll",
+    "Version": "6.0.0-be.791+b782da4ac54e1072d2857f4a2f77c80c3ef08005",
+    "Sha256": "2060949CA0DB6FDBF47F4A9C5D9AEB3535292EFA79C05C438661F406A40B30AC"
+  },
+  {
+    "Component": "il2cpp-791",
+    "Path": "BepInEx\\core\\Cpp2IL.Core.dll",
+    "Version": "2022.1.0-development.1452+558ddd9.558ddd98642010897d54316b51fbaa7889fda093",
+    "Sha256": "A7AE866298472BFA5176C1B5B71ADFA9FE6E2F1DEEF7B8D50F063C0E2C0BA258"
+  },
+  {
+    "Component": "il2cpp-791",
+    "Path": "BepInEx\\core\\Disarm.dll",
+    "Version": "2022.1.0-master.99+8574010.8574010015c8c56bb7faad7e407c50b0abe9cc72",
+    "Sha256": "40E804C35369825884534734725D06831A534759478C8D9F3F908D80779A1A93"
+  },
+  {
+    "Component": "il2cpp-791",
+    "Path": "BepInEx\\core\\dobby.dll",
+    "Version": null,
+    "Sha256": "8015DE7D867245A1095D13947A63763878E4CF5FD3D3089B63CC39200B055DED"
+  },
+  {
+    "Component": "il2cpp-791",
+    "Path": "BepInEx\\core\\Gee.External.Capstone.dll",
+    "Version": "2.3.2+b90e380c14e857865c94a355954236e678bd557c",
+    "Sha256": "18F9CFBFD10B479143A46B3E417CCFCE4A62D4C2770DA9ED12D553A0B326302C"
+  },
+  {
+    "Component": "il2cpp-791",
+    "Path": "BepInEx\\core\\Iced.dll",
+    "Version": "1.21.0+601c40570d6c986c8e1a6a2e483dd2fdf5ade552",
+    "Sha256": "F058C01321B4CDFC9B9151879E88E59571C8D0BA176FBCF95BC936A8F3D073ED"
+  },
+  {
+    "Component": "il2cpp-791",
+    "Path": "BepInEx\\core\\Il2CppInterop.Common.dll",
+    "Version": "1.5.3+dbda1cb353b0f4253345dc45136d170b9e50a5a0",
+    "Sha256": "070E04F2276A8963A6D2A7EB52D43B644F3AE9AA3816C34541124D3862F1B37F"
+  },
+  {
+    "Component": "il2cpp-791",
+    "Path": "BepInEx\\core\\Il2CppInterop.Generator.dll",
+    "Version": "1.5.3+dbda1cb353b0f4253345dc45136d170b9e50a5a0",
+    "Sha256": "95364BF2686F50D114784E482A0E78C472F6A649D07EA31A075328B2B756899D"
+  },
+  {
+    "Component": "il2cpp-791",
+    "Path": "BepInEx\\core\\Il2CppInterop.HarmonySupport.dll",
+    "Version": "1.5.3+dbda1cb353b0f4253345dc45136d170b9e50a5a0",
+    "Sha256": "F7612EA2E5A4D473B771F34EE3B20CF32DC0C4ECEA0185416474999A17FBCC07"
+  },
+  {
+    "Component": "il2cpp-791",
+    "Path": "BepInEx\\core\\Il2CppInterop.Runtime.dll",
+    "Version": "1.5.3+dbda1cb353b0f4253345dc45136d170b9e50a5a0",
+    "Sha256": "65AB051A681C2C1E52DF7596FF738BE401AAE72CFF882FF18241CF54A3EA38A4"
+  },
+  {
+    "Component": "il2cpp-791",
+    "Path": "BepInEx\\core\\LibCpp2IL.dll",
+    "Version": "2022.1.0-development.1452+558ddd9.558ddd98642010897d54316b51fbaa7889fda093",
+    "Sha256": "DD3BD5417CAC3FD203B906A90DBAE6719136E61F43C2B4EED55F56242BB10A14"
+  },
+  {
+    "Component": "il2cpp-791",
+    "Path": "BepInEx\\core\\Mono.Cecil.dll",
+    "Version": "0.11.4.0",
+    "Sha256": "769A59793D4B8885BBBFBC5AEE8F57A0D4E34D275C56C60C03994309B87F67E9"
+  },
+  {
+    "Component": "il2cpp-791",
+    "Path": "BepInEx\\core\\Mono.Cecil.Mdb.dll",
+    "Version": "0.11.4.0",
+    "Sha256": "61637F9940E5E336571CBF945BE0F36D6D6050E06288DF0F0232D93B26F0BDE7"
+  },
+  {
+    "Component": "il2cpp-791",
+    "Path": "BepInEx\\core\\Mono.Cecil.Pdb.dll",
+    "Version": "0.11.4.0",
+    "Sha256": "A5249A04AD8FD7DFD47E4D0A620AED0F7EB6051E1DDEC102C541CA3E12F6E2A8"
+  },
+  {
+    "Component": "il2cpp-791",
+    "Path": "BepInEx\\core\\Mono.Cecil.Rocks.dll",
+    "Version": "0.11.4.0",
+    "Sha256": "273292BABD45F9F34DE5054BD9CDFE1D859A7DBF6F4AD5974FE4EAD70698ED5B"
+  },
+  {
+    "Component": "il2cpp-791",
+    "Path": "BepInEx\\core\\MonoMod.Backports.dll",
+    "Version": "1.1.2+a1b82852b",
+    "Sha256": "CDD6E9F7BCDB98D2C002F63BFBE85AE80EA36261190A741E64283D769A6C6502"
+  },
+  {
+    "Component": "il2cpp-791",
+    "Path": "BepInEx\\core\\MonoMod.ILHelpers.dll",
+    "Version": null,
+    "Sha256": "0081403BDCEF3340F78C7CCDED0BE6AE0507B397EE8B9980B44F01BF9F93AED1"
+  },
+  {
+    "Component": "il2cpp-791",
+    "Path": "BepInEx\\core\\MonoMod.RuntimeDetour.dll",
+    "Version": "22.07.31.01",
+    "Sha256": "1B3D55F53CB9F9F2550DAED4DFD300B247D71698A0ACE82BC7B9FF38D563594F"
+  },
+  {
+    "Component": "il2cpp-791",
+    "Path": "BepInEx\\core\\MonoMod.Utils.dll",
+    "Version": "22.07.31.01",
+    "Sha256": "72A5B4249985873D7ECB160CBBED7A1E6540A38EE7618C72C64B9CB068C1438A"
+  },
+  {
+    "Component": "il2cpp-791",
+    "Path": "BepInEx\\core\\SemanticVersioning.dll",
+    "Version": "2.0.2",
+    "Sha256": "A5B57607225A0EBDE049E93469F49E5B2D07A7D602A03864CE3A72CCF57103A2"
+  },
+  {
+    "Component": "il2cpp-791",
+    "Path": "BepInEx\\core\\StableNameDotNet.dll",
+    "Version": "0.1.0-development.1452+558ddd9.558ddd98642010897d54316b51fbaa7889fda093",
+    "Sha256": "280373B93A140395489D714703AC61F8D02C7AA07AC6E34024F8F0E26901325A"
+  },
+  {
+    "Component": "il2cpp-791",
+    "Path": "BepInEx\\core\\WasmDisassembler.dll",
+    "Version": "2022.1.0-development.1452+558ddd9.558ddd98642010897d54316b51fbaa7889fda093",
+    "Sha256": "F837036E0DB02D6F3DDE76DE573FD9A847A1175D61818607E40C46952F5C66C0"
+  },
+  {
+    "Component": "il2cpp-791",
+    "Path": "dotnet\\clretwrc.dll",
+    "Version": "6,0,722,32202 @Commit: 0ec02c8c96e2eda06dc5b5edfdbdba0f36415082",
+    "Sha256": "825E796BA50A5656B80AEFD3B53E44585F0CAA33C46AC115BAB0E09A67501354"
+  },
+  {
+    "Component": "il2cpp-791",
+    "Path": "dotnet\\clrjit.dll",
+    "Version": "6,0,722,32202 @Commit: 0ec02c8c96e2eda06dc5b5edfdbdba0f36415082",
+    "Sha256": "6521495C6C1D0EB29402FA4A79667036D56BBFD902DAA4E7F3FC89A1C079EA54"
+  },
+  {
+    "Component": "il2cpp-791",
+    "Path": "dotnet\\coreclr.dll",
+    "Version": "6,0,722,32202 @Commit: 0ec02c8c96e2eda06dc5b5edfdbdba0f36415082",
+    "Sha256": "04377968C540F704AAE92ECB0EC9BBFD5FDDFE226DFCA30AA3EEB52006A44FD8"
+  },
+  {
+    "Component": "il2cpp-791",
+    "Path": "dotnet\\dbgshim.dll",
+    "Version": "6,0,722,32202 @Commit: 0ec02c8c96e2eda06dc5b5edfdbdba0f36415082",
+    "Sha256": "8BA04CA88CDBB7ACEB134C12BD67ABD7FB2864C4008495F8224A084B9BA74C93"
+  },
+  {
+    "Component": "il2cpp-791",
+    "Path": "dotnet\\hostpolicy.dll",
+    "Version": "6.0.7 @Commit: 0ec02c8c96e2eda06dc5b5edfdbdba0f36415082",
+    "Sha256": "3EEE1BF88ACDAC74AEDEA15EB4BA2C4410D2082184266CD929C1310462115095"
+  },
+  {
+    "Component": "il2cpp-791",
+    "Path": "dotnet\\Microsoft.Bcl.AsyncInterfaces.dll",
+    "Version": "6.0.0+4822e3c3aa77eb82b2fb33c9321f923cf11ddde6",
+    "Sha256": "5705D245072D3EB78400547B32147DBB6E2C8B02BA8BDA76729798F5EFDEAECB"
+  },
+  {
+    "Component": "il2cpp-791",
+    "Path": "dotnet\\Microsoft.CSharp.dll",
+    "Version": "6.0.7+0ec02c8c96e2eda06dc5b5edfdbdba0f36415082",
+    "Sha256": "316A247FD993E03F0A4D1E7ACB89DC5BC602555B7078BFB60E11BA2E24D960C6"
+  },
+  {
+    "Component": "il2cpp-791",
+    "Path": "dotnet\\Microsoft.DiaSymReader.Native.amd64.dll",
+    "Version": "14.28.29715.1",
+    "Sha256": "3AECC22ECECF784182883EBD2C2BF60BCDB25CC209DD64C32800B845EE8966E0"
+  },
+  {
+    "Component": "il2cpp-791",
+    "Path": "dotnet\\Microsoft.Extensions.DependencyInjection.Abstractions.dll",
+    "Version": "6.0.0+4822e3c3aa77eb82b2fb33c9321f923cf11ddde6",
+    "Sha256": "9CCD830351AA28BC683D4F8D1CEFD9E724161F972D25BFB64EEE5BF55C48C5E3"
+  },
+  {
+    "Component": "il2cpp-791",
+    "Path": "dotnet\\Microsoft.Extensions.DependencyInjection.dll",
+    "Version": "6.0.0+4822e3c3aa77eb82b2fb33c9321f923cf11ddde6",
+    "Sha256": "2AA8182B5356A8CC5C35FC3641A87E814857D8D9BE399AC78F260343754D09E0"
+  },
+  {
+    "Component": "il2cpp-791",
+    "Path": "dotnet\\Microsoft.Extensions.Logging.Abstractions.dll",
+    "Version": "6.0.0+4822e3c3aa77eb82b2fb33c9321f923cf11ddde6",
+    "Sha256": "D575C9D1543CA726CE14DBDFFD103E93EA527CD46BB28316DA1F4122DBC55D56"
+  },
+  {
+    "Component": "il2cpp-791",
+    "Path": "dotnet\\Microsoft.Extensions.Logging.dll",
+    "Version": "6.0.0+4822e3c3aa77eb82b2fb33c9321f923cf11ddde6",
+    "Sha256": "183650081B551DFAD967A7CBF79946A229CB79458B8D04A12DB7C44B03BB9AB7"
+  },
+  {
+    "Component": "il2cpp-791",
+    "Path": "dotnet\\Microsoft.Extensions.Options.dll",
+    "Version": "6.0.0+4822e3c3aa77eb82b2fb33c9321f923cf11ddde6",
+    "Sha256": "786112CB2F6646EF1170219A8C0BB813C9F14A6781E67C6266414F55A679565D"
+  },
+  {
+    "Component": "il2cpp-791",
+    "Path": "dotnet\\Microsoft.Extensions.Primitives.dll",
+    "Version": "6.0.0+4822e3c3aa77eb82b2fb33c9321f923cf11ddde6",
+    "Sha256": "8CE9A85927EC7507B11FFE90080E7A811D51304A9E8B1DA20C350159BA403902"
+  },
+  {
+    "Component": "il2cpp-791",
+    "Path": "dotnet\\Microsoft.VisualBasic.Core.dll",
+    "Version": "6.0.7+0ec02c8c96e2eda06dc5b5edfdbdba0f36415082",
+    "Sha256": "5897C9FC711AEB67F0C0CB1DCF205035CD48EA6AA6E8C9A9DFD99874E7EF9EB1"
+  },
+  {
+    "Component": "il2cpp-791",
+    "Path": "dotnet\\Microsoft.VisualBasic.dll",
+    "Version": "6.0.7+0ec02c8c96e2eda06dc5b5edfdbdba0f36415082",
+    "Sha256": "2EA09B137ECA6D0AAA01FC6746B56242F9BD4F9659A7FCDC78E64162D58752BB"
+  },
+  {
+    "Component": "il2cpp-791",
+    "Path": "dotnet\\Microsoft.Win32.Primitives.dll",
+    "Version": "6.0.7+0ec02c8c96e2eda06dc5b5edfdbdba0f36415082",
+    "Sha256": "E8F2611B0CDC077D5600CCE9E02C1BAC42A54C3574F6DC16C478B3E6A0AE217C"
+  },
+  {
+    "Component": "il2cpp-791",
+    "Path": "dotnet\\Microsoft.Win32.Registry.dll",
+    "Version": "6.0.7+0ec02c8c96e2eda06dc5b5edfdbdba0f36415082",
+    "Sha256": "E927CBBA4F097B165BC07B85DC8E6B8BAD6DF17FC1035F2AB54DAC844BF9C922"
+  },
+  {
+    "Component": "il2cpp-791",
+    "Path": "dotnet\\mscordaccore_amd64_amd64_6.0.722.32202.dll",
+    "Version": "6,0,722,32202 @Commit: 0ec02c8c96e2eda06dc5b5edfdbdba0f36415082",
+    "Sha256": "0CECEE158F8B762C8A3610A91CA099ABF7FB834984803EC7D4E0BAE09CCEC173"
+  },
+  {
+    "Component": "il2cpp-791",
+    "Path": "dotnet\\mscordaccore.dll",
+    "Version": "6,0,722,32202 @Commit: 0ec02c8c96e2eda06dc5b5edfdbdba0f36415082",
+    "Sha256": "DD2DA6E841155C8869A68270D951246CBFE67943BB71082121FC5EA3D5439661"
+  },
+  {
+    "Component": "il2cpp-791",
+    "Path": "dotnet\\mscordbi.dll",
+    "Version": "6,0,722,32202 @Commit: 0ec02c8c96e2eda06dc5b5edfdbdba0f36415082",
+    "Sha256": "ACAB4F32FB8CE65F535B2096C4556962DD271D40000FE688F19A04BDE93A2080"
+  },
+  {
+    "Component": "il2cpp-791",
+    "Path": "dotnet\\mscorlib.dll",
+    "Version": "6.0.7+0ec02c8c96e2eda06dc5b5edfdbdba0f36415082",
+    "Sha256": "17D4B3D640A611585C6BAC2DADD22F76A68A667AE0CC90C446EDE02EDEFB506D"
+  },
+  {
+    "Component": "il2cpp-791",
+    "Path": "dotnet\\mscorrc.dll",
+    "Version": "6,0,722,32202 @Commit: 0ec02c8c96e2eda06dc5b5edfdbdba0f36415082",
+    "Sha256": "587FB8810E8DED0BD1B33C4A8281EA2F288C58C1DD62AFCB33F30433F04B124E"
+  },
+  {
+    "Component": "il2cpp-791",
+    "Path": "dotnet\\msquic.dll",
+    "Version": "1.7.0.0-private",
+    "Sha256": "4101DCF2EDC42417FDC3F7DB048442BA0B0A05D376CAFA3ED6C85E1DC6B3B9F6"
+  },
+  {
+    "Component": "il2cpp-791",
+    "Path": "dotnet\\netstandard.dll",
+    "Version": "6.0.7+0ec02c8c96e2eda06dc5b5edfdbdba0f36415082",
+    "Sha256": "2666C3D2972E95B2306CFAB72DFF26704CE89F1A25B55BA05DAEFAC2F7654575"
+  },
+  {
+    "Component": "il2cpp-791",
+    "Path": "dotnet\\System.AppContext.dll",
+    "Version": "6.0.7+0ec02c8c96e2eda06dc5b5edfdbdba0f36415082",
+    "Sha256": "50646E8365BB6774C96843E2050607DAA727FE01C5AC0DC33F20078BBCA17800"
+  },
+  {
+    "Component": "il2cpp-791",
+    "Path": "dotnet\\System.Buffers.dll",
+    "Version": "6.0.7+0ec02c8c96e2eda06dc5b5edfdbdba0f36415082",
+    "Sha256": "FCDD06FC669315988D2A27A6A2E78DEB03DFB5550C277B328D90A8B26ED81ADF"
+  },
+  {
+    "Component": "il2cpp-791",
+    "Path": "dotnet\\System.Collections.Concurrent.dll",
+    "Version": "6.0.7+0ec02c8c96e2eda06dc5b5edfdbdba0f36415082",
+    "Sha256": "1314F85D88A247A8D3FC4A41F1735AF31E5E0C5324E93E3B167B331B46DE8019"
+  },
+  {
+    "Component": "il2cpp-791",
+    "Path": "dotnet\\System.Collections.dll",
+    "Version": "6.0.7+0ec02c8c96e2eda06dc5b5edfdbdba0f36415082",
+    "Sha256": "628A180F7C368A1011608B422DD1C8DE37064F21B59CBC26BD62E9B065C2E7BE"
+  },
+  {
+    "Component": "il2cpp-791",
+    "Path": "dotnet\\System.Collections.Immutable.dll",
+    "Version": "6.0.7+0ec02c8c96e2eda06dc5b5edfdbdba0f36415082",
+    "Sha256": "89743BC3E0B95132470C2C699ADD5CB5466FE7FB938725E09612B9BEE526EB9F"
+  },
+  {
+    "Component": "il2cpp-791",
+    "Path": "dotnet\\System.Collections.NonGeneric.dll",
+    "Version": "6.0.7+0ec02c8c96e2eda06dc5b5edfdbdba0f36415082",
+    "Sha256": "AAD04CCE314CED4070B457A1638FA9BD85160B4148582483B4E317D7F2F92CEB"
+  },
+  {
+    "Component": "il2cpp-791",
+    "Path": "dotnet\\System.Collections.Specialized.dll",
+    "Version": "6.0.7+0ec02c8c96e2eda06dc5b5edfdbdba0f36415082",
+    "Sha256": "6B3143AB53EF90285DB5C30DE82EAB03A78FF83CC53F62730408A3EB593FF026"
+  },
+  {
+    "Component": "il2cpp-791",
+    "Path": "dotnet\\System.ComponentModel.Annotations.dll",
+    "Version": "6.0.7+0ec02c8c96e2eda06dc5b5edfdbdba0f36415082",
+    "Sha256": "C72AA4EFBB17D9C5C8BC03A69B963644652DA5B5B5B6CC8489D75379026511D2"
+  },
+  {
+    "Component": "il2cpp-791",
+    "Path": "dotnet\\System.ComponentModel.DataAnnotations.dll",
+    "Version": "6.0.7+0ec02c8c96e2eda06dc5b5edfdbdba0f36415082",
+    "Sha256": "ADE682D3E52B24E47D7B14B1E71AEB8DFF77F5063006E5CB1BF0CAF03629DB1A"
+  },
+  {
+    "Component": "il2cpp-791",
+    "Path": "dotnet\\System.ComponentModel.dll",
+    "Version": "6.0.7+0ec02c8c96e2eda06dc5b5edfdbdba0f36415082",
+    "Sha256": "69E9429B032C853FCABD9DFC3BDF13701AC8C730CA40E1AFC949F935932846CD"
+  },
+  {
+    "Component": "il2cpp-791",
+    "Path": "dotnet\\System.ComponentModel.EventBasedAsync.dll",
+    "Version": "6.0.7+0ec02c8c96e2eda06dc5b5edfdbdba0f36415082",
+    "Sha256": "F2533CB4E274CE9DFE702EA34AFFB2E32B220EE714FB8DC118B2339519227131"
+  },
+  {
+    "Component": "il2cpp-791",
+    "Path": "dotnet\\System.ComponentModel.Primitives.dll",
+    "Version": "6.0.7+0ec02c8c96e2eda06dc5b5edfdbdba0f36415082",
+    "Sha256": "ADAC36FEC73388CDBB349527BD81B84C0B88EC2B381B81CC97EFB4549CD471FD"
+  },
+  {
+    "Component": "il2cpp-791",
+    "Path": "dotnet\\System.ComponentModel.TypeConverter.dll",
+    "Version": "6.0.7+0ec02c8c96e2eda06dc5b5edfdbdba0f36415082",
+    "Sha256": "7126B16695D5A2E4A593CEC1B7CAB8EC10DF5CBD9F31F5FF7CC25671E41E82CF"
+  },
+  {
+    "Component": "il2cpp-791",
+    "Path": "dotnet\\System.Configuration.dll",
+    "Version": "6.0.7+0ec02c8c96e2eda06dc5b5edfdbdba0f36415082",
+    "Sha256": "2C724A2A5B4E6926C5EBB56ADB3F33F27067E2E3D319E814A8537B9A579B32E1"
+  },
+  {
+    "Component": "il2cpp-791",
+    "Path": "dotnet\\System.Console.dll",
+    "Version": "6.0.7+0ec02c8c96e2eda06dc5b5edfdbdba0f36415082",
+    "Sha256": "82F483F5B349F8F4F0BC6C651D1FAA2E78DD3F01528DC72C7AC387BA7246AE06"
+  },
+  {
+    "Component": "il2cpp-791",
+    "Path": "dotnet\\System.Core.dll",
+    "Version": "6.0.7+0ec02c8c96e2eda06dc5b5edfdbdba0f36415082",
+    "Sha256": "8B05CC2DFD7491B709CAAB31C5FA5D58DA1BC321210536360AD20D19BE39E508"
+  },
+  {
+    "Component": "il2cpp-791",
+    "Path": "dotnet\\System.Data.Common.dll",
+    "Version": "6.0.7+0ec02c8c96e2eda06dc5b5edfdbdba0f36415082",
+    "Sha256": "48D8145EF5E96C016ADB303BD59A34BACDA6F94BAEEDD9DC548DED61DEFEBAB1"
+  },
+  {
+    "Component": "il2cpp-791",
+    "Path": "dotnet\\System.Data.DataSetExtensions.dll",
+    "Version": "6.0.7+0ec02c8c96e2eda06dc5b5edfdbdba0f36415082",
+    "Sha256": "0F5E8441CE28F0771F8FDE9A5D1C6B65E6E25DFBF2C1B24420C2DFECE3A29631"
+  },
+  {
+    "Component": "il2cpp-791",
+    "Path": "dotnet\\System.Data.dll",
+    "Version": "6.0.7+0ec02c8c96e2eda06dc5b5edfdbdba0f36415082",
+    "Sha256": "5566075CDA9658C248D506AEA051BCC120C94005BF14CF4BCC1B23FA7257F9EE"
+  },
+  {
+    "Component": "il2cpp-791",
+    "Path": "dotnet\\System.Diagnostics.Contracts.dll",
+    "Version": "6.0.7+0ec02c8c96e2eda06dc5b5edfdbdba0f36415082",
+    "Sha256": "ECCDAAAC1B9F2AF83A9F6B49786996D334F6CE7133C1C37C4647065B49EA8A63"
+  },
+  {
+    "Component": "il2cpp-791",
+    "Path": "dotnet\\System.Diagnostics.Debug.dll",
+    "Version": "6.0.7+0ec02c8c96e2eda06dc5b5edfdbdba0f36415082",
+    "Sha256": "606E24A3BBC11942914FF4F60C3007FA737E0D5A2F4A5C021E0238F5403B66FE"
+  },
+  {
+    "Component": "il2cpp-791",
+    "Path": "dotnet\\System.Diagnostics.DiagnosticSource.dll",
+    "Version": "6.0.7+0ec02c8c96e2eda06dc5b5edfdbdba0f36415082",
+    "Sha256": "A939F33CCEA3A6731FDFB7791D32C3B518864F243211E39B6156DBB21CEB04BC"
+  },
+  {
+    "Component": "il2cpp-791",
+    "Path": "dotnet\\System.Diagnostics.FileVersionInfo.dll",
+    "Version": "6.0.7+0ec02c8c96e2eda06dc5b5edfdbdba0f36415082",
+    "Sha256": "B9E7B0073C546037A4F28439E8C3800C93F442E22CA706790D90AD71E7C319B6"
+  },
+  {
+    "Component": "il2cpp-791",
+    "Path": "dotnet\\System.Diagnostics.Process.dll",
+    "Version": "6.0.7+0ec02c8c96e2eda06dc5b5edfdbdba0f36415082",
+    "Sha256": "98C318970936E1AC79CDE888E4CBFA455D91348881931FEFA6C84A2CB084D5E3"
+  },
+  {
+    "Component": "il2cpp-791",
+    "Path": "dotnet\\System.Diagnostics.StackTrace.dll",
+    "Version": "6.0.7+0ec02c8c96e2eda06dc5b5edfdbdba0f36415082",
+    "Sha256": "7B7D3F408AE1AEFA8C78F9AF5E2300546A08BA49E198247FB6538B13BF0E5B0D"
+  },
+  {
+    "Component": "il2cpp-791",
+    "Path": "dotnet\\System.Diagnostics.TextWriterTraceListener.dll",
+    "Version": "6.0.7+0ec02c8c96e2eda06dc5b5edfdbdba0f36415082",
+    "Sha256": "655D26FCF394B8FF01C2E3ECC8A40271903C02A7E251EBF4D58B8D291EA5F488"
+  },
+  {
+    "Component": "il2cpp-791",
+    "Path": "dotnet\\System.Diagnostics.Tools.dll",
+    "Version": "6.0.7+0ec02c8c96e2eda06dc5b5edfdbdba0f36415082",
+    "Sha256": "89B601E94E5BFD18C573DCBDD8AB2F6FA67F5C6B88E9B32888D79D70A2A3B2BD"
+  },
+  {
+    "Component": "il2cpp-791",
+    "Path": "dotnet\\System.Diagnostics.TraceSource.dll",
+    "Version": "6.0.7+0ec02c8c96e2eda06dc5b5edfdbdba0f36415082",
+    "Sha256": "A9138F26B1D866FA7179EAB0962D7B90DF61B39DBC088DDC951EAA0AB146B0A5"
+  },
+  {
+    "Component": "il2cpp-791",
+    "Path": "dotnet\\System.Diagnostics.Tracing.dll",
+    "Version": "6.0.7+0ec02c8c96e2eda06dc5b5edfdbdba0f36415082",
+    "Sha256": "5407D3AC2FBDB47A25C34E84A7B679EC4F76791AE4C7CB7CC6312C20FFD04094"
+  },
+  {
+    "Component": "il2cpp-791",
+    "Path": "dotnet\\System.dll",
+    "Version": "6.0.7+0ec02c8c96e2eda06dc5b5edfdbdba0f36415082",
+    "Sha256": "9FB95A87AD50D6B0CAE05D9108382915144068034FBBD9F7F733C01DCC0CCFDB"
+  },
+  {
+    "Component": "il2cpp-791",
+    "Path": "dotnet\\System.Drawing.dll",
+    "Version": "6.0.7+0ec02c8c96e2eda06dc5b5edfdbdba0f36415082",
+    "Sha256": "5176D9CBEE941DED09DC6C1AB8255241ABD07DCAA8B177F0C7F6FC1E99F498B3"
+  },
+  {
+    "Component": "il2cpp-791",
+    "Path": "dotnet\\System.Drawing.Primitives.dll",
+    "Version": "6.0.7+0ec02c8c96e2eda06dc5b5edfdbdba0f36415082",
+    "Sha256": "D2AAFDB04C1AF629CDEB2798A189B23840CCF0630B8782920738CD928BC59121"
+  },
+  {
+    "Component": "il2cpp-791",
+    "Path": "dotnet\\System.Dynamic.Runtime.dll",
+    "Version": "6.0.7+0ec02c8c96e2eda06dc5b5edfdbdba0f36415082",
+    "Sha256": "2A930D63F7020099F6B61733147AF4E38CBC3F80EA6EEA93C79421103751E6AA"
+  },
+  {
+    "Component": "il2cpp-791",
+    "Path": "dotnet\\System.Formats.Asn1.dll",
+    "Version": "6.0.7+0ec02c8c96e2eda06dc5b5edfdbdba0f36415082",
+    "Sha256": "26173E7E2970904164E8E3374EB225351453BA4D06D7CC3762ED2E610F9F8A7F"
+  },
+  {
+    "Component": "il2cpp-791",
+    "Path": "dotnet\\System.Globalization.Calendars.dll",
+    "Version": "6.0.7+0ec02c8c96e2eda06dc5b5edfdbdba0f36415082",
+    "Sha256": "9DF5237E78ABAE0EFD1D90849B6A94C88A73C5DA5CAB3302407472F886EAF057"
+  },
+  {
+    "Component": "il2cpp-791",
+    "Path": "dotnet\\System.Globalization.dll",
+    "Version": "6.0.7+0ec02c8c96e2eda06dc5b5edfdbdba0f36415082",
+    "Sha256": "FF51C19E14E496EBD3C93A661190E1D6ED99D3F2CC7BEE4F9A826B7A46332E5A"
+  },
+  {
+    "Component": "il2cpp-791",
+    "Path": "dotnet\\System.Globalization.Extensions.dll",
+    "Version": "6.0.7+0ec02c8c96e2eda06dc5b5edfdbdba0f36415082",
+    "Sha256": "51EAA10853A4672F0ED9E673FF8D7AD154514A26A8C4B990C313F61787A9FC62"
+  },
+  {
+    "Component": "il2cpp-791",
+    "Path": "dotnet\\System.IO.Compression.Brotli.dll",
+    "Version": "6.0.7+0ec02c8c96e2eda06dc5b5edfdbdba0f36415082",
+    "Sha256": "DC1F71AFBC55F6A6C135CD135B89E461C580B73C619DAAAA91EF266EC0E4BCC1"
+  },
+  {
+    "Component": "il2cpp-791",
+    "Path": "dotnet\\System.IO.Compression.dll",
+    "Version": "6.0.7+0ec02c8c96e2eda06dc5b5edfdbdba0f36415082",
+    "Sha256": "2C70DB9227451B97F5F2C9CAD7E4A434895983450E5B653082C29D69AAF25292"
+  },
+  {
+    "Component": "il2cpp-791",
+    "Path": "dotnet\\System.IO.Compression.FileSystem.dll",
+    "Version": "6.0.7+0ec02c8c96e2eda06dc5b5edfdbdba0f36415082",
+    "Sha256": "FC11B8625F1E1A5382274494FE0F2459D9E67951217DDB965BA384B8F84A6001"
+  },
+  {
+    "Component": "il2cpp-791",
+    "Path": "dotnet\\System.IO.Compression.Native.dll",
+    "Version": "6.0.7",
+    "Sha256": "B4E65C507F48F28E96E69247E47093B35D0B1A376AF4C052D504983E9C26AE44"
+  },
+  {
+    "Component": "il2cpp-791",
+    "Path": "dotnet\\System.IO.Compression.ZipFile.dll",
+    "Version": "6.0.7+0ec02c8c96e2eda06dc5b5edfdbdba0f36415082",
+    "Sha256": "6237BBAE8BCD8E34273CA5AA59685701FAD22B6B6FCFF3E7DAE277942F254355"
+  },
+  {
+    "Component": "il2cpp-791",
+    "Path": "dotnet\\System.IO.dll",
+    "Version": "6.0.7+0ec02c8c96e2eda06dc5b5edfdbdba0f36415082",
+    "Sha256": "BB50FF8A1F9AFFD53107DDDC78A33CB656988D6842F5AAC628CECB0B15F634AB"
+  },
+  {
+    "Component": "il2cpp-791",
+    "Path": "dotnet\\System.IO.FileSystem.AccessControl.dll",
+    "Version": "6.0.7+0ec02c8c96e2eda06dc5b5edfdbdba0f36415082",
+    "Sha256": "544DEEE0E7663D4C5D6091F1B2197ED27E2FC5222254682B3BFB76A01EAAA8BE"
+  },
+  {
+    "Component": "il2cpp-791",
+    "Path": "dotnet\\System.IO.FileSystem.dll",
+    "Version": "6.0.7+0ec02c8c96e2eda06dc5b5edfdbdba0f36415082",
+    "Sha256": "91E0348A48B0D9A69E0FD8DB54B1BEE3B9465AE13F7FD95FBB4B25BDE3F80C16"
+  },
+  {
+    "Component": "il2cpp-791",
+    "Path": "dotnet\\System.IO.FileSystem.DriveInfo.dll",
+    "Version": "6.0.7+0ec02c8c96e2eda06dc5b5edfdbdba0f36415082",
+    "Sha256": "CFC334386E491A0FA41409D2E7CFE9C8B27E18FA3193D101916F92D93D975984"
+  },
+  {
+    "Component": "il2cpp-791",
+    "Path": "dotnet\\System.IO.FileSystem.Primitives.dll",
+    "Version": "6.0.7+0ec02c8c96e2eda06dc5b5edfdbdba0f36415082",
+    "Sha256": "42A9D51D8FE5166FEF82AAC23C820ADCB354B822B5B74728FFB0E79093EA0D3A"
+  },
+  {
+    "Component": "il2cpp-791",
+    "Path": "dotnet\\System.IO.FileSystem.Watcher.dll",
+    "Version": "6.0.7+0ec02c8c96e2eda06dc5b5edfdbdba0f36415082",
+    "Sha256": "DDBA64E364F20EF1472D39BBAF988073276C4F2ECF72B4F8196388DDB20BCC11"
+  },
+  {
+    "Component": "il2cpp-791",
+    "Path": "dotnet\\System.IO.IsolatedStorage.dll",
+    "Version": "6.0.7+0ec02c8c96e2eda06dc5b5edfdbdba0f36415082",
+    "Sha256": "A79B19F37DB340184F6A53A82B0E3410D7698BF1736EC479224EDF7EB3D508F9"
+  },
+  {
+    "Component": "il2cpp-791",
+    "Path": "dotnet\\System.IO.MemoryMappedFiles.dll",
+    "Version": "6.0.7+0ec02c8c96e2eda06dc5b5edfdbdba0f36415082",
+    "Sha256": "958EB5C597368F194D334D0BFF479706C83A8A80C992EAC3B9BA5B94E5ECFE4C"
+  },
+  {
+    "Component": "il2cpp-791",
+    "Path": "dotnet\\System.IO.Pipes.AccessControl.dll",
+    "Version": "6.0.7+0ec02c8c96e2eda06dc5b5edfdbdba0f36415082",
+    "Sha256": "D434A73F0B9368922BDC7D57E0BF7A80E3566CBD3A29665F4D868E5AAC1A1677"
+  },
+  {
+    "Component": "il2cpp-791",
+    "Path": "dotnet\\System.IO.Pipes.dll",
+    "Version": "6.0.7+0ec02c8c96e2eda06dc5b5edfdbdba0f36415082",
+    "Sha256": "FB75C1DD8C3A77641AB28058D32738551FCA2E5EC52FA6C123E3B42E5639126C"
+  },
+  {
+    "Component": "il2cpp-791",
+    "Path": "dotnet\\System.IO.UnmanagedMemoryStream.dll",
+    "Version": "6.0.7+0ec02c8c96e2eda06dc5b5edfdbdba0f36415082",
+    "Sha256": "CF9C47E009E08695C200647DDF2B6757A8375FE3A74830137143C989864EBFD9"
+  },
+  {
+    "Component": "il2cpp-791",
+    "Path": "dotnet\\System.Linq.dll",
+    "Version": "6.0.7+0ec02c8c96e2eda06dc5b5edfdbdba0f36415082",
+    "Sha256": "52E1CFBD54DE414A2B3C44DAD40BBBA10F72A8F9BA9CEE68323BDA0B4F417F69"
+  },
+  {
+    "Component": "il2cpp-791",
+    "Path": "dotnet\\System.Linq.Expressions.dll",
+    "Version": "6.0.7+0ec02c8c96e2eda06dc5b5edfdbdba0f36415082",
+    "Sha256": "DF96691089EA41CB5A8DAFFC5E95324A5A5F3516083BFF2448A377FBFD61E918"
+  },
+  {
+    "Component": "il2cpp-791",
+    "Path": "dotnet\\System.Linq.Parallel.dll",
+    "Version": "6.0.7+0ec02c8c96e2eda06dc5b5edfdbdba0f36415082",
+    "Sha256": "920B3F087C615A7AD0057925B3FA6D9720690123075A6FE2AF07203F26786656"
+  },
+  {
+    "Component": "il2cpp-791",
+    "Path": "dotnet\\System.Linq.Queryable.dll",
+    "Version": "6.0.7+0ec02c8c96e2eda06dc5b5edfdbdba0f36415082",
+    "Sha256": "BA5E7F66011AC7F215518D46FF2A13F646489D5A89334C33D6B9C6F697E3E2D2"
+  },
+  {
+    "Component": "il2cpp-791",
+    "Path": "dotnet\\System.Memory.dll",
+    "Version": "6.0.7+0ec02c8c96e2eda06dc5b5edfdbdba0f36415082",
+    "Sha256": "108F424CA216F2D057C722F686BCC25DBC02B221B2CBCEEAE21DDB456FD97EAF"
+  },
+  {
+    "Component": "il2cpp-791",
+    "Path": "dotnet\\System.Net.dll",
+    "Version": "6.0.7+0ec02c8c96e2eda06dc5b5edfdbdba0f36415082",
+    "Sha256": "50E883AE0CF45CD8D35EE4CDB83DBC3B6DA8284AFC4EF53352CCBA502FEBE6A2"
+  },
+  {
+    "Component": "il2cpp-791",
+    "Path": "dotnet\\System.Net.Http.dll",
+    "Version": "6.0.7+0ec02c8c96e2eda06dc5b5edfdbdba0f36415082",
+    "Sha256": "5B1CB786C6DA2C36E86F2079EEB22081C35BF951D5F286AE4A83154A3071EDFF"
+  },
+  {
+    "Component": "il2cpp-791",
+    "Path": "dotnet\\System.Net.Http.Json.dll",
+    "Version": "6.0.7+0ec02c8c96e2eda06dc5b5edfdbdba0f36415082",
+    "Sha256": "D0B4BC46949A090C1F30DFF8834EFDD7AB2CAE8FB888B60032F180E5C179AEBD"
+  },
+  {
+    "Component": "il2cpp-791",
+    "Path": "dotnet\\System.Net.HttpListener.dll",
+    "Version": "6.0.7+0ec02c8c96e2eda06dc5b5edfdbdba0f36415082",
+    "Sha256": "4EFAB60ED73E5AE823610FDCD2DC66CC02C6C44244EEDFA8CE424BE7F62488AA"
+  },
+  {
+    "Component": "il2cpp-791",
+    "Path": "dotnet\\System.Net.Mail.dll",
+    "Version": "6.0.7+0ec02c8c96e2eda06dc5b5edfdbdba0f36415082",
+    "Sha256": "866B26900D30A29B174213E217E21A49D2BFD1E99B21E5AB33EA8E4D5AA1C88C"
+  },
+  {
+    "Component": "il2cpp-791",
+    "Path": "dotnet\\System.Net.NameResolution.dll",
+    "Version": "6.0.7+0ec02c8c96e2eda06dc5b5edfdbdba0f36415082",
+    "Sha256": "BC9F07B05893C03CD47FBC71176C3E89287A493EEA4A430D74193C841463181D"
+  },
+  {
+    "Component": "il2cpp-791",
+    "Path": "dotnet\\System.Net.NetworkInformation.dll",
+    "Version": "6.0.7+0ec02c8c96e2eda06dc5b5edfdbdba0f36415082",
+    "Sha256": "4310EE56787D5CB17A908C6313C7D7C0BE7E66772AD43DCD384CC12940793067"
+  },
+  {
+    "Component": "il2cpp-791",
+    "Path": "dotnet\\System.Net.Ping.dll",
+    "Version": "6.0.7+0ec02c8c96e2eda06dc5b5edfdbdba0f36415082",
+    "Sha256": "76D2A89CFEAE149C1CEEA891B563527CAD6C4823E01185AA25824CF1C0AA931C"
+  },
+  {
+    "Component": "il2cpp-791",
+    "Path": "dotnet\\System.Net.Primitives.dll",
+    "Version": "6.0.7+0ec02c8c96e2eda06dc5b5edfdbdba0f36415082",
+    "Sha256": "421FDCBD8EB0A744424995DBCDEE2E72ECA9EF1BFCDDB53187FB624499DCCC51"
+  },
+  {
+    "Component": "il2cpp-791",
+    "Path": "dotnet\\System.Net.Quic.dll",
+    "Version": "6.0.7+0ec02c8c96e2eda06dc5b5edfdbdba0f36415082",
+    "Sha256": "78C61D0EFDECA3DD6929E80083798DCDA9B557183F37D556397DAAD7241F83E7"
+  },
+  {
+    "Component": "il2cpp-791",
+    "Path": "dotnet\\System.Net.Requests.dll",
+    "Version": "6.0.7+0ec02c8c96e2eda06dc5b5edfdbdba0f36415082",
+    "Sha256": "9990E35B0AAFBDD58ACC4ED76DB1F4F8639C0F9CC9F02AA38B8FBBE8D173F340"
+  },
+  {
+    "Component": "il2cpp-791",
+    "Path": "dotnet\\System.Net.Security.dll",
+    "Version": "6.0.7+0ec02c8c96e2eda06dc5b5edfdbdba0f36415082",
+    "Sha256": "F591CE881A45FE77608F8B301853218DEC7CACCC7F1007A3C6D59EEEC8F8C7AE"
+  },
+  {
+    "Component": "il2cpp-791",
+    "Path": "dotnet\\System.Net.ServicePoint.dll",
+    "Version": "6.0.7+0ec02c8c96e2eda06dc5b5edfdbdba0f36415082",
+    "Sha256": "15A4182BE2F2D7613F5240FD7805E197CD28B6E5DC85FF56A18438D2ADC0AE5E"
+  },
+  {
+    "Component": "il2cpp-791",
+    "Path": "dotnet\\System.Net.Sockets.dll",
+    "Version": "6.0.7+0ec02c8c96e2eda06dc5b5edfdbdba0f36415082",
+    "Sha256": "0D00C303E305949A1543658E9E15477FBF6EB66B663C4CD2CF8C037E0265E7D7"
+  },
+  {
+    "Component": "il2cpp-791",
+    "Path": "dotnet\\System.Net.WebClient.dll",
+    "Version": "6.0.7+0ec02c8c96e2eda06dc5b5edfdbdba0f36415082",
+    "Sha256": "2DAB6B8B9EFA86A7F0AF51CCFBCFD135D309E648C4D43223923D87F7BA983FED"
+  },
+  {
+    "Component": "il2cpp-791",
+    "Path": "dotnet\\System.Net.WebHeaderCollection.dll",
+    "Version": "6.0.7+0ec02c8c96e2eda06dc5b5edfdbdba0f36415082",
+    "Sha256": "A62CB21ACCEBBB410308073BD1D7B177D91365AAF5AF63324E7446D4FD6155C4"
+  },
+  {
+    "Component": "il2cpp-791",
+    "Path": "dotnet\\System.Net.WebProxy.dll",
+    "Version": "6.0.7+0ec02c8c96e2eda06dc5b5edfdbdba0f36415082",
+    "Sha256": "21A3230F6D7A3D0BD307BE718ADE71E8F12D25D0C1F468D040F12F053680DE2E"
+  },
+  {
+    "Component": "il2cpp-791",
+    "Path": "dotnet\\System.Net.WebSockets.Client.dll",
+    "Version": "6.0.7+0ec02c8c96e2eda06dc5b5edfdbdba0f36415082",
+    "Sha256": "9C21E9AC3CAA811D28EC68B063079EEF2CF3AE889855D1D989360F53994ECA3E"
+  },
+  {
+    "Component": "il2cpp-791",
+    "Path": "dotnet\\System.Net.WebSockets.dll",
+    "Version": "6.0.7+0ec02c8c96e2eda06dc5b5edfdbdba0f36415082",
+    "Sha256": "2D92421344665A67179B8E0A6AD2FB74C233EC45673EB3CAB1E20C1CCEFD206C"
+  },
+  {
+    "Component": "il2cpp-791",
+    "Path": "dotnet\\System.Numerics.dll",
+    "Version": "6.0.7+0ec02c8c96e2eda06dc5b5edfdbdba0f36415082",
+    "Sha256": "FB8C60330243A677CFF36E3EBCFD3DFB5AC0F2D739F92C7DCEBCF5C8C9E62DA2"
+  },
+  {
+    "Component": "il2cpp-791",
+    "Path": "dotnet\\System.Numerics.Vectors.dll",
+    "Version": "6.0.7+0ec02c8c96e2eda06dc5b5edfdbdba0f36415082",
+    "Sha256": "5B4FE8F00F2C18936CE3BA3C22BA351E0D886B6BF071BB19EA1DEEDCE4D3624B"
+  },
+  {
+    "Component": "il2cpp-791",
+    "Path": "dotnet\\System.ObjectModel.dll",
+    "Version": "6.0.7+0ec02c8c96e2eda06dc5b5edfdbdba0f36415082",
+    "Sha256": "EE2A487CD7ABE5E08207426240E5EB981902EA894BAA6767A7F786BE8311E538"
+  },
+  {
+    "Component": "il2cpp-791",
+    "Path": "dotnet\\System.Private.CoreLib.dll",
+    "Version": "6.0.7+0ec02c8c96e2eda06dc5b5edfdbdba0f36415082",
+    "Sha256": "2CAA46D2AE726E135592033B6C682232A08698C23DBD1A9207F86C4CCA081AD7"
+  },
+  {
+    "Component": "il2cpp-791",
+    "Path": "dotnet\\System.Private.DataContractSerialization.dll",
+    "Version": "6.0.7-servicing.22322.2+0ec02c8c96e2eda06dc5b5edfdbdba0f36415082",
+    "Sha256": "913461FDCA318C69540EC544619A52CF4865626DFD2054EBE075ECFA82BFF1EA"
+  },
+  {
+    "Component": "il2cpp-791",
+    "Path": "dotnet\\System.Private.Uri.dll",
+    "Version": "6.0.7-servicing.22322.2+0ec02c8c96e2eda06dc5b5edfdbdba0f36415082",
+    "Sha256": "4B80767452017DA1726302DF729D9918C95BA8B5B05EE75A4807B17D88EF96A6"
+  },
+  {
+    "Component": "il2cpp-791",
+    "Path": "dotnet\\System.Private.Xml.dll",
+    "Version": "6.0.7-servicing.22322.2+0ec02c8c96e2eda06dc5b5edfdbdba0f36415082",
+    "Sha256": "38A26C1F6510BE0F2371FBDBCC590B3D44FDB2B76807785FDDBE52336630F66A"
+  },
+  {
+    "Component": "il2cpp-791",
+    "Path": "dotnet\\System.Private.Xml.Linq.dll",
+    "Version": "6.0.7-servicing.22322.2+0ec02c8c96e2eda06dc5b5edfdbdba0f36415082",
+    "Sha256": "5166BFE1A33746892B87F09CCAD542396F9A23ED4A5E79427E3DFE764FC1AD42"
+  },
+  {
+    "Component": "il2cpp-791",
+    "Path": "dotnet\\System.Reflection.DispatchProxy.dll",
+    "Version": "6.0.7+0ec02c8c96e2eda06dc5b5edfdbdba0f36415082",
+    "Sha256": "86B297AE56EC792107F2649A4E5C54120064D88F40E5A4541331F653F7AC1E83"
+  },
+  {
+    "Component": "il2cpp-791",
+    "Path": "dotnet\\System.Reflection.dll",
+    "Version": "6.0.7+0ec02c8c96e2eda06dc5b5edfdbdba0f36415082",
+    "Sha256": "36194CB5F9821D7712E66C222E6A4D6DE7557344EAD607EEA6A6FF55D8A0A4F1"
+  },
+  {
+    "Component": "il2cpp-791",
+    "Path": "dotnet\\System.Reflection.Emit.dll",
+    "Version": "6.0.7+0ec02c8c96e2eda06dc5b5edfdbdba0f36415082",
+    "Sha256": "06B2AAB6E04FF1F2250C0636B90355D73E39E5A2B0ADA6065B475282C28153E0"
+  },
+  {
+    "Component": "il2cpp-791",
+    "Path": "dotnet\\System.Reflection.Emit.ILGeneration.dll",
+    "Version": "6.0.7+0ec02c8c96e2eda06dc5b5edfdbdba0f36415082",
+    "Sha256": "59E813FA039D140323B7BC2E51DEF90AA141C7F02CF45B6CAB45B9829DB9B993"
+  },
+  {
+    "Component": "il2cpp-791",
+    "Path": "dotnet\\System.Reflection.Emit.Lightweight.dll",
+    "Version": "6.0.7+0ec02c8c96e2eda06dc5b5edfdbdba0f36415082",
+    "Sha256": "C63FBD51C1D794F1551E096A5A8ADFCCEDFBA4B6EE0B6AEAF966BF6EBB1A7223"
+  },
+  {
+    "Component": "il2cpp-791",
+    "Path": "dotnet\\System.Reflection.Extensions.dll",
+    "Version": "6.0.7+0ec02c8c96e2eda06dc5b5edfdbdba0f36415082",
+    "Sha256": "71CAA3D1D16BF22AC4CD1672D200ACE3225BABCE1E2E889200F15EFA734B6222"
+  },
+  {
+    "Component": "il2cpp-791",
+    "Path": "dotnet\\System.Reflection.Metadata.dll",
+    "Version": "6.0.7+0ec02c8c96e2eda06dc5b5edfdbdba0f36415082",
+    "Sha256": "695365A6FB1C1B7762AE925BCBB5BD2827CED11C750D15DC5F88218D6FC4D8DF"
+  },
+  {
+    "Component": "il2cpp-791",
+    "Path": "dotnet\\System.Reflection.Primitives.dll",
+    "Version": "6.0.7+0ec02c8c96e2eda06dc5b5edfdbdba0f36415082",
+    "Sha256": "1DF428D05437F42DC1EE52EF3BE19A751CCE5A577B130425C8137FADE97C5CCC"
+  },
+  {
+    "Component": "il2cpp-791",
+    "Path": "dotnet\\System.Reflection.TypeExtensions.dll",
+    "Version": "6.0.7+0ec02c8c96e2eda06dc5b5edfdbdba0f36415082",
+    "Sha256": "5BD856CFA8F30BEDDF9DB302F6ACF851F63661C7C753B9088266F9AC8DD09973"
+  },
+  {
+    "Component": "il2cpp-791",
+    "Path": "dotnet\\System.Resources.Reader.dll",
+    "Version": "6.0.7+0ec02c8c96e2eda06dc5b5edfdbdba0f36415082",
+    "Sha256": "1CF8DAF7B1D834D48E95AF0E92D281ED18F0C40036008073AC61418F44B1C1A4"
+  },
+  {
+    "Component": "il2cpp-791",
+    "Path": "dotnet\\System.Resources.ResourceManager.dll",
+    "Version": "6.0.7+0ec02c8c96e2eda06dc5b5edfdbdba0f36415082",
+    "Sha256": "BEF18F0CEDE69F1F3B889D7BF1BD00E90B7136CD9C4CE0D85FAE23B6F952885C"
+  },
+  {
+    "Component": "il2cpp-791",
+    "Path": "dotnet\\System.Resources.Writer.dll",
+    "Version": "6.0.7+0ec02c8c96e2eda06dc5b5edfdbdba0f36415082",
+    "Sha256": "752F89C066FC0D872654C6501DD6B89FA6E1A4FB649AB19BE00AC59A5D02052F"
+  },
+  {
+    "Component": "il2cpp-791",
+    "Path": "dotnet\\System.Runtime.CompilerServices.Unsafe.dll",
+    "Version": "6.0.7+0ec02c8c96e2eda06dc5b5edfdbdba0f36415082",
+    "Sha256": "1F1269F45ED627B6DA1D02E668A5846FC8D89FD54BA541458FE3206CD261D4D3"
+  },
+  {
+    "Component": "il2cpp-791",
+    "Path": "dotnet\\System.Runtime.CompilerServices.VisualC.dll",
+    "Version": "6.0.7+0ec02c8c96e2eda06dc5b5edfdbdba0f36415082",
+    "Sha256": "A4645622DB0FC9D3BC239B5136472C17CE738BECFC8C9875DC9CCFD1C153E51A"
+  },
+  {
+    "Component": "il2cpp-791",
+    "Path": "dotnet\\System.Runtime.dll",
+    "Version": "6.0.7+0ec02c8c96e2eda06dc5b5edfdbdba0f36415082",
+    "Sha256": "5EE7ED5290D8B1F8E47854D4A9CAEFF68A503DEEACE7B36451988F80B5141504"
+  },
+  {
+    "Component": "il2cpp-791",
+    "Path": "dotnet\\System.Runtime.Extensions.dll",
+    "Version": "6.0.7+0ec02c8c96e2eda06dc5b5edfdbdba0f36415082",
+    "Sha256": "F17FE826509283F6BDEF0789EEC192FBC811DA6A142B19F9E14E25A79D4C2403"
+  },
+  {
+    "Component": "il2cpp-791",
+    "Path": "dotnet\\System.Runtime.Handles.dll",
+    "Version": "6.0.7+0ec02c8c96e2eda06dc5b5edfdbdba0f36415082",
+    "Sha256": "581DD1B50B99F685B62F0CD79C7E0629B3841E371850686E78EB68D695E52633"
+  },
+  {
+    "Component": "il2cpp-791",
+    "Path": "dotnet\\System.Runtime.InteropServices.dll",
+    "Version": "6.0.7+0ec02c8c96e2eda06dc5b5edfdbdba0f36415082",
+    "Sha256": "833CB735BA01762C8EC501D20936081C0FD75F267F45B4FE3C86BFD0321885C6"
+  },
+  {
+    "Component": "il2cpp-791",
+    "Path": "dotnet\\System.Runtime.InteropServices.RuntimeInformation.dll",
+    "Version": "6.0.7+0ec02c8c96e2eda06dc5b5edfdbdba0f36415082",
+    "Sha256": "00B0F34E391F998E0DF534D32E7ABCB62D524E84BD3276C8526924231EE22D6A"
+  },
+  {
+    "Component": "il2cpp-791",
+    "Path": "dotnet\\System.Runtime.Intrinsics.dll",
+    "Version": "6.0.7+0ec02c8c96e2eda06dc5b5edfdbdba0f36415082",
+    "Sha256": "7345861DB1327A1B748690E6952B1A153EF1340C36B9FB9390D149FE04148F85"
+  },
+  {
+    "Component": "il2cpp-791",
+    "Path": "dotnet\\System.Runtime.Loader.dll",
+    "Version": "6.0.7+0ec02c8c96e2eda06dc5b5edfdbdba0f36415082",
+    "Sha256": "4A3343C5602A5244883878DD2A2E3A354975094557BE888B093E08255E3B802B"
+  },
+  {
+    "Component": "il2cpp-791",
+    "Path": "dotnet\\System.Runtime.Numerics.dll",
+    "Version": "6.0.7+0ec02c8c96e2eda06dc5b5edfdbdba0f36415082",
+    "Sha256": "19A0C0768273026E7CC01631ED0827665D1B603F10F536D786D8AB11B169B93B"
+  },
+  {
+    "Component": "il2cpp-791",
+    "Path": "dotnet\\System.Runtime.Serialization.dll",
+    "Version": "6.0.7+0ec02c8c96e2eda06dc5b5edfdbdba0f36415082",
+    "Sha256": "70757055150731E3451F81E22F5707B0BFDFF98C267B9E5783E9D4A6CD60EE4D"
+  },
+  {
+    "Component": "il2cpp-791",
+    "Path": "dotnet\\System.Runtime.Serialization.Formatters.dll",
+    "Version": "6.0.7+0ec02c8c96e2eda06dc5b5edfdbdba0f36415082",
+    "Sha256": "33C6D92A36190E0D3ABE51746C8828A189D594159A636FF88BF76F51B057A416"
+  },
+  {
+    "Component": "il2cpp-791",
+    "Path": "dotnet\\System.Runtime.Serialization.Json.dll",
+    "Version": "6.0.7+0ec02c8c96e2eda06dc5b5edfdbdba0f36415082",
+    "Sha256": "670E0C3A4969B800835B65780639EA85EF68A69C8F1B2D015863EEC96C2A8F1C"
+  },
+  {
+    "Component": "il2cpp-791",
+    "Path": "dotnet\\System.Runtime.Serialization.Primitives.dll",
+    "Version": "6.0.7+0ec02c8c96e2eda06dc5b5edfdbdba0f36415082",
+    "Sha256": "871FB41960257B1D1DC6F87E00B5DE822D9288C8B93E3F3E5B17BD25924BD80B"
+  },
+  {
+    "Component": "il2cpp-791",
+    "Path": "dotnet\\System.Runtime.Serialization.Xml.dll",
+    "Version": "6.0.7+0ec02c8c96e2eda06dc5b5edfdbdba0f36415082",
+    "Sha256": "47586D335A3DBCF691043DF4670C741091B62B4F59E619F5A3CDC876EAB08521"
+  },
+  {
+    "Component": "il2cpp-791",
+    "Path": "dotnet\\System.Security.AccessControl.dll",
+    "Version": "6.0.7+0ec02c8c96e2eda06dc5b5edfdbdba0f36415082",
+    "Sha256": "219A62E07AD0C1D56B1614D28B0B13BDBFBFCF6DADECF1E5FF69D858251DC3BB"
+  },
+  {
+    "Component": "il2cpp-791",
+    "Path": "dotnet\\System.Security.Claims.dll",
+    "Version": "6.0.7+0ec02c8c96e2eda06dc5b5edfdbdba0f36415082",
+    "Sha256": "18579E03CB56973CB460CBD7C501FA3AA246EEDCC0F02B4F6775AFF286DB68C8"
+  },
+  {
+    "Component": "il2cpp-791",
+    "Path": "dotnet\\System.Security.Cryptography.Algorithms.dll",
+    "Version": "6.0.7+0ec02c8c96e2eda06dc5b5edfdbdba0f36415082",
+    "Sha256": "667EF15B3831A6D7BC1A940911E428FE1344182D9FB14EFB5D429107BDA57D85"
+  },
+  {
+    "Component": "il2cpp-791",
+    "Path": "dotnet\\System.Security.Cryptography.Cng.dll",
+    "Version": "6.0.7+0ec02c8c96e2eda06dc5b5edfdbdba0f36415082",
+    "Sha256": "A719D3969BF9B6DD451D66B7E046458EA945D8338B976E350C4B6813269C404C"
+  },
+  {
+    "Component": "il2cpp-791",
+    "Path": "dotnet\\System.Security.Cryptography.Csp.dll",
+    "Version": "6.0.7+0ec02c8c96e2eda06dc5b5edfdbdba0f36415082",
+    "Sha256": "3B7A3937F3FB40061A0D6E38B3F493A337E300C92746B8D2FC7B8CF1D9B59A4C"
+  },
+  {
+    "Component": "il2cpp-791",
+    "Path": "dotnet\\System.Security.Cryptography.Encoding.dll",
+    "Version": "6.0.7+0ec02c8c96e2eda06dc5b5edfdbdba0f36415082",
+    "Sha256": "DCC9B161CF56A2BB2BFAF847D81DEF41C4EB417FA96A5C79F984747849BB8877"
+  },
+  {
+    "Component": "il2cpp-791",
+    "Path": "dotnet\\System.Security.Cryptography.OpenSsl.dll",
+    "Version": "6.0.7+0ec02c8c96e2eda06dc5b5edfdbdba0f36415082",
+    "Sha256": "E74084306323376BAB22B4F878B2C9FDC12C43ED06653B3F9C73DB56B3591145"
+  },
+  {
+    "Component": "il2cpp-791",
+    "Path": "dotnet\\System.Security.Cryptography.Primitives.dll",
+    "Version": "6.0.7+0ec02c8c96e2eda06dc5b5edfdbdba0f36415082",
+    "Sha256": "A65F2DC2405B377AA9AECDB3E892ADF3C8569CEB4452ADDC924C9B16045B0DA6"
+  },
+  {
+    "Component": "il2cpp-791",
+    "Path": "dotnet\\System.Security.Cryptography.X509Certificates.dll",
+    "Version": "6.0.7+0ec02c8c96e2eda06dc5b5edfdbdba0f36415082",
+    "Sha256": "CFDA448A05D9971CB03AE3FBDC4979B5E5651FD30B63557A2C74112900F82041"
+  },
+  {
+    "Component": "il2cpp-791",
+    "Path": "dotnet\\System.Security.dll",
+    "Version": "6.0.7+0ec02c8c96e2eda06dc5b5edfdbdba0f36415082",
+    "Sha256": "519F5338EA24E512A1D71FD96D18BACB85128FA094BA813317BB331B658BEC2D"
+  },
+  {
+    "Component": "il2cpp-791",
+    "Path": "dotnet\\System.Security.Principal.dll",
+    "Version": "6.0.7+0ec02c8c96e2eda06dc5b5edfdbdba0f36415082",
+    "Sha256": "2F1B9586D961C3EB0159271013BE873DFEEC4589C0674262EBE229EE06985A42"
+  },
+  {
+    "Component": "il2cpp-791",
+    "Path": "dotnet\\System.Security.Principal.Windows.dll",
+    "Version": "6.0.7+0ec02c8c96e2eda06dc5b5edfdbdba0f36415082",
+    "Sha256": "6E25D5295C42307EC2DF0BB2F141CECBDB7E3EA5DC35D063E9FE7FD514700F0B"
+  },
+  {
+    "Component": "il2cpp-791",
+    "Path": "dotnet\\System.Security.SecureString.dll",
+    "Version": "6.0.7+0ec02c8c96e2eda06dc5b5edfdbdba0f36415082",
+    "Sha256": "D70F379E07A8A54647EF157558B60DE50EF6B4B0AD4ABEE41AD9C633E3D8FA6C"
+  },
+  {
+    "Component": "il2cpp-791",
+    "Path": "dotnet\\System.ServiceModel.Web.dll",
+    "Version": "6.0.7+0ec02c8c96e2eda06dc5b5edfdbdba0f36415082",
+    "Sha256": "EE7335CF0974CBEA6D78768C524D5E7ACCD706CD99146F98727A457D207BD637"
+  },
+  {
+    "Component": "il2cpp-791",
+    "Path": "dotnet\\System.ServiceProcess.dll",
+    "Version": "6.0.7+0ec02c8c96e2eda06dc5b5edfdbdba0f36415082",
+    "Sha256": "0E2E25D61F605DB206C1FB57C2011564599D6B4750BDCC9D44719F81223F25D3"
+  },
+  {
+    "Component": "il2cpp-791",
+    "Path": "dotnet\\System.Text.Encoding.CodePages.dll",
+    "Version": "6.0.7+0ec02c8c96e2eda06dc5b5edfdbdba0f36415082",
+    "Sha256": "AC1E98B77CEC783C34593A42BBBC4B97BF46CE738AED4933B804EF917BF3066C"
+  },
+  {
+    "Component": "il2cpp-791",
+    "Path": "dotnet\\System.Text.Encoding.dll",
+    "Version": "6.0.7+0ec02c8c96e2eda06dc5b5edfdbdba0f36415082",
+    "Sha256": "09CC4FFEC8AC09328C3C03964DFEA531E8F5536CEF566CFF51FB7DA50F885E7C"
+  },
+  {
+    "Component": "il2cpp-791",
+    "Path": "dotnet\\System.Text.Encoding.Extensions.dll",
+    "Version": "6.0.7+0ec02c8c96e2eda06dc5b5edfdbdba0f36415082",
+    "Sha256": "6CCAF501DC6E4B578FA8DB6E8EFDC549D405A63042FF916093BD8F84E8277032"
+  },
+  {
+    "Component": "il2cpp-791",
+    "Path": "dotnet\\System.Text.Encodings.Web.dll",
+    "Version": "6.0.7+0ec02c8c96e2eda06dc5b5edfdbdba0f36415082",
+    "Sha256": "276DFD56C6573B8E1F418C78043DC6606D986C66A1B78CF882C8D9AA7C51864E"
+  },
+  {
+    "Component": "il2cpp-791",
+    "Path": "dotnet\\System.Text.Json.dll",
+    "Version": "6.0.7+0ec02c8c96e2eda06dc5b5edfdbdba0f36415082",
+    "Sha256": "B1F14F11DD6F2BDF15705FAE316A945C9B97C5CE5DA67C29BF998353287B76DF"
+  },
+  {
+    "Component": "il2cpp-791",
+    "Path": "dotnet\\System.Text.RegularExpressions.dll",
+    "Version": "6.0.7+0ec02c8c96e2eda06dc5b5edfdbdba0f36415082",
+    "Sha256": "581EE84E5CA9E283BF1B61B94C495732153B5FBEC98A51FC5D35C9865604ED0C"
+  },
+  {
+    "Component": "il2cpp-791",
+    "Path": "dotnet\\System.Threading.Channels.dll",
+    "Version": "6.0.7+0ec02c8c96e2eda06dc5b5edfdbdba0f36415082",
+    "Sha256": "52472CD978C808EBC3FD079F935CBC646B02C9EAB41B175F68CA4E136037748E"
+  },
+  {
+    "Component": "il2cpp-791",
+    "Path": "dotnet\\System.Threading.dll",
+    "Version": "6.0.7+0ec02c8c96e2eda06dc5b5edfdbdba0f36415082",
+    "Sha256": "9ED389096339C7FD65A1B11B624AA72E939E23651D86BFC6A81227DB7AC91AB0"
+  },
+  {
+    "Component": "il2cpp-791",
+    "Path": "dotnet\\System.Threading.Overlapped.dll",
+    "Version": "6.0.7+0ec02c8c96e2eda06dc5b5edfdbdba0f36415082",
+    "Sha256": "2385CA2D4D7DF73888EB7B943402EE90D68B0CC99D03A02C760B1C23A49F40C6"
+  },
+  {
+    "Component": "il2cpp-791",
+    "Path": "dotnet\\System.Threading.Tasks.Dataflow.dll",
+    "Version": "6.0.7+0ec02c8c96e2eda06dc5b5edfdbdba0f36415082",
+    "Sha256": "7C9EC6A8D77F2A2E8AA1F146DD75C4E1F3DFEB9D7033F9F95FFF84864FE2B73B"
+  },
+  {
+    "Component": "il2cpp-791",
+    "Path": "dotnet\\System.Threading.Tasks.dll",
+    "Version": "6.0.7+0ec02c8c96e2eda06dc5b5edfdbdba0f36415082",
+    "Sha256": "476884F230B4ACB4BA86F24C8105C3076A5C30CCE6B11275ACCF80C4E400A98F"
+  },
+  {
+    "Component": "il2cpp-791",
+    "Path": "dotnet\\System.Threading.Tasks.Extensions.dll",
+    "Version": "6.0.7+0ec02c8c96e2eda06dc5b5edfdbdba0f36415082",
+    "Sha256": "7F292C1E8845374D4D27650E96BADF3E080C6B5CEF0A7EE37B7217509F6B732B"
+  },
+  {
+    "Component": "il2cpp-791",
+    "Path": "dotnet\\System.Threading.Tasks.Parallel.dll",
+    "Version": "6.0.7+0ec02c8c96e2eda06dc5b5edfdbdba0f36415082",
+    "Sha256": "83B2C4B665B58F993D4ABE80F0D26A9322F12B40F7D5F696392EFB637FB3A3FB"
+  },
+  {
+    "Component": "il2cpp-791",
+    "Path": "dotnet\\System.Threading.Thread.dll",
+    "Version": "6.0.7+0ec02c8c96e2eda06dc5b5edfdbdba0f36415082",
+    "Sha256": "F11E17A820CCC7B084692C68411E1FFB6F506645D7994A956CCBD796ABBB873F"
+  },
+  {
+    "Component": "il2cpp-791",
+    "Path": "dotnet\\System.Threading.ThreadPool.dll",
+    "Version": "6.0.7+0ec02c8c96e2eda06dc5b5edfdbdba0f36415082",
+    "Sha256": "718D35D92F5C055823D44599B0C049273FCD9D922EB46326B120A8D708FD6978"
+  },
+  {
+    "Component": "il2cpp-791",
+    "Path": "dotnet\\System.Threading.Timer.dll",
+    "Version": "6.0.7+0ec02c8c96e2eda06dc5b5edfdbdba0f36415082",
+    "Sha256": "32C4D5F583E36E0835D9898514615C43E58BFCF7AF7301644F49A17D18B6AC46"
+  },
+  {
+    "Component": "il2cpp-791",
+    "Path": "dotnet\\System.Transactions.dll",
+    "Version": "6.0.7+0ec02c8c96e2eda06dc5b5edfdbdba0f36415082",
+    "Sha256": "BA6DEF1337EC434309B6A28A5653291F0CC9D411FC0DE73C0783D3199C1FC24B"
+  },
+  {
+    "Component": "il2cpp-791",
+    "Path": "dotnet\\System.Transactions.Local.dll",
+    "Version": "6.0.7+0ec02c8c96e2eda06dc5b5edfdbdba0f36415082",
+    "Sha256": "A12BA56A76034DEC5A5D4013556D49AE5F4FFAFBA9C78C08A9FEC808AA26BD30"
+  },
+  {
+    "Component": "il2cpp-791",
+    "Path": "dotnet\\System.ValueTuple.dll",
+    "Version": "6.0.7+0ec02c8c96e2eda06dc5b5edfdbdba0f36415082",
+    "Sha256": "05F443AE382EFFFB5DA640D55C7C334243B559DE26349DA1D6A0B40CE1C11F30"
+  },
+  {
+    "Component": "il2cpp-791",
+    "Path": "dotnet\\System.Web.dll",
+    "Version": "6.0.7+0ec02c8c96e2eda06dc5b5edfdbdba0f36415082",
+    "Sha256": "25B81B487B5B474E269CB4A7AEB75AEBA0CB2FF9E72B2923E4BC0B8FB01AF526"
+  },
+  {
+    "Component": "il2cpp-791",
+    "Path": "dotnet\\System.Web.HttpUtility.dll",
+    "Version": "6.0.7+0ec02c8c96e2eda06dc5b5edfdbdba0f36415082",
+    "Sha256": "8DBE2A8D794F0AF632C49A8E9929CFEDCC68EC4ABF661A39B656974DA9FB7C2C"
+  },
+  {
+    "Component": "il2cpp-791",
+    "Path": "dotnet\\System.Windows.dll",
+    "Version": "6.0.7+0ec02c8c96e2eda06dc5b5edfdbdba0f36415082",
+    "Sha256": "07AE7C534940C94625C7C8CD86E9EADC6FCE3D750D308554EDB4E24BF4587D93"
+  },
+  {
+    "Component": "il2cpp-791",
+    "Path": "dotnet\\System.Xml.dll",
+    "Version": "6.0.7+0ec02c8c96e2eda06dc5b5edfdbdba0f36415082",
+    "Sha256": "57AF41B86E30D8EBAC3BE05C9D063E5371D62DE703E10AAF5A187908FF8AE6C7"
+  },
+  {
+    "Component": "il2cpp-791",
+    "Path": "dotnet\\System.Xml.Linq.dll",
+    "Version": "6.0.7+0ec02c8c96e2eda06dc5b5edfdbdba0f36415082",
+    "Sha256": "A5EE9219F397CB0DE7940C872C0F40E54D04A1DADE86E9322559009DC48FCB88"
+  },
+  {
+    "Component": "il2cpp-791",
+    "Path": "dotnet\\System.Xml.ReaderWriter.dll",
+    "Version": "6.0.7+0ec02c8c96e2eda06dc5b5edfdbdba0f36415082",
+    "Sha256": "2F5D5B42B268F17A68657535CFBA174B350A39C0D70B8556DE67AAAA6AAA828B"
+  },
+  {
+    "Component": "il2cpp-791",
+    "Path": "dotnet\\System.Xml.Serialization.dll",
+    "Version": "6.0.7+0ec02c8c96e2eda06dc5b5edfdbdba0f36415082",
+    "Sha256": "C61362868EAAEE5D22D2DA10502FD751A0799647EA4A6C83FB1E4D994757B7B7"
+  },
+  {
+    "Component": "il2cpp-791",
+    "Path": "dotnet\\System.Xml.XDocument.dll",
+    "Version": "6.0.7+0ec02c8c96e2eda06dc5b5edfdbdba0f36415082",
+    "Sha256": "F9A5602336E6F819F2E502670075B93AC9061B92DA7F43CAA6FC5AD8F3CD9395"
+  },
+  {
+    "Component": "il2cpp-791",
+    "Path": "dotnet\\System.Xml.XmlDocument.dll",
+    "Version": "6.0.7+0ec02c8c96e2eda06dc5b5edfdbdba0f36415082",
+    "Sha256": "EA510537BDDC1F5B5F85B41D94300B4189D13F5605FAAD1A5BFECB04C9C45A38"
+  },
+  {
+    "Component": "il2cpp-791",
+    "Path": "dotnet\\System.Xml.XmlSerializer.dll",
+    "Version": "6.0.7+0ec02c8c96e2eda06dc5b5edfdbdba0f36415082",
+    "Sha256": "D060142ED17394F97E4536E06D466A39FCF2BFA85C0280E8997605489854D782"
+  },
+  {
+    "Component": "il2cpp-791",
+    "Path": "dotnet\\System.Xml.XPath.dll",
+    "Version": "6.0.7+0ec02c8c96e2eda06dc5b5edfdbdba0f36415082",
+    "Sha256": "D4E78592333A130250E9FEC15D1FEA2A768B9C0FD25A7ADED3EC428AA1692F8F"
+  },
+  {
+    "Component": "il2cpp-791",
+    "Path": "dotnet\\System.Xml.XPath.XDocument.dll",
+    "Version": "6.0.7+0ec02c8c96e2eda06dc5b5edfdbdba0f36415082",
+    "Sha256": "B763654D251F0E7B32330DDCAC46DFF190D4EB784BB750BEA7651B7C7132ABE5"
+  },
+  {
+    "Component": "il2cpp-791",
+    "Path": "dotnet\\WindowsBase.dll",
+    "Version": "6.0.7+0ec02c8c96e2eda06dc5b5edfdbdba0f36415082",
+    "Sha256": "B3E6DF643DD07A3BDDE2B6419DA7E7EE49C2C01BDCE7C758C9ABC20B8B8A6296"
+  },
+  {
+    "Component": "mono-791",
+    "Path": "winhttp.dll",
+    "Version": "4.6.0",
+    "Sha256": "0F39399EBA05DEA9419781187AE2A6B0555AFCDF1859F1319B6213BE7729013B"
+  },
+  {
+    "Component": "mono-791",
+    "Path": "BepInEx\\core\\0Harmony.dll",
+    "Version": "2.10.2",
+    "Sha256": "9710C782B13742FA23B9FC2C3608263BA6F1D08EF1342898FC26A8F539D3F247"
+  },
+  {
+    "Component": "mono-791",
+    "Path": "BepInEx\\core\\AssetRipper.Primitives.dll",
+    "Version": "3.2.0+d759b3db98bf2a1cb8c2181faf5d405610aac585",
+    "Sha256": "80D06DCA66453B0FC8AA0EE001D817D076E8E1CB71347E78D22FCEAE25F3F48F"
+  },
+  {
+    "Component": "mono-791",
+    "Path": "BepInEx\\core\\BepInEx.Core.dll",
+    "Version": "6.0.0-be.791+b782da4ac54e1072d2857f4a2f77c80c3ef08005",
+    "Sha256": "CCEA6409CF05FB2183AC50130D56E5308EC8AD092CA0F884731BBBCD60573462"
+  },
+  {
+    "Component": "mono-791",
+    "Path": "BepInEx\\core\\BepInEx.Preloader.Core.dll",
+    "Version": "6.0.0-be.791+b782da4ac54e1072d2857f4a2f77c80c3ef08005",
+    "Sha256": "5E1A97EABEEB81D45E96C207CA2ED8D44E11CB9C8DBBDC2FD91BBBB36F228EE7"
+  },
+  {
+    "Component": "mono-791",
+    "Path": "BepInEx\\core\\BepInEx.Unity.Common.dll",
+    "Version": "6.0.0-be.791+b782da4ac54e1072d2857f4a2f77c80c3ef08005",
+    "Sha256": "FB603631CFB6770DA440730A879F0DA8A2BDA2A10FFC8AE7C88DD9794E35ADC4"
+  },
+  {
+    "Component": "mono-791",
+    "Path": "BepInEx\\core\\BepInEx.Unity.Mono.dll",
+    "Version": "6.0.0-be.791+b782da4ac54e1072d2857f4a2f77c80c3ef08005",
+    "Sha256": "DE648C71B094D15F37E3A0114F27926B08A16D97D393A6BC9401DC90D36263C9"
+  },
+  {
+    "Component": "mono-791",
+    "Path": "BepInEx\\core\\BepInEx.Unity.Mono.Preloader.dll",
+    "Version": "6.0.0-be.791+b782da4ac54e1072d2857f4a2f77c80c3ef08005",
+    "Sha256": "62B1E7F0BC1F79FD902CA3314B5F33DCAC541F8066D5DA6688A5F6C2D249DAF6"
+  },
+  {
+    "Component": "mono-791",
+    "Path": "BepInEx\\core\\Mono.Cecil.dll",
+    "Version": "0.10.4.0",
+    "Sha256": "7AE470288FFF4A402899C254D0A76CEFEF55877F5C54F96E83C797CC5BB6E2F6"
+  },
+  {
+    "Component": "mono-791",
+    "Path": "BepInEx\\core\\Mono.Cecil.Mdb.dll",
+    "Version": "0.10.4.0",
+    "Sha256": "5896D1898F616701FFF18F3B2C71E6B844D2390EF9F41E1C5FCCCE8CB27C698E"
+  },
+  {
+    "Component": "mono-791",
+    "Path": "BepInEx\\core\\Mono.Cecil.Pdb.dll",
+    "Version": "0.10.4.0",
+    "Sha256": "174DB44A067F58561510AF746F3CAEB032037762C57A31C8D9EE32DB25174984"
+  },
+  {
+    "Component": "mono-791",
+    "Path": "BepInEx\\core\\Mono.Cecil.Rocks.dll",
+    "Version": "0.10.4.0",
+    "Sha256": "54AC539FB5DDC8B44C0E9ACD0FCB7324F89D1A072EDF8EBC1B06DD691E3D3927"
+  },
+  {
+    "Component": "mono-791",
+    "Path": "BepInEx\\core\\MonoMod.RuntimeDetour.dll",
+    "Version": "22.07.31.01",
+    "Sha256": "6120A4A1FA3287B149F408EEAC04C017C6453E8FD69DBC5D12F1489C087385AB"
+  },
+  {
+    "Component": "mono-791",
+    "Path": "BepInEx\\core\\MonoMod.Utils.dll",
+    "Version": "22.07.31.01",
+    "Sha256": "C764FA0141E3B9308AE25808BAEA11FEABC0B4843ECFC28EC5C5CC470D6AB420"
+  },
+  {
+    "Component": "mono-791",
+    "Path": "BepInEx\\core\\SemanticVersioning.dll",
+    "Version": "2.0.2",
+    "Sha256": "8603F22E2D552A37A9B59474E952FAD4320B53B20A902AB639E7A2ADDDF4FA3E"
+  },
+  {
+    "Component": "mono-5.4.23.6",
+    "Path": "winhttp.dll",
+    "Version": "4.6.0",
+    "Sha256": "0F39399EBA05DEA9419781187AE2A6B0555AFCDF1859F1319B6213BE7729013B"
+  },
+  {
+    "Component": "mono-5.4.23.6",
+    "Path": "BepInEx\\core\\0Harmony.dll",
+    "Version": "2.9.0",
+    "Sha256": "1A21CC03424FC82C3DD1346905D16494536B9595AE4162228D99FB7C285C1031"
+  },
+  {
+    "Component": "mono-5.4.23.6",
+    "Path": "BepInEx\\core\\0Harmony20.dll",
+    "Version": "2.0.0.0+d4cdcb4cdeac14a0b77012165f5f5a9f5032a9fa",
+    "Sha256": "EE65B412B40EAD89B1F27F8165E914AF6783F5DB49D2EF7CA0E6DE4ACA8F283F"
+  },
+  {
+    "Component": "mono-5.4.23.6",
+    "Path": "BepInEx\\core\\BepInEx.dll",
+    "Version": "5.4.23.6+4865251c5251293dbd7040c1d8796d277857e47f",
+    "Sha256": "780F175821781C14FDC349BF214603B7BAB594AC556AECB1F6679B80248133F0"
+  },
+  {
+    "Component": "mono-5.4.23.6",
+    "Path": "BepInEx\\core\\BepInEx.Harmony.dll",
+    "Version": "2.0.0.0+d4cdcb4cdeac14a0b77012165f5f5a9f5032a9fa",
+    "Sha256": "B937E529616BB27A0FA05162A710FEA79C82DA126E15FEC34811040C0416C4FE"
+  },
+  {
+    "Component": "mono-5.4.23.6",
+    "Path": "BepInEx\\core\\BepInEx.Preloader.dll",
+    "Version": "5.4.23.6+4865251c5251293dbd7040c1d8796d277857e47f",
+    "Sha256": "80ABC22C8D77622F1AF422686749F572A8EE6606B922B8346FE110C0F628817C"
+  },
+  {
+    "Component": "mono-5.4.23.6",
+    "Path": "BepInEx\\core\\HarmonyXInterop.dll",
+    "Version": "1.0.0.0+d4cdcb4cdeac14a0b77012165f5f5a9f5032a9fa",
+    "Sha256": "EAFC025F3ACF7ECD9FDC18C2309885F3FEB452415D75A4F0FA058D993049B688"
+  },
+  {
+    "Component": "mono-5.4.23.6",
+    "Path": "BepInEx\\core\\Mono.Cecil.dll",
+    "Version": "0.10.4.0",
+    "Sha256": "7AE470288FFF4A402899C254D0A76CEFEF55877F5C54F96E83C797CC5BB6E2F6"
+  },
+  {
+    "Component": "mono-5.4.23.6",
+    "Path": "BepInEx\\core\\Mono.Cecil.Mdb.dll",
+    "Version": "0.10.4.0",
+    "Sha256": "5896D1898F616701FFF18F3B2C71E6B844D2390EF9F41E1C5FCCCE8CB27C698E"
+  },
+  {
+    "Component": "mono-5.4.23.6",
+    "Path": "BepInEx\\core\\Mono.Cecil.Pdb.dll",
+    "Version": "0.10.4.0",
+    "Sha256": "174DB44A067F58561510AF746F3CAEB032037762C57A31C8D9EE32DB25174984"
+  },
+  {
+    "Component": "mono-5.4.23.6",
+    "Path": "BepInEx\\core\\Mono.Cecil.Rocks.dll",
+    "Version": "0.10.4.0",
+    "Sha256": "54AC539FB5DDC8B44C0E9ACD0FCB7324F89D1A072EDF8EBC1B06DD691E3D3927"
+  },
+  {
+    "Component": "mono-5.4.23.6",
+    "Path": "BepInEx\\core\\MonoMod.RuntimeDetour.dll",
+    "Version": "22.01.29.01",
+    "Sha256": "40E49BB314391CD7BDDC2644F8553EEBA92C194B940836B103DF16955C464E0C"
+  },
+  {
+    "Component": "mono-5.4.23.6",
+    "Path": "BepInEx\\core\\MonoMod.Utils.dll",
+    "Version": "22.01.29.01",
+    "Sha256": "9D1495F147AC93C4F81F84538C1A326E8F8A6AEFC78D6289D798F3CE1162C5E9"
+  }
+]

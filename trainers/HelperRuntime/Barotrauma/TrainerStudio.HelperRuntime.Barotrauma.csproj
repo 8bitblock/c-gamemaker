@@ -1,0 +1,8 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup><TargetFramework>net8.0</TargetFramework><AssemblyName>TrainerStudio.HelperRuntime.Barotrauma</AssemblyName><PlatformTarget>x64</PlatformTarget><CopyLocalLockFileAssemblies>true</CopyLocalLockFileAssemblies></PropertyGroup>
+  <ItemGroup><ProjectReference Include="../../../src/TrainerStudio.HelperRuntime/TrainerStudio.HelperRuntime.csproj" /></ItemGroup>
+  <ItemGroup Condition="'$(RustNativeRuntime)' == 'true'">
+    <Compile Remove="StartupHook.cs" />
+    <Compile Include="../../../rust/compat/TrainerStudio.ManagedTarget/Barotrauma/*.cs" Link="RustNative/%(Filename)%(Extension)" />
+  </ItemGroup>
+</Project>

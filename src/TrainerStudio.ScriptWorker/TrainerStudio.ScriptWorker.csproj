@@ -1,0 +1,9 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup><OutputType>Exe</OutputType><PlatformTarget>x64</PlatformTarget></PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../TrainerStudio.Core/TrainerStudio.Core.csproj" />
+    <Compile Include="../Shared/ScriptAssetResolvers.cs" Link="ScriptAssetResolvers.cs" />
+    <Compile Include="../Shared/ScriptRunHelpers.cs" Link="ScriptRunHelpers.cs" />
+    <PackageReference Include="Microsoft.CodeAnalysis.CSharp.Scripting" Version="4.14.0" />
+  </ItemGroup>
+</Project>

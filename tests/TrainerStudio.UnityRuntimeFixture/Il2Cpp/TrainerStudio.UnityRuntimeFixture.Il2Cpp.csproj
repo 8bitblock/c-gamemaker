@@ -1,0 +1,21 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net6.0</TargetFramework>
+    <AssemblyName>TrainerStudio.UnityRuntimeFixture.Il2Cpp</AssemblyName>
+    <PlatformTarget>x64</PlatformTarget>
+    <Nullable>disable</Nullable>
+    <CheckEolTargetFramework>false</CheckEolTargetFramework>
+    <HelperRuntimeComponents Condition="'$(HelperRuntimeComponents)' == ''">$(MSBuildThisFileDirectory)../../../.cache/helper-runtime-components</HelperRuntimeComponents>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="../FixtureState.cs" Link="FixtureState.cs" />
+    <Reference Include="BepInEx.Core"><HintPath>$(HelperRuntimeComponents)/il2cpp-791/BepInEx/core/BepInEx.Core.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="BepInEx.Unity.IL2CPP"><HintPath>$(HelperRuntimeComponents)/il2cpp-791/BepInEx/core/BepInEx.Unity.IL2CPP.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Il2CppInterop.Runtime"><HintPath>$(HelperRuntimeComponents)/il2cpp-791/BepInEx/core/Il2CppInterop.Runtime.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="UnityEngine.CoreModule"><HintPath>$(UnityManagedDirectory)/UnityEngine.CoreModule.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Il2Cppmscorlib"><HintPath>$(UnityManagedDirectory)/Il2Cppmscorlib.dll</HintPath><Private>false</Private></Reference>
+  </ItemGroup>
+  <Target Name="CheckFixtureReferences" BeforeTargets="ResolveReferences">
+    <Error Condition="!Exists('$(UnityManagedDirectory)/UnityEngine.CoreModule.dll')" Text="Pass -p:UnityManagedDirectory=the staged IL2CPP game's generated interop folder." />
+  </Target>
+</Project>

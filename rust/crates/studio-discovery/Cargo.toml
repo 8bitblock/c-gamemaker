@@ -1,0 +1,27 @@
+[package]
+name = "studio-discovery"
+version.workspace = true
+edition.workspace = true
+
+[[bin]]
+name = "trainer-studio-discovery"
+path = "src/main.rs"
+
+[dependencies]
+serde.workspace = true
+serde_json = { workspace = true, features = ["preserve_order"] }
+sha2 = "0.10"
+unicode-normalization = "0.1"
+regex = "1"
+uuid.workspace = true
+base64 = "0.22"
+iced-x86 = { version = "1.21", default-features = false, features = ["std", "decoder", "instr_info", "intel"] }
+zip = { version = "2.4", default-features = false, features = ["deflate"] }
+sha1 = "0.10"
+md-5 = "0.10"
+
+[target.'cfg(windows)'.dependencies]
+windows-sys = { version = "0.61", features = ["Win32_Foundation", "Win32_Storage_FileSystem", "Win32_Networking_WinHttp", "Win32_NetworkManagement_IpHelper", "Win32_Networking_WinSock"] }
+
+[dev-dependencies]
+studio-runtime = { path = "../studio-runtime" }

@@ -1,0 +1,27 @@
+[package]
+name = "studio-services"
+version.workspace = true
+edition.workspace = true
+
+[[bin]]
+name = "trainer-studio-service"
+path = "src/main.rs"
+
+[[bin]]
+name = "trainer-studio-portable"
+path = "src/bootstrap.rs"
+
+[dependencies]
+serde.workspace = true
+serde_json.workspace = true
+uuid.workspace = true
+studio-planner = { path = "../studio-planner" }
+studio-helper = { path = "../studio-helper" }
+studio-discovery = { path = "../studio-discovery" }
+studio-runtime = { path = "../studio-runtime" }
+sha2 = "0.10"
+base64 = "0.22"
+zip = { version = "2.4", default-features = false, features = ["deflate"] }
+
+[target.'cfg(windows)'.dependencies]
+windows-sys = { version = "0.61", features = ["Win32_Storage_FileSystem", "Win32_Foundation", "Win32_UI_WindowsAndMessaging"] }

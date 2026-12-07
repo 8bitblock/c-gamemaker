@@ -1,0 +1,67 @@
+[
+  {
+    "Sha256": "1A80D1B99E958385045DA1E383A105895D1C997EF2B36448430DBFE3763FE670",
+    "Url": "https://raw.githubusercontent.com/SamboyCoding/Cpp2IL/558ddd98642010897d54316b51fbaa7889fda093/LICENSE",
+    "Name": "Cpp2IL-1452"
+  },
+  {
+    "Sha256": "7E54AB4766EF78637A05FB3454663A66DE6BB960DBD4C7088890ED76B0844F36",
+    "Url": "https://raw.githubusercontent.com/BepInEx/HarmonyX/v2.10.2/LICENSE",
+    "Name": "HarmonyX-2.10.2"
+  },
+  {
+    "Sha256": "0B64833222E3C6A426AD29362D26334619FE02EAF2B89EA9C37805521896C920",
+    "Url": "https://raw.githubusercontent.com/MonoMod/MonoMod/v22.07.31.01/LICENSE",
+    "Name": "MonoMod-22.07.31.01"
+  },
+  {
+    "Sha256": "13D58ECBED676511C0C4C4009BFF107025E50007FF5E7901DC562700EC62509E",
+    "Url": "https://raw.githubusercontent.com/jbevain/cecil/0.11.4/LICENSE.txt",
+    "Name": "MonoCecil-0.11.4"
+  },
+  {
+    "Sha256": "1C967BB945D9E86F79E49DDA29E834D49FF3CB203C9A98878E7661B3DE7A5559",
+    "Url": "https://raw.githubusercontent.com/Washi1337/AsmResolver/124e161a9bc0ebb83b4d97276ae3da3c9cfe2fc5/LICENSE.md",
+    "Name": "AsmResolver-6.0.0-beta.5"
+  },
+  {
+    "Name": "AssetRipper-CIL-1.2.2",
+    "Url": "https://raw.githubusercontent.com/AssetRipper/AssetRipper.CIL/06216e69825ccd6536dc17e9ca81c4d539ce9321/LICENSE",
+    "Sha256": "039CD624A13919C3AF1AEC3CE2217C3F50D6E3053F6E9EF64D9CF37E12812A76"
+  },
+  {
+    "Name": "Disarm-99",
+    "Url": "https://raw.githubusercontent.com/SamboyCoding/Disarm/8574010015c8c56bb7faad7e407c50b0abe9cc72/LICENSE",
+    "Sha256": "DFE5EF7511938E4D23B12C80F38E966A7993AEE60744AB72A947BED7B24963B8"
+  },
+  {
+    "Name": "Capstone-2.3.2",
+    "Url": "https://raw.githubusercontent.com/9ee1/Capstone.NET/b90e380c14e857865c94a355954236e678bd557c/LICENSE",
+    "Sha256": "79463FA3B9FACDA0F90E33EDA09FF57C6C4D5620BA8B01E5C48A68834E20DE4E"
+  },
+  {
+    "Sha256": "43070E2D4E532684DE521B885F385D0841030EFA2B1A20BAFB76133A5E1379C1",
+    "Url": "https://raw.githubusercontent.com/jmpews/Dobby/master/LICENSE",
+    "Name": "Dobby"
+  },
+  {
+    "Name": "SemanticVersioning-2.0.2",
+    "Url": "https://raw.githubusercontent.com/adamreeve/semver.net/2.0.2/LICENSE",
+    "Sha256": "26A00BAD0D14CA2FC93C10398D477FA9609D6FD36068867DE53384218C1F64A3"
+  },
+  {
+    "Sha256": "D7F83BBEA3264A8E23D7739E44D9DB1A4994B357274DF6F00876EB2E623827AD",
+    "Url": "https://raw.githubusercontent.com/JamesNK/Newtonsoft.Json/13.0.3/LICENSE.md",
+    "Name": "Newtonsoft-13.0.3"
+  },
+  {
+    "Sha256": "CFC21F5E8BD655AE997EEC916138B707B1D290B83272C02A95C9F821B8C87310",
+    "Url": "https://raw.githubusercontent.com/dotnet/runtime/v6.0.7/LICENSE.TXT",
+    "Name": "dotnet-6.0.7"
+  },
+  {
+    "Sha256": "55FF71C32F96483C2F4E061EB78EE9BF3D8D562D00143C67B361BB4CE989FE44",
+    "Url": "https://raw.githubusercontent.com/dotnet/runtime/v6.0.7/THIRD-PARTY-NOTICES.TXT",
+    "Name": "dotnet-6.0.7-THIRD-PARTY-NOTICES"
+  }
+]

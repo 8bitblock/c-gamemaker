@@ -1,0 +1,13 @@
+{
+  "name": "TrainerStudioHustle",
+  "friendly_name": "Trainer Studio Local Practice",
+  "description": "Responds to Trainer Studio practice controls during live single-player matches.",
+  "author": "Trainer Studio",
+  "version": "1.0.0",
+  "link": "",
+  "id": "12345",
+  "overwrites": false,
+  "requires": [""],
+  "client_side": false,
+  "priority": 0
+}

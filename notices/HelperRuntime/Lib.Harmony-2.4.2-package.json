@@ -1,0 +1,9 @@
+{
+  "package": "Lib.Harmony",
+  "version": "2.4.2",
+  "targetFramework": "net48",
+  "license": "MIT",
+  "packageSha256": "D64592E53090464559FCE48612C9CA7C8DC73113841376B7AA3455F46FC5D579",
+  "source": "https://github.com/pardeike/Harmony/tree/a264a1bf1ce689e4589e8dcc54b1e2818602a90a",
+  "runtimeFile": "0Harmony.dll"
+}

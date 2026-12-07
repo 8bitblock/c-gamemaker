@@ -1,0 +1,67 @@
+BTD6 helper runtime qualification
+Bounded staged test: Unity 6000.3.23f1 / metadata 39, Windows x64.
+BepInEx 6.0.0-be.791; Il2CppInterop 1.5.3; Cpp2IL development.1452.
+Original game directory was read only; all installs and launches used the repository stage.
+Fixture writes only; no gameplay or protected cash/lives writes.
+41 explicit protocol checks passed; mutating/method calls sent once.
+All three installed provider DLL hashes match the project-owned snapshot.
+Original BepInEx directory present: False
+Remaining BTD6 processes after cleanup: 0
+Generated fields: 50566; methods: 64985; collection fields: 3236.
+Helper artifact: 2c85d90acf93f121add6061b316a0cdc4a67cdd1f00e81c33084bf0daf3ac142
+Game input hashes:
+BloonsTD6.exe: 87A2FBB4FA82A67BAE78CAB377BB9F50EACC2865A05AA63DAFF64CE1A2927CAF
+global-metadata.dat: FE394723C3FAC17693C519526ECA172B7A8BA400CE05D6CD9600670D97A8F3F9
+GameAssembly.dll: CAF18ADDE5B26658F65A8D040413624886FF90BB15C789A29DED4736F6E6689C
+UnityPlayer.dll: EEA205BECA44A252E1751E57EC5A1F866EEE2A9B4066263E5089BDE7D70C7350
+Provider snapshot hashes:
+Newtonsoft.Json.dll: 22C649F75FCE5BE7C7CCDA8880473B634EF69ECF33F5D1AB8AD892CAF47D5A07
+TrainerStudio.HelperRuntime.dll: FC4EF694744EB9F8DB54305AE9412B3D57403609959E2D7B8F16C02CF90BC76B
+TrainerStudio.HelperRuntime.UnityIl2Cpp.dll: 010AE9C9BE3CE9D93DAE04433AE586DDE7B7B31AAF7408018FD82F84B4E2073E
+
+BTD6 staged runtime acceptance 2026-10-28T12:34:11.5128894Z
+Game binding: BF2B2D37D0AFF1D22348D131B09B9EEF3C9AD8F1FE42E40AAE71D950B0FD8FF9
+STARTED_OWNED_PROCESS pid=5040
+game binding handshake: success=True; value=; total=0; Runtime ready; game-thread dispatcher and exact binding are active.
+fixture binding handshake: success=True; value=; total=0; Runtime ready; game-thread dispatcher and exact binding are active.
+read current player: success=True; value=100; total=0; Field read.
+switch selector: success=True; value=1; total=0; Field written and read back.
+dynamic selector reread: success=True; value=200; total=0; Field read.
+write player score: success=True; value=240; total=0; Field written and read back.
+int overload: success=True; value=247; total=0; Method completed.
+float overload: success=True; value=247.5; total=0; Method completed.
+readonly refusal: success=False; value=; total=0; The field is readonly.
+unique key lookup: success=True; value=100; total=0; Field read.
+reference collection: success=True; value=; total=2; Collection page read.
+typed object argument: success=True; value=; total=0; Method completed.
+FixtureState.Numbers page: success=True; value=; total=3; Collection page read.
+FixtureState.Numbers set: success=True; value=91; total=0; Collection item written and read back.
+FixtureState.Numbers bounds refusal: success=False; value=; total=0; The collection slot is unavailable.
+FixtureState.NumberList page: success=True; value=; total=2; Collection page read.
+FixtureState.NumberList set: success=True; value=91; total=0; Collection item written and read back.
+FixtureState.NumberList bounds refusal: success=False; value=; total=0; The collection slot is unavailable.
+ProjectedFixtureState.Numbers page: success=True; value=; total=3; Collection page read.
+ProjectedFixtureState.Numbers set: success=True; value=91; total=0; Collection item written and read back.
+ProjectedFixtureState.Numbers bounds refusal: success=False; value=; total=0; The collection slot is unavailable.
+ProjectedFixtureState.NumberList page: success=True; value=; total=2; Collection page read.
+ProjectedFixtureState.NumberList set: success=True; value=91; total=0; Collection item written and read back.
+ProjectedFixtureState.NumberList bounds refusal: success=False; value=; total=0; The collection slot is unavailable.
+string roundtrip: success=True; value=verified; total=0; Method completed.
+enum read: success=True; value=3; total=0; Field read.
+Vector2 read: success=True; value=; total=0; Field read.
+Vector2 method: success=True; value=; total=0; Method completed.
+Vector3 read: success=True; value=; total=0; Field read.
+Vector3 method: success=True; value=; total=0; Method completed.
+Quaternion read: success=True; value=; total=0; Field read.
+Quaternion method: success=True; value=; total=0; Method completed.
+plugin main thread: success=True; value=1; total=0; Field read.
+method dispatch thread: success=True; value=1; total=0; Field read.
+actual IL2CPP singleton field: success=True; value=; total=0; Field read.
+actual Unity method: success=True; value=29264; total=0; Method completed.
+actual Assembly-CSharp Math.Clamp01(1.75f): success=True; value=1; total=0; Method completed.
+actual Assembly-CSharp Math.Lerp(2f,6f,0.25f): success=True; value=3; total=0; Method completed.
+foreign lease refusal: success=False; value=; total=0; The object handle expired or belongs to another script/runtime session.
+release handles: success=True; value=; total=0; Released this script's object handles.
+released handle refusal: success=False; value=; total=0; The object handle expired or belongs to another script/runtime session.
+LIVE_IL2CPP_ACCEPTANCE_PASSED
+STOPPED_OWNED_PROCESS

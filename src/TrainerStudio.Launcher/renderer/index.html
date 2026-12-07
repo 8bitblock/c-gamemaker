@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>Trainer Launcher</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="notifications.css">
+  <link rel="stylesheet" href="overlay.css">
+  <link rel="stylesheet" href="../shared/appearance.css">
+  <link rel="stylesheet" href="../shared/electui-materials.css">
+  <link rel="stylesheet" href="../shared/material-motion.css">
+  <link rel="stylesheet" href="../shared/control-settings.css">
+  <script src="../shared/electui-materials.js" defer></script>
+  <script src="../shared/material-motion.js" defer></script>
+  <script src="../shared/appearance.js" defer></script>
+  <script src="notifications.js" defer></script>
+  <script src="search.js" defer></script>
+  <script src="overlay-styles.js" defer></script>
+  <script src="../shared/drawing-settings.js" defer></script>
+  <script src="../shared/hustle-session.js" defer></script>
+  <script src="renderer.js" defer></script>
+</head>
+<body>
+  <header class="titlebar">
+    <button class="appearance-trigger" data-open-appearance type="button" aria-haspopup="dialog">◐ <span>Appearance</span></button>
+    <span id="overlay-title" class="overlay-title" hidden>Trainer controls</span><button id="overlay-lock" class="overlay-shortcut overlay-lock" hidden type="button" aria-pressed="false" disabled title="Keep this panel in place over the game window. Drag the title bar to move it.">Lock to game</button><button id="overlay-shortcut" class="overlay-shortcut" hidden type="button" title="Change the show/hide overlay shortcut">Ctrl Shift Space</button><button id="show-launcher" class="overlay-home" hidden title="Return to Launcher">Open Launcher ↗</button>
+    <div class="window-actions"><button id="minimize" aria-label="Minimize"><span class="minimize-icon" aria-hidden="true"></span></button><button id="maximize" aria-label="Maximize or restore"><span class="maximize-icon" aria-hidden="true"></span></button><button id="close" aria-label="Close launcher"><span class="close-icon" aria-hidden="true"></span></button></div>
+  </header>
+  <main>
+    <div id="connection-error" class="notice connection-error" role="alert" hidden><span id="connection-error-message"></span><button id="reconnect" class="button">Reconnect</button></div>
+    <section id="library-view" aria-label="Trainer library">
+      <div class="launcher-heading"><div><div class="eyebrow">YOUR COLLECTION</div><h1>Trainer library</h1><p>Your games, ready when you are.</p></div><span class="library-local"><span class="dot"></span> Local library</span></div>
+      <div class="library-toolbar"><label class="search-field"><span class="search-symbol" aria-hidden="true"></span><input id="game-search" type="search" placeholder="Find a game…" aria-label="Search games" maxlength="200" autocomplete="off"><kbd>Ctrl K</kbd></label><label class="running-filter"><input id="running-filter" type="checkbox"><span class="filter-switch" aria-hidden="true"></span>Running games</label></div>
+      <div class="library-meta"><span id="library-match-count" role="status"></span><span>Nonmatches stay visible</span></div>
+      <div id="cards" class="cards" tabindex="-1"></div>
+      <p id="library-empty" class="empty-state" hidden>Add a game in Maker to start your library.</p>
+    </section>
+    <section id="detail-view" aria-label="Selected trainer" hidden>
+      <button id="back" class="back-button">← <span>All trainers</span></button>
+      <div class="detail-hero"><div id="detail-icon" class="detail-icon"></div><div class="detail-info"><div class="eyebrow">Your trainer</div><h1 id="detail-name"></h1><div id="detail-status" class="detail-status"></div></div><button id="edit-maker" class="button subtle">Edit in Maker ↗</button></div>
+      <div class="overlay-preferences" aria-label="Overlay settings">
+        <label class="overlay-appearance" for="overlay-style"><span>Overlay style</span><select id="overlay-style" aria-describedby="overlay-style-description" disabled></select></label>
+        <label class="overlay-lock-setting"><input id="overlay-lock-to-game" type="checkbox" disabled>Lock to game window</label>
+        <label class="overlay-appearance" for="internal-menu-size"><span>Internal menu size</span><select id="internal-menu-size" disabled>
+          <option value="compact">Compact · 440 × 480</option>
+          <option value="standard">Standard · 540 × 600</option>
+          <option value="wide" selected>Wide · 640 × 600</option>
+        </select></label>
+        <div id="drawing-settings" class="overlay-appearance drawing-settings" hidden>
+          <label for="internal-renderer">Internal renderer</label>
+          <select id="internal-renderer" title="Choose the game renderer for the internal menu and script drawing during this attachment">
+            <option value="auto">Auto detect</option><option value="directx9">DirectX 9 / 9Ex</option><option value="directx11">DirectX 11</option><option value="directx12">DirectX 12</option><option value="opengl">OpenGL (WGL)</option>
+          </select>
+          <label for="drawing-mode">Script drawing</label>
+          <select id="drawing-mode" title="Choose where scripts draw during this attachment">
+            <option value="auto">In game with desktop fallback</option><option value="internal">In game only</option><option value="desktop">Desktop overlay</option>
+          </select>
+        </div>
+        <button id="switch-to-game-menu" class="button subtle" type="button" hidden>Use game menu</button>
+        <span id="overlay-style-description" class="overlay-style-description"></span>
+        <span id="overlay-preferences-status" role="status" aria-live="polite"></span>
+      </div>
+      <div class="detail-actions"><button id="locate-game" class="button" hidden>Locate game</button><button id="launch" class="button primary"><span aria-hidden="true">▶</span> Launch game</button><button id="attach" class="button">Attach trainer</button><button id="detach" class="button subtle" hidden>Detach</button><button id="open-internal-menu" class="button" aria-pressed="false" disabled title="Draw trainer controls inside an attached 64-bit DirectX 9/9Ex, DirectX 11, DirectX 12 or OpenGL game. Hold Ctrl+Shift to navigate with the keyboard.">Open internal menu</button><button id="open-game-menu" class="button" aria-pressed="false" disabled title="Use the desktop menu with the mouse or keyboard in windowed or borderless mode.">Open desktop menu</button><button id="toggle-overlay" class="button subtle" aria-pressed="false" disabled title="Open the floating panel to edit inputs and shortcuts.">Open overlay ↗</button><button id="overlay-keybind" class="button subtle overlay-keybind" type="button" title="Change the show/hide overlay shortcut">Overlay shortcut · Ctrl Shift Space</button><span id="connection-label">Controls stay off until you enable them.</span></div>
+      <p id="hustle-session-note" class="notice" role="status" hidden></p>
+      <p id="internal-menu-status" class="notice" role="status" hidden></p>
+      <p id="drawing-status" class="notice" role="status" hidden></p>
+      <div id="build-warning" class="notice" hidden>This game build has changed. Check the trainer in Maker, accept the current build, then publish it again.</div>
+      <section id="script-feedback" class="script-feedback" aria-label="Script results and last checked game state" hidden>
+        <div id="script-observations" class="script-observations" aria-live="polite"></div>
+        <details id="script-results" class="script-results">
+          <summary>Script results <span id="script-result-label">Ready</span></summary>
+          <div class="script-result-body">
+            <div class="script-result-toolbar"><span id="script-run-summary">Run a script to see its result.</span><button id="copy-script-log" class="button subtle" type="button">Copy log</button><button id="clear-script-log" class="button subtle" type="button">Clear log</button></div>
+            <p id="script-run-error" class="script-run-error" hidden></p>
+            <p id="script-log-empty" class="script-log-empty">No script output yet.</p>
+            <div id="script-log" class="script-log" role="log" aria-label="Script output" tabindex="0"></div>
+            <p id="script-log-limit" class="script-log-limit" hidden>Showing the latest 200 log entries.</p>
+          </div>
+        </details>
+      </section>
+      <div id="controls-heading" class="controls-heading"><h2>Trainer controls <span id="control-count"></span></h2><span id="script-state" hidden><span class="dot"></span> Script running <button id="stop-script">Stop</button></span></div>
+      <div id="game-menu-help" hidden><p>Hold <strong>Ctrl + Shift</strong>. ↑ / ↓ selects a matching control. Tab selects its next input. ← / → adjusts a choice, slider or checkbox. Enter activates. Delete runs Off for a toggle. F opens search in the floating overlay; return to the menu to keep your results.</p><button id="edit-game-menu" type="button" class="button subtle">Edit text or numbers in floating overlay</button><p id="game-menu-key-status" role="status" hidden></p></div>
+      <div id="control-search-bar" class="control-search-bar"><label class="search-field"><span class="search-symbol" aria-hidden="true"></span><input id="control-search" type="search" placeholder="Find a control or shortcut…" aria-label="Search trainer controls" aria-keyshortcuts="Control+k Control+f" maxlength="200" autocomplete="off"><kbd id="control-search-shortcut">Ctrl K</kbd></label><button id="control-search-edit" class="button subtle" type="button" hidden>Search</button><button id="control-search-clear" class="button subtle" type="button" aria-label="Clear control search" hidden>Clear</button><span id="control-match-count" role="status"></span></div>
+      <p id="unpublished-note" class="unpublished-note" hidden>Create and publish this game's trainer in Trainer Maker to add controls here.</p>
+      <div id="controls" class="controls"></div>
+      <p id="control-empty" class="empty-state" hidden>No controls match. Try another search.</p>
+      <div id="detail-footer" class="detail-footer"><span>Changes apply only to the attached process.</span><span id="published-at"></span></div>
+    </section>
+  </main>
+  <div id="toast" hidden aria-hidden="true"></div>
+  <div id="notifications" aria-label="Notifications"></div>
+  <dialog id="keybind-dialog" aria-labelledby="keybind-title"><form id="keybind-form"><div class="eyebrow">Your shortcut</div><h2 id="keybind-title">Set a keybind</h2><p id="keybind-description"></p><label class="keybind-label" for="keybind-input">Click below and press your shortcut</label><input id="keybind-input" class="keybind-input" type="text" readonly placeholder="Press a key combination…" aria-describedby="keybind-help" autocomplete="off"><p id="keybind-help">Use Ctrl, Alt or Shift with a letter, number or function key. Trainer hotkeys are paused while this dialog is open.</p><p id="keybind-error" class="keybind-error" role="alert" hidden></p><div class="keybind-secondary"><button id="keybind-disable" class="button subtle" type="button">No shortcut</button><button id="keybind-reset" class="button subtle" type="button">Restore default</button></div><div class="dialog-actions"><button id="keybind-cancel" class="button subtle" type="button">Cancel</button><button id="keybind-save" class="button primary" type="submit">Save shortcut</button></div></form></dialog>
+  <dialog id="process-dialog" aria-labelledby="process-dialog-title"><form method="dialog"><div class="eyebrow">Choose an instance</div><h2 id="process-dialog-title">Which game should we attach to?</h2><p>More than one matching process is running.</p><div id="process-options"></div><button class="button subtle dialog-cancel" value="cancel">Cancel</button></form></dialog>
+</body>
+</html>

@@ -1,0 +1,8 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup><OutputType>Exe</OutputType><PlatformTarget>x64</PlatformTarget></PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../TrainerStudio.Core/TrainerStudio.Core.csproj" />
+    <PackageReference Include="Samboy063.LibCpp2IL" Version="2022.1.0-pre-release.21" />
+    <InternalsVisibleTo Include="TrainerStudio.RecoveryWorkerTests" />
+  </ItemGroup>
+</Project>

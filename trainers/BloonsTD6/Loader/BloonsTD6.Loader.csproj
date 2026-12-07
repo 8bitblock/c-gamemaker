@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <PlatformTarget>x64</PlatformTarget>
+    <AssemblyName>BloonsTD6.Loader</AssemblyName>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../../../src/TrainerStudio.Core/TrainerStudio.Core.csproj" />
+    <Compile Remove="SelfTest/**/*.cs" />
+    <InternalsVisibleTo Include="BloonsTD6.Loader.SelfTest" />
+  </ItemGroup>
+</Project>

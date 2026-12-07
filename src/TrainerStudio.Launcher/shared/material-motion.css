@@ -1,0 +1,43 @@
+/* The water reflection sits behind the label and leaves the live control's children intact. */
+.aqua-wave-relative { position: relative; }
+.aqua-wave-host { isolation: isolate; }
+:root[data-ui-motion=on][data-ui-material=aqua_flow] .aqua-wave-host::before,
+:root[data-ui-motion=on] body[data-overlay-material=aqua_flow] .aqua-wave-host::before {
+  content: '';
+  position: absolute;
+  inset: var(--aqua-scroll-y) auto auto var(--aqua-scroll-x);
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  border-radius: inherit;
+  pointer-events: none;
+  background-image: var(--aqua-crests);
+}
+@media (prefers-reduced-motion: reduce) {
+  .aqua-wave-host::before { display: none; }
+}
+
+/* A single, bounded sheet carries material marks without intercepting input,
+   becoming a focus target, or modifying any live control's child nodes. */
+.electui-pointer-sheet {
+  position: fixed; inset: 0; width: 100vw; height: 100vh; z-index: 30;
+  display: block; overflow: hidden; pointer-events: none; user-select: none;
+  -webkit-app-region: no-drag; contain: strict;
+  color: var(--material-accent, var(--accent));
+}
+.electui-pointer-sheet * { pointer-events: none; }
+.electui-lamp-stop { stop-color: var(--material-accent); }
+.electui-pointer-trail, .electui-pointer-edge { stroke: var(--material-accent); }
+.electui-pointer-head { fill: var(--material-accent); }
+.electui-drafting-guides { stroke: var(--material-accent); stroke-width: 1; stroke-dasharray: 5 4; opacity: .3; }
+.electui-drafting-dimensions { stroke: var(--material-text); stroke-width: 1; opacity: .65; }
+.electui-pointer-label-back { fill: var(--material-background); opacity: .94; }
+.electui-pointer-label {
+  fill: var(--material-text); text-anchor: middle; dominant-baseline: central;
+  font: 10px 'Segoe UI', sans-serif; font-variant-numeric: tabular-nums;
+}
+.electui-pointer-dots { fill: var(--material-text); }
+.electui-pointer-contours { stroke: var(--material-accent); fill: none; }
+.electui-pointer-summit { fill: var(--material-accent); opacity: .75; }
+:root:not([data-ui-motion=on]) .electui-pointer-sheet { display: none; }
+@media (prefers-reduced-motion: reduce) { .electui-pointer-sheet { display: none; } }

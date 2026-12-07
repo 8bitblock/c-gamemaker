@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup><OutputType>Exe</OutputType><PlatformTarget Condition="'$(PlatformTarget)' == ''">x64</PlatformTarget><AssemblyName>TrainerStudio.SemanticBridge</AssemblyName><Il2CppToolRoot>$(MSBuildThisFileDirectory)..\..\..\.cache\helper-runtime-components\il2cpp-791</Il2CppToolRoot><DbgShimRid>win-x64</DbgShimRid><DbgShimRid Condition="'$(PlatformTarget)'=='x86'">win-x86</DbgShimRid></PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="ICSharpCode.Decompiler" Version="11.1.0.9782" />
+    <PackageReference Include="ClrDebug" Version="0.4.2" />
+    <PackageReference Include="Microsoft.Diagnostics.Runtime" Version="4.0.732401" />
+    <PackageReference Include="dnlib" Version="4.5.0" />
+    <PackageReference Include="Microsoft.Diagnostics.DbgShim" Version="9.0.661903" GeneratePathProperty="true" />
+    <ProjectReference Include="../../../src/TrainerStudio.DebugWorker/third_party/Mono.Debugger.Soft/Mono.Debugger.Soft.csproj" />
+    <Reference Include="$(Il2CppToolRoot)\BepInEx\core\*.dll" Exclude="$(Il2CppToolRoot)\BepInEx\core\dobby.dll" />
+    <Reference Include="$(Il2CppToolRoot)\dotnet\Microsoft.Extensions.Logging.Abstractions.dll" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="$(NuGetPackageRoot)microsoft.diagnostics.dbgshim.$(DbgShimRid)\9.0.661903\runtimes\$(DbgShimRid)\native\dbgshim.dll" Link="dbgshim.dll" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+  </ItemGroup>
+</Project>

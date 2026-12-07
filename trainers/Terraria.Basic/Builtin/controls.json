@@ -1,0 +1,375 @@
+[
+  {
+    "name": "Inspect player",
+    "description": "Read-only: report life, mana, base maximums and tile reach.",
+    "script": "modules/inspect-player.csx",
+    "kind": "Script",
+    "timeoutSeconds": 30
+  },
+  {
+    "name": "Heal to full",
+    "description": "Set life to the effective maximum while alive.",
+    "script": "modules/heal-to-full.csx",
+    "kind": "Script",
+    "hotkey": "Ctrl+Shift+F1",
+    "timeoutSeconds": 30
+  },
+  {
+    "name": "Refill mana",
+    "description": "Set mana to the effective maximum while alive.",
+    "script": "modules/refill-mana.csx",
+    "kind": "Script",
+    "hotkey": "Ctrl+Shift+F2",
+    "timeoutSeconds": 30
+  },
+  {
+    "name": "Add max life",
+    "description": "Raise the saved base max life by 1-400, stopping at the game's 500 limit.",
+    "script": "modules/add-max-life.csx",
+    "kind": "Script",
+    "timeoutSeconds": 30
+  },
+  {
+    "name": "Skip to next dawn/dusk",
+    "description": "Single-player: jump to one second before dawn or dusk. On a server: asks for an Enchanted Sundial/Moondial fast-forward (the server keeps its cooldown).",
+    "script": "modules/skip-to-next-dawn-dusk.csx",
+    "kind": "Script",
+    "hotkey": "Ctrl+Shift+F3",
+    "timeoutSeconds": 30
+  },
+  {
+    "name": "mana add",
+    "description": "Raise the saved base max mana, stopping at the 200 Mana Crystal limit.",
+    "script": "modules/mana-add.csx",
+    "kind": "Script",
+    "timeoutSeconds": 30
+  },
+  {
+    "name": "Range ext",
+    "description": "Extra block and tool reach that persists while On; Off restores normal reach.",
+    "script": "modules/range-ext.on.csx",
+    "disableScript": "modules/range-ext.off.csx",
+    "kind": "ScriptToggle",
+    "timeoutSeconds": 30
+  },
+  {
+    "name": "item giver",
+    "description": "Give 1-500 of any item ID in stacks sized for that item. Terraria drops inventory overflow at your player. At most 40 separate unstackable items at a time on a server, so a full world never replaces your friends' drops.",
+    "script": "modules/item-giver.csx",
+    "kind": "Script",
+    "timeoutSeconds": 120
+  },
+  {
+    "name": "inf jump",
+    "description": "Repeated air jumps; release and press Jump again. No Cloud accessory required.",
+    "script": "modules/inf-jump.on.csx",
+    "disableScript": "modules/inf-jump.off.csx",
+    "kind": "ScriptToggle",
+    "timeoutSeconds": 30
+  },
+  {
+    "name": "Movement boost",
+    "description": "Adjustable movement and jump height, with no fall damage. Equipment affects final speed.",
+    "script": "modules/movement-boost.on.csx",
+    "disableScript": "modules/movement-boost.off.csx",
+    "kind": "ScriptToggle",
+    "timeoutSeconds": 30
+  },
+  {
+    "name": "God mode",
+    "description": "Keeps the player god-mode flag enabled.",
+    "script": "modules/god-mode.on.csx",
+    "disableScript": "modules/god-mode.off.csx",
+    "kind": "ScriptToggle",
+    "timeoutSeconds": 30
+  },
+  {
+    "name": "Buff giver",
+    "description": "Give a buff by ID for 1-3600 seconds.",
+    "script": "modules/buff-giver.csx",
+    "kind": "Script",
+    "timeoutSeconds": 30
+  },
+  {
+    "name": "Teleport to cursor",
+    "description": "Teleport to an open space under the game cursor.",
+    "script": "modules/teleport-to-cursor.csx",
+    "kind": "Script",
+    "hotkey": "Ctrl+Shift+F4",
+    "timeoutSeconds": 30
+  },
+  {
+    "name": "Mining boost",
+    "description": "Reduces mining delay by the chosen factor. Tool power, equipment and game speed limits still apply.",
+    "script": "modules/mining-boost.on.csx",
+    "disableScript": "modules/mining-boost.off.csx",
+    "kind": "ScriptToggle",
+    "timeoutSeconds": 30
+  },
+  {
+    "name": "Ninja dash",
+    "description": "Double-tap left or right for a Tabi-style dash; equipment may override its type.",
+    "script": "modules/ninja-dash.on.csx",
+    "disableScript": "modules/ninja-dash.off.csx",
+    "kind": "ScriptToggle",
+    "timeoutSeconds": 30
+  },
+  {
+    "name": "Water and lava exploration",
+    "description": "Water walking, underwater breathing, lava immunity, and protection from burning blocks.",
+    "script": "modules/water-and-lava-exploration.on.csx",
+    "disableScript": "modules/water-and-lava-exploration.off.csx",
+    "kind": "ScriptToggle",
+    "timeoutSeconds": 30
+  },
+  {
+    "name": "Refill health and mana",
+    "description": "Refill both to their current maximums while alive.",
+    "script": "modules/refill-health-and-mana.csx",
+    "kind": "Script",
+    "timeoutSeconds": 30
+  },
+  {
+    "name": "Gold coins",
+    "description": "Give up to 10,000 gold coins, paid as platinum and gold so it is only one or two stacks.",
+    "script": "modules/gold-coins.csx",
+    "kind": "Script",
+    "timeoutSeconds": 30
+  },
+  {
+    "name": "Infinite flight",
+    "description": "Unlimited flight time for equipped wings. Hold Jump to fly; does not grant wings or mount flight.",
+    "script": "modules/infinite-flight.on.csx",
+    "disableScript": "modules/infinite-flight.off.csx",
+    "kind": "ScriptToggle",
+    "timeoutSeconds": 30
+  },
+  {
+    "name": "Gravity flip",
+    "description": "Press Up to flip gravity. Off restores normal gravity direction.",
+    "script": "modules/gravity-flip.on.csx",
+    "disableScript": "modules/gravity-flip.off.csx",
+    "kind": "ScriptToggle",
+    "timeoutSeconds": 30
+  },
+  {
+    "name": "Loot magnet",
+    "description": "Accessory-style pickup range boosts for items, coins, hearts, and mana stars.",
+    "script": "modules/loot-magnet.on.csx",
+    "disableScript": "modules/loot-magnet.off.csx",
+    "kind": "ScriptToggle",
+    "timeoutSeconds": 30
+  },
+  {
+    "name": "Random teleport",
+    "description": "Use the Teleportation Potion effect. In multiplayer the server selects and sends your destination.",
+    "script": "modules/random-teleport.csx",
+    "kind": "Script",
+    "timeoutSeconds": 30
+  },
+  {
+    "name": "Recall with return portal",
+    "description": "Recall to your spawn and leave a portal back to this spot. Replaces your previous return portal.",
+    "script": "modules/recall-with-return-portal.csx",
+    "kind": "Script",
+    "timeoutSeconds": 30
+  },
+  {
+    "name": "Switch equipment loadout",
+    "description": "Equip one of your three saved armor and accessory loadouts and report the active slot.",
+    "script": "modules/switch-equipment-loadout.csx",
+    "kind": "Script",
+    "timeoutSeconds": 30
+  },
+  {
+    "name": "Give item by name",
+    "description": "Type an item name (Zenith, Terra Blade, Rod of Discord...) or ID and how many. Searches the game's full item list; extra items drop at your feet. At most 40 separate unstackable items at a time on a server.",
+    "script": "modules/give-item-by-name.csx",
+    "kind": "Script",
+    "timeoutSeconds": 120
+  },
+  {
+    "name": "Spawn boss",
+    "description": "Summon a boss like its summoning item. On a server: Eye, Eater, Brain, King Slime, Queen Bee, Skeletron, Deerclops, Queen Slime, the mechs, Mechdusa, Golem, Duke Fishron and Moon Lord; the rest single-player.",
+    "script": "modules/spawn-boss.csx",
+    "kind": "Script",
+    "timeoutSeconds": 30
+  },
+  {
+    "name": "Spawn NPC",
+    "description": "Spawn 1-50 of any NPC by name or ID at the cursor or beside you. On a server: critters and summonable bosses only.",
+    "script": "modules/spawn-npc.csx",
+    "kind": "Script",
+    "timeoutSeconds": 60
+  },
+  {
+    "name": "One-hit kill",
+    "description": "Multiplies all your damage (default x1000; x50 on a server, where a hit carries at most 32,767) with guaranteed crits and full armor penetration while On.",
+    "script": "modules/one-hit-kill.on.csx",
+    "disableScript": "modules/one-hit-kill.off.csx",
+    "kind": "ScriptToggle",
+    "timeoutSeconds": 30
+  },
+  {
+    "name": "Kill all enemies",
+    "description": "Kills every hostile NPC with normal, loot-dropping hits; on a server they are sent as your own weapon hits. Leaves town NPCs and critters. Takes a few seconds.",
+    "script": "modules/kill-all-enemies.csx",
+    "kind": "Script",
+    "timeoutSeconds": 180
+  },
+  {
+    "name": "Start event",
+    "description": "Goblin, Frost Legion, Pirate or Martian invasion, Blood Moon, Eclipse, Slime Rain, Pumpkin or Frost Moon. On a server it sends the event item's request. End all: single-player.",
+    "script": "modules/start-event.csx",
+    "kind": "Script",
+    "timeoutSeconds": 30
+  },
+  {
+    "name": "Infinite mana",
+    "description": "Spells cost no mana while On.",
+    "script": "modules/infinite-mana.on.csx",
+    "disableScript": "modules/infinite-mana.off.csx",
+    "kind": "ScriptToggle",
+    "timeoutSeconds": 30
+  },
+  {
+    "name": "No knockback",
+    "description": "Hits no longer push you back while On, like the Cobalt Shield.",
+    "script": "modules/no-knockback.on.csx",
+    "disableScript": "modules/no-knockback.off.csx",
+    "kind": "ScriptToggle",
+    "timeoutSeconds": 30
+  },
+  {
+    "name": "Enemy spawn rate",
+    "description": "Single-player. 0 stops enemy spawns (peaceful); up to x20 for farming. Off restores the normal rate.",
+    "script": "modules/enemy-spawn-rate.on.csx",
+    "disableScript": "modules/enemy-spawn-rate.off.csx",
+    "kind": "ScriptToggle",
+    "timeoutSeconds": 30
+  },
+  {
+    "name": "Teleport to spawn",
+    "description": "Return to your bed, or the world spawn if you have no bed, like a Magic Mirror.",
+    "script": "modules/teleport-to-spawn.csx",
+    "kind": "Script",
+    "hotkey": "Ctrl+Shift+F5",
+    "timeoutSeconds": 30
+  },
+  {
+    "name": "Teleport to map cursor",
+    "description": "Open the full-screen map, point at any spot (or a friend's ping) and press the hotkey to teleport there. Works on a server.",
+    "script": "modules/teleport-to-map-cursor.csx",
+    "kind": "Script",
+    "hotkey": "Ctrl+Shift+F6",
+    "timeoutSeconds": 30
+  },
+  {
+    "name": "Teleport to map ping",
+    "description": "Teleport to the newest map ping, yours or a friend's (double-click the full-screen map to ping; pings last about 15 seconds). Works on a server.",
+    "script": "modules/teleport-to-map-ping.csx",
+    "kind": "Script",
+    "hotkey": "Ctrl+Shift+F7",
+    "timeoutSeconds": 30
+  },
+  {
+    "name": "Teleport to player",
+    "description": "Server: teleport beside another player by (part of) their name, or the nearest one.",
+    "script": "modules/teleport-to-player.csx",
+    "kind": "Script",
+    "timeoutSeconds": 60
+  },
+  {
+    "name": "Teleport to place",
+    "description": "Dungeon entrance, the Underworld below you, the left or right ocean, or space. Works on a server.",
+    "script": "modules/teleport-to-place.csx",
+    "kind": "Script",
+    "timeoutSeconds": 30
+  },
+  {
+    "name": "Buff presets",
+    "description": "Apply a whole potion set at once: exploring, boss fight, mining and building, fishing, movement or everything, for 5-60 minutes. Works on a server.",
+    "script": "modules/buff-presets.csx",
+    "kind": "Script",
+    "timeoutSeconds": 60
+  },
+  {
+    "name": "Duplicate held item",
+    "description": "Fill the item you are holding to a full stack, or add 1 or 10 more. Works on a server.",
+    "script": "modules/duplicate-held-item.csx",
+    "kind": "Script",
+    "hotkey": "Ctrl+Shift+F8",
+    "timeoutSeconds": 60
+  },
+  {
+    "name": "Fishing boost",
+    "description": "Extra fishing power with Sonar, Crate, Tackle Box and Fishing Line effects while On. Works on a server.",
+    "script": "modules/fishing-boost.on.csx",
+    "disableScript": "modules/fishing-boost.off.csx",
+    "kind": "ScriptToggle",
+    "timeoutSeconds": 30
+  },
+  {
+    "name": "Fast melee",
+    "description": "Faster melee swings (adjustable) with auto-swing for every melee weapon while On. Works on a server; on a dedicated server in secure mode keep it near 2x with swords that shoot.",
+    "script": "modules/fast-melee.on.csx",
+    "disableScript": "modules/fast-melee.off.csx",
+    "kind": "ScriptToggle",
+    "timeoutSeconds": 30
+  },
+  {
+    "name": "Instant respawn",
+    "description": "Respawn immediately after dying while On. Works on a server; Hardcore characters still become ghosts.",
+    "script": "modules/instant-respawn.on.csx",
+    "disableScript": "modules/instant-respawn.off.csx",
+    "kind": "ScriptToggle",
+    "timeoutSeconds": 30
+  },
+  {
+    "name": "Infinite ammo",
+    "description": "Your ammo never runs out while On; optionally potions, blocks, bombs and other consumables too. Your game's own setting, so it works on a server. New ammo stacks picked up later: switch it off and on.",
+    "script": "modules/infinite-ammo.on.csx",
+    "disableScript": "modules/infinite-ammo.off.csx",
+    "kind": "ScriptToggle",
+    "timeoutSeconds": 60
+  },
+  {
+    "name": "Reveal map",
+    "description": "Reveal the whole world map, fully or with an explored look. Saved with your character's map like exploring. On a server it reveals the areas your game has downloaded.",
+    "script": "modules/reveal-map.csx",
+    "kind": "Script",
+    "timeoutSeconds": 30
+  },
+  {
+    "name": "More minions and sentries",
+    "description": "Set your base minion and sentry slots (gear adds on top) while On. Works on a server.",
+    "script": "modules/more-minions.on.csx",
+    "disableScript": "modules/more-minions.off.csx",
+    "kind": "ScriptToggle",
+    "timeoutSeconds": 30
+  },
+  {
+    "name": "Treasure and enemy vision",
+    "description": "Spelunker, Hunter, Dangersense, Night Owl and Biome Sight effects while On, without buffs. Works on a server.",
+    "script": "modules/treasure-vision.on.csx",
+    "disableScript": "modules/treasure-vision.off.csx",
+    "kind": "ScriptToggle",
+    "timeoutSeconds": 30
+  },
+  {
+    "name": "Clear debuffs",
+    "description": "Remove every debuff you have, including Potion Sickness. Works on a server.",
+    "script": "modules/clear-debuffs.csx",
+    "kind": "Script",
+    "hotkey": "Ctrl+Shift+F9",
+    "timeoutSeconds": 30
+  },
+  {
+    "name": "Heal friends",
+    "description": "Server: heal every other player to full with the Spectre armor heal request. They see the green heal numbers.",
+    "script": "modules/heal-friends.csx",
+    "kind": "Script",
+    "hotkey": "Ctrl+Shift+F10",
+    "timeoutSeconds": 30
+  }
+]

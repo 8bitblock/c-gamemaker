@@ -1,0 +1,1 @@
+SwitchGroup(KerbalSpaceProgramKSPActionGroup.SAS, "SAS");

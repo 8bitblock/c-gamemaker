@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "id": "pet_hotkeys",
+  "version": "${version}",
+  "name": "Pet Hotkeys",
+  "description": "Client-only hotkeys that automate normal taming and pet sit/stand interactions within reach.",
+  "authors": ["Oliver"],
+  "license": "MIT",
+  "environment": "client",
+  "entrypoints": {
+    "client": ["dev.oliver.pethotkeys.PetHotkeysClient"]
+  },
+  "mixins": [
+    { "config": "pet_hotkeys.client.mixins.json", "environment": "client" }
+  ],
+  "depends": {
+    "fabricloader": ">=0.20.1",
+    "minecraft": "26.3",
+    "java": ">=25",
+    "fabric-api": ">=0.165.2+26.3"
+  }
+}

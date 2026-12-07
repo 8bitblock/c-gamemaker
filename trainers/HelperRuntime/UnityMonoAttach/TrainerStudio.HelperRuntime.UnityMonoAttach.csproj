@@ -1,0 +1,19 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Managed entry for the attached Unity Mono runtime. The native loader opens this assembly in the
+       game's own Mono domain; it references no mod loader and no Unity assembly. -->
+  <PropertyGroup>
+    <TargetFramework>net48</TargetFramework>
+    <AssemblyName>TrainerStudio.HelperRuntime.UnityMonoAttach</AssemblyName>
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <ImplicitUsings>disable</ImplicitUsings>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../../../src/TrainerStudio.HelperRuntime/TrainerStudio.HelperRuntime.csproj" />
+    <PackageReference Include="Microsoft.NETFramework.ReferenceAssemblies.net48" Version="1.0.3" PrivateAssets="all" />
+    <EmbeddedResource Include="$(StrippedMonoRuntime)" LogicalName="TrainerStudio.HelperRuntime.StrippedMono.dll" Condition="'$(StrippedMonoRuntime)' != ''" />
+  </ItemGroup>
+  <ItemGroup Condition="'$(RustNativeRuntime)' == 'true'">
+    <Compile Remove="Entry.cs" />
+    <Compile Include="../../../rust/compat/TrainerStudio.ManagedTarget/UnityMonoAttach/*.cs" Link="RustNative/%(Filename)%(Extension)" />
+  </ItemGroup>
+</Project>

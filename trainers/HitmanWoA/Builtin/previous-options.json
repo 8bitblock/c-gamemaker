@@ -1,0 +1,125 @@
+{
+  "artifactId": "c8b8ea8bcbe25922a320a7c848c637eb3dd0cd4263489c580065206291c67658",
+  "additionalArtifactIds": [
+    "f0f7069931279a5c61c9051aadfc2185287177978de1de8e68faaa74dbb327ae",
+    "be525714e0d3bc0daee7d62204f3b326144b81f12d70ec5e62b97fc26d38bee3",
+    "fd08977201e4b6d8b0dd21142c30e007d6dd0d0976b3a84873045fc9a6cc0daf"
+  ],
+  "gameClass": "HitmanWoAGame",
+  "controls": {
+    "scripts/grant-gun.csx": "7b345b38eba1c10327a0d3302cace5c0caa79d470359039e496e6833280fd5b6",
+    "scripts/grant-item.csx": "f2ec6c3f8a64629392939e61c1af45c468b08ab618c2a83e328b27403368b7db",
+    "scripts/npc-esp.csx": [
+      "47b203397db099ccabd84579f7efc73ef97edb6e36332390b5f28a1a78adb3ea",
+      "12d89096f3c841670ca41874c1236be55bf28fb2da61f6137e9fbf760412f8ca",
+      "3a59b50ffd16c16c95cc763f519a4649c36c70674aad662cdae655fa7f141469",
+      "11b95eed718a57faa489f5976b8a1a61dfdf507e2c8b06a28b034aa3b5bc804a"
+    ],
+    "scripts/copy-disguise.csx": "e001ed1d27d6115204961e6b482b9caefe2d537f66444aad01902023ec0306df",
+    "scripts/lethal-shots-on.csx": [
+      "43c330b8846f07552bcd8697e69147434d40f575c857ce10c7538d27dc4ee92c",
+      "92ded8f1e390198783ec87606438cf2b0754ca13428784b12a2efca4466462cc"
+    ],
+    "scripts/no-kick-on.csx": [
+      "17628540b6a2ce08894bf90158964e8e1815058a94a0c762180a6108c1efa73b",
+      "cde3cc8648c7d66c068f1e3993bf988f91533150017b9eec48d89279a894bb79"
+    ],
+    "scripts/invincibility-on.csx": [
+      "1c7c97ae736a470fb5610f549f48fbed38ab8629f440e30215ff7d44f95b01e0",
+      "5496fe12b84c515455b03fc2f5168b722b03ae199131dbcfe69d08057f7be65b"
+    ],
+    "scripts/infinite-ammo-on.csx": [
+      "9b7a5e43ec35dd47fc5f1ce1e98160658d2af806686b9f5af89d367f4fc0fdfc",
+      "92c39128b0bf22a1d5ac260a4877d30e813e4e6e3f689d47089b588a246adb19"
+    ],
+    "scripts/refill-magazines.csx": "f61c48ed0c106b9fbca0f3b80f179a63f6376e3297ce6a376370d4aead85c40a",
+    "scripts/reserve-ammo-on.csx": [
+      "85e68e57a835d10f17210715b8b9cdb1ab6251d83d296db6ccbae6a72ffad7fd",
+      "63d86f8ebb4012f3e317cdcff326f4f1f692b295ed9b42b796271fa7008a6210"
+    ],
+    "scripts/ai-hidden-on.csx": [
+      "664fa5e45ab27b72f8957df8e5a0da5c1c81a935eb9968196ef4931b0dfeb738",
+      "95976982369a8efa70c41c06059ec6a608d18af5f3f42538601b8106fdf63af2"
+    ],
+    "scripts/mission-objective.csx": [
+      "4d43a810a5f977c9c341c0139f24e456b819bf9c7386c44d75753659ee126c2a",
+      "f23715a6db0361a31e17ed7e106f04b142bbe3b290bbce6294d9fad6bce26238",
+      "feffdde7c6f6fdc10f640b99aa899bba6ab0d0a40ba2f53f7f4fa183283ded65"
+    ],
+    "scripts/discover-area.csx": [
+      "392b101042a9cb8e07a570ec8c5f9438d9f53d72c7089b11ae20e0a0d5ef7576",
+      "b8e61c4e41d667c0c0eec5637138ebecfc83b52984c49c574ae95963c22f96e5"
+    ],
+    "scripts/camera-undetected-on.csx": [
+      "d320b75e102fee03a239cb6e148cdcca257b488b5fb14c1e950b8c64546402c9",
+      "c8fd87096c2769f39db51392055505710320d82b49afb4560f2ca90a9d6359aa"
+    ],
+    "scripts/erase-evidence.csx": "e75b42e7c3667ab4cacc0e0b09a4ba7e10d0e485dd9ad4b5f57f96150fc970b3",
+    "scripts/unrestricted-carry-on.csx": [
+      "e6155a0eadd9b33787d12c86e04407055c4d6dc2feddf4c3db4037feb1f54669",
+      "b731ac23cc749b41be563cf44406863b959c6f9f317df05af5339634f4842f19"
+    ],
+    "scripts/steady-aim-on.csx": [
+      "169c35850e2f9573c0717dbba9fee54c45ec871ddee4a3b1e5bf3b3962f5d919",
+      "edd56105e040b0abb95829adf39f1a55fc73d4f92307220a91bc2a8553d5a5dc"
+    ],
+    "scripts/fast-fire-on.csx": [
+      "ea4cec0315b286760189212a9f65912f2985317df6c8a3169a92ed4f7f317cc9",
+      "370362d2c20a3982e94fd0901679639e4e473194dd66ab3e2e3e6f8fb688ca4d"
+    ],
+    "scripts/freeze-npcs-on.csx": [
+      "b656a33f787738270df3755f6f79a5c18f92ffdd2106e6d69084326e4d4568a0",
+      "a7ab4d4c00577231780db5478c0cd6d277ada98e3a75706c5334199cf4cf3b84"
+    ],
+    "scripts/player-speed.csx": [
+      "0e6848e8e385ed654a79d1dae40da31b1b6270773a9340b097ce0ea0b835a4b7",
+      "987ae62173d56c281045d4c1ec31d2ca2b6f6e5b8be2e2daa69c587e853985cc"
+    ],
+    "scripts/reset-speed.csx": [
+      "b4f8db0be12215f63f72ebc3c7e75e2422279249aa0d0b5ce206c6e21eae2e20",
+      "62af80524d424300cd6bd95b2683c5eacfec40a670e91d8e7afcb4fed9efe472"
+    ],
+    "scripts/model-hidden-on.csx": [
+      "2e88be6cce98f3f8f8965fb834c2e3cd6c3dfd370214222bd8903ed6bb3b9339",
+      "05cade6b971908b7cb18ea95ed328abd07015d56b4a602bda72c4dedc288bbb0"
+    ],
+    "scripts/find-items.csx": "2924a145cd02b851f8f0ec412890d5fe11ef4f323ff8e980ff916454347aec58",
+    "scripts/view-challenges.csx": [
+      "a9da13677f29f52a1241b154da88149eaedf97c054a8660d99ff55563c80eaf5",
+      "89399a110a6c968f522315dfbeeb44177e4f75c75ef33dad5f139c99f37159c1"
+    ],
+    "scripts/bring-item.csx": "d7242b31b9939078e94706123bf3a0a49350656385ecbd8797dddcd66e78827b",
+    "scripts/teleport-to-item.csx": "848a713f83dde02096248179fc09a940efaea2cc3e20b401129168fc8604d4a4",
+    "scripts/remember-position.csx": "97d193ef84a250a446c161c31284d0d31504ed3426cd19bc7943cfd7d42c4d94",
+    "scripts/return-position.csx": "f20491c9d90161acfec26891f21369df87133ae3c56f942b9f202f1c7d578373",
+    "scripts/nudge-player.csx": "1e2e2362652340e94b25e6415631af8ba52401f1d7c53bf52e924660005d1e23",
+    "scripts/teleport-position.csx": "1b6d8ab2770311d48d7a8f9f758b28af35616fcdf375671ba6b25c7a29128bde",
+    "scripts/rotate-player.csx": "a374693c53fdeb94ec6ffad41af2a7687c2d0b9839257b77cea0c94fbc57e7c3",
+    "scripts/cheat-status.csx": [
+      "dd3d25b057234766e85f5a0c72b1baf68a774c41286b6eae3dc20ae56223faea",
+      "68b6916a06bcb9c02abd4d0adb98a1048b1ece627b69b4d89d80fc8c081ba240",
+      "88246f346db77b98776f8f497695f3cb1b5086d4c8e3df4e27951e0fbfec0fba"
+    ],
+    "scripts/mission-stories.csx": [
+      "ea1651a989f031a8ec2f666219172efd84ad87957abc0ef302193ad7e2ac188b",
+      "468ca138d8d81c2ecaacbfe9bd1eb1d174546fd10156ed103580be5a1344c7d2",
+      "e265968ec60c8d7411a00e248845fbd9b4fb938be6cb1c0caf5f433913559508",
+      "f74cd9f260f81751c19a2b7d154f0602e548f3d18feb27146de69fb0c935e33d",
+      "afcd6dc6d51908336ee40f5a170466ce35e644bb44876e99e25e9c5d641c2b4f",
+      "15044234676075f085619bda50c284c2fd019365c863cb82d58fe76cbfa34d40"
+    ],
+    "scripts/challenge-tiles.csx": [
+      "79fff569a1c5adcbf42e2d9ffbe7e89172ce343ac6bbd52a4452eb420b2c99b3",
+      "7ae2b5570a7d36ca385c93091b13a5dbefd90728ecb156632f8b5efa5f4720c3",
+      "95a858509a0caec18852c66b89e5fc67695816b4041385e360e84fae736fb7b0"
+    ],
+    "scripts/mission-items.csx": [
+      "78b35c2b98806454c436dddf61f9550972a842a3af491018a340e2dfa5ddc26f"
+    ]
+  },
+  "previousNames": {
+    "scripts/mission-stories.csx": [
+      "Mission story unlocks"
+    ]
+  }
+}

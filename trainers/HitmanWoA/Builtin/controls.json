@@ -1,0 +1,240 @@
+[
+  {
+    "name": "Spawn gun in inventory",
+    "description": "Give 47 one selected gun from the installed item repository.",
+    "script": "scripts/grant-gun.csx",
+    "timeoutSeconds": 60,
+    "parameters": [
+      {
+        "key": "gun",
+        "label": "Gun",
+        "kind": "Choice",
+        "valueKind": "Int32",
+        "defaultValue": "1",
+        "choices": [
+          {
+            "label": "ICA19",
+            "value": "1"
+          },
+          {
+            "label": "ICA19 Silverballer",
+            "value": "2"
+          },
+          {
+            "label": "ICA19 Goldballer",
+            "value": "3"
+          },
+          {
+            "label": "Krugermeier 2-2",
+            "value": "4"
+          },
+          {
+            "label": "Hackl 9S Covert",
+            "value": "5"
+          },
+          {
+            "label": "Kalmer 1 - Tranquilizer",
+            "value": "6"
+          },
+          {
+            "label": "Sieker 1",
+            "value": "7"
+          },
+          {
+            "label": "TAC-SMG",
+            "value": "8"
+          },
+          {
+            "label": "Shashka A33",
+            "value": "9"
+          },
+          {
+            "label": "Shashka A33 Covert",
+            "value": "10"
+          },
+          {
+            "label": "Bartoli 12G Short",
+            "value": "11"
+          },
+          {
+            "label": "Sieger 300",
+            "value": "12"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Spawn item in inventory",
+    "description": "Give 47 one selected item from the installed item repository.",
+    "script": "scripts/grant-item.csx",
+    "timeoutSeconds": 60,
+    "parameters": [
+      {
+        "key": "item",
+        "label": "Item",
+        "kind": "Choice",
+        "valueKind": "Int32",
+        "defaultValue": "1",
+        "choices": [
+          {
+            "label": "Coin",
+            "value": "1"
+          },
+          {
+            "label": "Gold Coin",
+            "value": "2"
+          },
+          {
+            "label": "Lockpick",
+            "value": "3"
+          },
+          {
+            "label": "Fiber Wire",
+            "value": "4"
+          },
+          {
+            "label": "Crowbar",
+            "value": "5"
+          },
+          {
+            "label": "Screwdriver",
+            "value": "6"
+          },
+          {
+            "label": "Wrench",
+            "value": "7"
+          },
+          {
+            "label": "Hammer",
+            "value": "8"
+          },
+          {
+            "label": "Kitchen Knife",
+            "value": "9"
+          },
+          {
+            "label": "Emetic Rat Poison",
+            "value": "10"
+          },
+          {
+            "label": "Modern Lethal Syringe",
+            "value": "11"
+          },
+          {
+            "label": "Modern Emetic Syringe",
+            "value": "12"
+          },
+          {
+            "label": "Modern Sedative Syringe",
+            "value": "13"
+          },
+          {
+            "label": "ICA Remote Explosive",
+            "value": "14"
+          },
+          {
+            "label": "Remote Breaching Charge",
+            "value": "15"
+          },
+          {
+            "label": "Explosive Golf Ball",
+            "value": "16"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Mission items",
+    "description": "Show the quest items, keys and keycards this mission uses as tiles, for example the laptop dongle and Helmut’s phone in Paris, and click one to give it to 47. In Maker, item 0 lists them and a number gives that listed item.",
+    "script": "scripts/mission-items.csx",
+    "timeoutSeconds": 60,
+    "parameters": [
+      {
+        "key": "item",
+        "label": "Item to give (0 lists this mission's items)",
+        "kind": "Number",
+        "valueKind": "Int32",
+        "defaultValue": "0",
+        "minimum": "0",
+        "maximum": "60",
+        "step": "1"
+      }
+    ]
+  },
+  { "name": "NPC ESP", "description": "Draw a box and distance over nearby NPCs. Choose the range, run in a mission, and press Stop to clear the overlay.", "script": "scripts/npc-esp.csx", "timeoutSeconds": 3600 },
+  { "name": "Copy nearby disguise", "description": "Equip the closest wearable NPC outfit within 10 game units.", "script": "scripts/copy-disguise.csx", "timeoutSeconds": 60 },
+  { "name": "Lethal gunshots", "description": "Make damaging firearm projectiles attributed to 47 lethal to supported NPCs.", "script": "scripts/lethal-shots-on.csx", "disableScript": "scripts/lethal-shots-off.csx", "timeoutSeconds": 60 },
+  { "name": "No weapon kick", "description": "Suppress the angular firing kick of 47's supported guns.", "script": "scripts/no-kick-on.csx", "disableScript": "scripts/no-kick-off.csx", "timeoutSeconds": 60 },
+  { "name": "God mode", "description": "Toggle Agent 47's invincibility flag.", "script": "scripts/invincibility-on.csx", "disableScript": "scripts/invincibility-off.csx", "hotkey": "Ctrl+Shift+F4", "timeoutSeconds": 60 },
+  { "name": "Infinite magazine (no reload)", "description": "Fill 47's carried magazines on activation and keep each full as he fires or switches guns.", "script": "scripts/infinite-ammo-on.csx", "disableScript": "scripts/infinite-ammo-off.csx", "hotkey": "Ctrl+Shift+F5", "timeoutSeconds": 120 },
+  { "name": "Refill carried magazines", "description": "Fill empty or partially loaded magazines on 47's supported carried firearms.", "script": "scripts/refill-magazines.csx", "timeoutSeconds": 120 },
+  { "name": "Infinite reserve ammo", "description": "Enable unlimited spare ammunition for the current player.", "script": "scripts/reserve-ammo-on.csx", "disableScript": "scripts/reserve-ammo-off.csx", "timeoutSeconds": 60 },
+  { "name": "No detection (NPCs and restricted areas)", "description": "NPCs ignore 47, gunshots, weapons, bodies, accidents and restricted areas. Enable before a guard enters combat. An NPC you hurt still reacts.", "script": "scripts/ai-hidden-on.csx", "disableScript": "scripts/ai-hidden-off.csx", "hotkey": "Ctrl+Shift+F6", "timeoutSeconds": 60 },
+  { "name": "Complete mission objective", "description": "List the loaded contract's objectives, or search by part of a name. Run with an exact name or displayed code to mark that target, kill condition or required exit achieved.", "script": "scripts/mission-objective.csx", "timeoutSeconds": 60 },
+  {
+    "name": "Mission stories",
+    "description": "List or refresh this run's mission stories, then choose a title and Complete story, Unlock in notebook or Lock in notebook. Completing runs the story's own finishing stage. In Maker, story 0 lists the titles.",
+    "script": "scripts/mission-stories.csx",
+    "timeoutSeconds": 60,
+    "parameters": [
+      { "key": "slot", "label": "Story number (0 lists this run)", "kind": "Number", "valueKind": "Int32", "defaultValue": "0", "minimum": "0", "maximum": "142", "step": "1", "useSlider": true },
+      {
+        "key": "action",
+        "label": "Action",
+        "kind": "Choice",
+        "valueKind": "Int32",
+        "defaultValue": "1",
+        "choices": [
+          { "label": "Complete story", "value": "1" },
+          { "label": "Unlock in notebook", "value": "2" },
+          { "label": "Lock in notebook", "value": "3" }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Challenge tiles",
+    "description": "Show one category from HITMAN’s cached Challenges screen as image tiles with completion ticks and counters. Click a tile marked click to complete twice to complete it through the game. Open the in-game Challenges screen once per mission first.",
+    "script": "scripts/challenge-tiles.csx",
+    "timeoutSeconds": 120,
+    "parameters": [
+      {
+        "key": "category",
+        "label": "Category",
+        "kind": "Choice",
+        "valueKind": "Int32",
+        "defaultValue": "1",
+        "choices": [
+          { "label": "Signature kills", "value": "1" },
+          { "label": "Discovery", "value": "2" },
+          { "label": "Feats", "value": "3" },
+          { "label": "Targets", "value": "4" },
+          { "label": "Classics", "value": "5" }
+        ]
+      },
+      { "key": "challenge", "label": "Challenge to complete (0 shows the category)", "kind": "Number", "valueKind": "Int32", "defaultValue": "0", "minimum": "0", "maximum": "60", "step": "1" }
+    ]
+  },
+  { "name": "Discover map area", "description": "List this mission's discovery areas and trigger the game's discovery event for one area, or enter all for every undiscovered area. Check the in-game Challenges screen for mastery credit.", "script": "scripts/discover-area.csx", "timeoutSeconds": 180 },
+  { "name": "Invisible to security cameras", "description": "Prevent new surveillance sightings of 47 in this mission.", "script": "scripts/camera-undetected-on.csx", "disableScript": "scripts/camera-undetected-off.csx", "hotkey": "Ctrl+Shift+F8", "timeoutSeconds": 60 },
+  { "name": "Erase CCTV evidence", "description": "Delete existing footage of 47 through the mission's registered security recorders.", "script": "scripts/erase-evidence.csx", "timeoutSeconds": 60 },
+  { "name": "Unrestricted item carry", "description": "Allow normally suspicious or illegal items through the mission's outfit-based carry checks.", "script": "scripts/unrestricted-carry-on.csx", "disableScript": "scripts/unrestricted-carry-off.csx", "timeoutSeconds": 60 },
+  { "name": "Steady aim (zero gun spread)", "description": "Remove random projectile spread for 47's supported firearms.", "script": "scripts/steady-aim-on.csx", "disableScript": "scripts/steady-aim-off.csx", "timeoutSeconds": 60 },
+  { "name": "Set fire rate", "description": "Set 47's firing rate from 25% to 500%. Apply 100% for normal speed.", "script": "scripts/fast-fire-on.csx", "timeoutSeconds": 60 },
+  { "name": "Freeze NPC AI", "description": "Suspend NPC AI behavior using the actor manager switch. Turn off to resume.", "script": "scripts/freeze-npcs-on.csx", "disableScript": "scripts/freeze-npcs-off.csx", "timeoutSeconds": 60 },
+  { "name": "Set 47's movement speed", "description": "Adjust walking and sprinting from 50% to 300%. Normal speed is 100%.", "script": "scripts/player-speed.csx", "timeoutSeconds": 60 },
+  { "name": "Reset 47's movement speed", "description": "Restore regular walking and sprinting speed.", "script": "scripts/reset-speed.csx", "timeoutSeconds": 60 },
+  { "name": "Hide player model", "description": "Toggle character-model rendering. This visual option does not change AI detection.", "script": "scripts/model-hidden-on.csx", "disableScript": "scripts/model-hidden-off.csx", "timeoutSeconds": 60 },
+  { "name": "Find loose items", "description": "Show actual loose pickup names, quantities and distance in pages. Held or destroyed items are excluded.", "script": "scripts/find-items.csx", "timeoutSeconds": 120 },
+  { "name": "View mission challenges", "description": "Show a page from HITMAN’s cached Challenges screen with names, completion, available counters and challenge IDs.", "script": "scripts/view-challenges.csx", "timeoutSeconds": 60 },
+  { "name": "Bring item to player", "description": "Move one existing loose item with the exact requested name to your feet. Does not duplicate items or take items held by an NPC.", "script": "scripts/bring-item.csx", "hotkey": "Ctrl+Shift+F7", "timeoutSeconds": 120 },
+  { "name": "Teleport to loose item", "description": "Move 47 to a loose pickup using its full name from Find loose items.", "script": "scripts/teleport-to-item.csx", "timeoutSeconds": 120 },
+  { "name": "Save teleport position", "description": "Save one of five positions for the current mission and game session.", "script": "scripts/remember-position.csx", "hotkey": "Ctrl+Shift+F2", "timeoutSeconds": 60 },
+  { "name": "Teleport to saved position", "description": "Return to the selected saved position.", "script": "scripts/return-position.csx", "hotkey": "Ctrl+Shift+F3", "timeoutSeconds": 60 },
+  { "name": "Move player", "description": "Teleport by an X/Y/Z offset. Does not disable collision.", "script": "scripts/nudge-player.csx", "timeoutSeconds": 60 },
+  { "name": "Teleport to copied position", "description": "Paste the position token printed by Save teleport position.", "script": "scripts/teleport-position.csx", "timeoutSeconds": 60 },
+  { "name": "Turn player", "description": "Change player facing around the vertical axis.", "script": "scripts/rotate-player.csx", "timeoutSeconds": 60 },
+  { "name": "Check active cheats", "description": "Read the current gameplay switches, movement multiplier and magazine protection count.", "script": "scripts/cheat-status.csx", "hotkey": "Ctrl+Shift+F1", "timeoutSeconds": 60 }
+]

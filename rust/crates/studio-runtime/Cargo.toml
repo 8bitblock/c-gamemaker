@@ -1,0 +1,36 @@
+[package]
+name = "studio-runtime"
+version = "0.1.0"
+edition.workspace = true
+rust-version.workspace = true
+
+[lib]
+name = "studio_runtime"
+crate-type = ["rlib", "cdylib"]
+
+[[bin]]
+name = "trainer-studio-runtime-worker"
+path = "src/worker_main.rs"
+
+[[example]]
+name = "attachment-fixture"
+path = "examples/attachment_fixture.rs"
+crate-type = ["cdylib"]
+
+[[example]]
+name = "attachment-target"
+path = "examples/attachment_target.rs"
+
+[dependencies]
+serde.workspace = true
+serde_json.workspace = true
+sha2 = "0.10"
+base64 = "0.22"
+uuid.workspace = true
+studio-discovery = { path = "../studio-discovery" }
+quick-xml = "0.38"
+
+[target.'cfg(windows)'.dependencies]
+windows-sys = { version = "0.61.2", features = ["Win32_Foundation", "Win32_System_JobObjects", "Win32_System_Threading", "Win32_System_SystemInformation", "Win32_System_Diagnostics_Debug", "Win32_System_Diagnostics_ToolHelp", "Win32_System_Memory", "Win32_Security", "Win32_UI_WindowsAndMessaging", "Win32_UI_HiDpi", "Win32_Graphics_Dwm", "Win32_Graphics_Gdi", "Win32_Storage_FileSystem", "Win32_System_Pipes", "Win32_System_IO"] }
+
+

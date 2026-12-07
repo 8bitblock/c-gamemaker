@@ -1,0 +1,260 @@
+[
+  {
+    "Package": "Azure.Core/1.53.0",
+    "License": "MIT",
+    "Copyright": "© Microsoft Corporation. All rights reserved.",
+    "Source": "https://github.com/Azure/azure-sdk-for-net/blob/Azure.Core_1.53.0/sdk/core/Azure.Core/README.md",
+    "LicenseUrl": "https://licenses.nuget.org/MIT",
+    "Repository": "https://github.com/Azure/azure-sdk-for-net",
+    "RepositoryCommit": "c94768fafa4dd93eef9f7c90c92522434fcedb32",
+    "LicenseSource": "https://github.com/Azure/azure-sdk-for-net/blob/c94768fafa4dd93eef9f7c90c92522434fcedb32/LICENSE.txt",
+    "IncludedLicenseFiles": [
+      "Microsoft-MIT.txt"
+    ]
+  },
+  {
+    "Package": "Azure.Identity/1.21.0",
+    "License": "MIT",
+    "Copyright": "© Microsoft Corporation. All rights reserved.",
+    "Source": "https://github.com/Azure/azure-sdk-for-net/blob/Azure.Identity_1.21.0/sdk/identity/Azure.Identity/README.md",
+    "LicenseUrl": "https://licenses.nuget.org/MIT",
+    "Repository": "https://github.com/Azure/azure-sdk-for-net",
+    "RepositoryCommit": "f7400e4471111bf7f2154834022786119acbdd77",
+    "LicenseSource": "https://github.com/Azure/azure-sdk-for-net/blob/f7400e4471111bf7f2154834022786119acbdd77/LICENSE.txt",
+    "IncludedLicenseFiles": [
+      "Microsoft-MIT.txt"
+    ]
+  },
+  {
+    "Package": "Microsoft.Bcl.AsyncInterfaces/10.0.3",
+    "License": "MIT",
+    "Copyright": "© Microsoft Corporation. All rights reserved.",
+    "Source": "https://dot.net/",
+    "LicenseUrl": "https://licenses.nuget.org/MIT",
+    "Repository": "https://github.com/dotnet/dotnet",
+    "RepositoryCommit": "c2435c3e0f46de784341ac3ed62863ce77e117b4",
+    "LicenseSource": "https://github.com/dotnet/dotnet/blob/c2435c3e0f46de784341ac3ed62863ce77e117b4/LICENSE.TXT",
+    "IncludedLicenseFiles": [
+      "DotNetLibraries-MIT.txt",
+      "Microsoft.Bcl.AsyncInterfaces-10.0.3-THIRD-PARTY-NOTICES.TXT"
+    ]
+  },
+  {
+    "Package": "Microsoft.Diagnostics.NETCore.Client/0.2.661903",
+    "License": "MIT",
+    "Copyright": "© Microsoft Corporation. All rights reserved.",
+    "Source": "https://github.com/dotnet/diagnostics",
+    "LicenseUrl": "https://licenses.nuget.org/MIT",
+    "Repository": "https://github.com/dotnet/diagnostics",
+    "RepositoryCommit": "d7b455b46332b31fd9ba3a3f3e020387984c511a",
+    "LicenseSource": "https://github.com/dotnet/diagnostics/blob/d7b455b46332b31fd9ba3a3f3e020387984c511a/LICENSE.TXT",
+    "IncludedLicenseFiles": [
+      "DiagnosticsClient-MIT.txt"
+    ]
+  },
+  {
+    "Package": "Microsoft.Diagnostics.Runtime/4.0.732401",
+    "License": "MIT",
+    "Copyright": "© Microsoft Corporation. All rights reserved.",
+    "Source": "https://github.com/Microsoft/clrmd",
+    "LicenseUrl": "https://licenses.nuget.org/MIT",
+    "Repository": "https://github.com/Microsoft/clrmd",
+    "RepositoryCommit": "f160f6897f33198170895a60444de38bcb76bcf3",
+    "LicenseSource": "https://github.com/Microsoft/clrmd/blob/f160f6897f33198170895a60444de38bcb76bcf3/LICENSE",
+    "IncludedLicenseFiles": [
+      "ClrMD-MIT.txt"
+    ]
+  },
+  {
+    "Package": "Microsoft.Extensions.Configuration.Abstractions/10.0.3",
+    "License": "MIT",
+    "Copyright": "© Microsoft Corporation. All rights reserved.",
+    "Source": "https://dot.net/",
+    "LicenseUrl": "https://licenses.nuget.org/MIT",
+    "Repository": "https://github.com/dotnet/dotnet",
+    "RepositoryCommit": "c2435c3e0f46de784341ac3ed62863ce77e117b4",
+    "LicenseSource": "https://github.com/dotnet/dotnet/blob/c2435c3e0f46de784341ac3ed62863ce77e117b4/LICENSE.TXT",
+    "IncludedLicenseFiles": [
+      "DotNetLibraries-MIT.txt",
+      "Microsoft.Extensions.Configuration.Abstractions-10.0.3-THIRD-PARTY-NOTICES.TXT"
+    ]
+  },
+  {
+    "Package": "Microsoft.Extensions.DependencyInjection.Abstractions/10.0.3",
+    "License": "MIT",
+    "Copyright": "© Microsoft Corporation. All rights reserved.",
+    "Source": "https://dot.net/",
+    "LicenseUrl": "https://licenses.nuget.org/MIT",
+    "Repository": "https://github.com/dotnet/dotnet",
+    "RepositoryCommit": "c2435c3e0f46de784341ac3ed62863ce77e117b4",
+    "LicenseSource": "https://github.com/dotnet/dotnet/blob/c2435c3e0f46de784341ac3ed62863ce77e117b4/LICENSE.TXT",
+    "IncludedLicenseFiles": [
+      "DotNetLibraries-MIT.txt",
+      "Microsoft.Extensions.DependencyInjection.Abstractions-10.0.3-THIRD-PARTY-NOTICES.TXT"
+    ]
+  },
+  {
+    "Package": "Microsoft.Extensions.Diagnostics.Abstractions/10.0.3",
+    "License": "MIT",
+    "Copyright": "© Microsoft Corporation. All rights reserved.",
+    "Source": "https://dot.net/",
+    "LicenseUrl": "https://licenses.nuget.org/MIT",
+    "Repository": "https://github.com/dotnet/dotnet",
+    "RepositoryCommit": "c2435c3e0f46de784341ac3ed62863ce77e117b4",
+    "LicenseSource": "https://github.com/dotnet/dotnet/blob/c2435c3e0f46de784341ac3ed62863ce77e117b4/LICENSE.TXT",
+    "IncludedLicenseFiles": [
+      "DotNetLibraries-MIT.txt",
+      "Microsoft.Extensions.Diagnostics.Abstractions-10.0.3-THIRD-PARTY-NOTICES.TXT"
+    ]
+  },
+  {
+    "Package": "Microsoft.Extensions.FileProviders.Abstractions/10.0.3",
+    "License": "MIT",
+    "Copyright": "© Microsoft Corporation. All rights reserved.",
+    "Source": "https://dot.net/",
+    "LicenseUrl": "https://licenses.nuget.org/MIT",
+    "Repository": "https://github.com/dotnet/dotnet",
+    "RepositoryCommit": "c2435c3e0f46de784341ac3ed62863ce77e117b4",
+    "LicenseSource": "https://github.com/dotnet/dotnet/blob/c2435c3e0f46de784341ac3ed62863ce77e117b4/LICENSE.TXT",
+    "IncludedLicenseFiles": [
+      "DotNetLibraries-MIT.txt",
+      "Microsoft.Extensions.FileProviders.Abstractions-10.0.3-THIRD-PARTY-NOTICES.TXT"
+    ]
+  },
+  {
+    "Package": "Microsoft.Extensions.Hosting.Abstractions/10.0.3",
+    "License": "MIT",
+    "Copyright": "© Microsoft Corporation. All rights reserved.",
+    "Source": "https://dot.net/",
+    "LicenseUrl": "https://licenses.nuget.org/MIT",
+    "Repository": "https://github.com/dotnet/dotnet",
+    "RepositoryCommit": "c2435c3e0f46de784341ac3ed62863ce77e117b4",
+    "LicenseSource": "https://github.com/dotnet/dotnet/blob/c2435c3e0f46de784341ac3ed62863ce77e117b4/LICENSE.TXT",
+    "IncludedLicenseFiles": [
+      "DotNetLibraries-MIT.txt",
+      "Microsoft.Extensions.Hosting.Abstractions-10.0.3-THIRD-PARTY-NOTICES.TXT"
+    ]
+  },
+  {
+    "Package": "Microsoft.Extensions.Logging.Abstractions/10.0.3",
+    "License": "MIT",
+    "Copyright": "© Microsoft Corporation. All rights reserved.",
+    "Source": "https://dot.net/",
+    "LicenseUrl": "https://licenses.nuget.org/MIT",
+    "Repository": "https://github.com/dotnet/dotnet",
+    "RepositoryCommit": "c2435c3e0f46de784341ac3ed62863ce77e117b4",
+    "LicenseSource": "https://github.com/dotnet/dotnet/blob/c2435c3e0f46de784341ac3ed62863ce77e117b4/LICENSE.TXT",
+    "IncludedLicenseFiles": [
+      "DotNetLibraries-MIT.txt",
+      "Microsoft.Extensions.Logging.Abstractions-10.0.3-THIRD-PARTY-NOTICES.TXT"
+    ]
+  },
+  {
+    "Package": "Microsoft.Extensions.Options/10.0.3",
+    "License": "MIT",
+    "Copyright": "© Microsoft Corporation. All rights reserved.",
+    "Source": "https://dot.net/",
+    "LicenseUrl": "https://licenses.nuget.org/MIT",
+    "Repository": "https://github.com/dotnet/dotnet",
+    "RepositoryCommit": "c2435c3e0f46de784341ac3ed62863ce77e117b4",
+    "LicenseSource": "https://github.com/dotnet/dotnet/blob/c2435c3e0f46de784341ac3ed62863ce77e117b4/LICENSE.TXT",
+    "IncludedLicenseFiles": [
+      "DotNetLibraries-MIT.txt",
+      "Microsoft.Extensions.Options-10.0.3-THIRD-PARTY-NOTICES.TXT"
+    ]
+  },
+  {
+    "Package": "Microsoft.Extensions.Primitives/10.0.3",
+    "License": "MIT",
+    "Copyright": "© Microsoft Corporation. All rights reserved.",
+    "Source": "https://dot.net/",
+    "LicenseUrl": "https://licenses.nuget.org/MIT",
+    "Repository": "https://github.com/dotnet/dotnet",
+    "RepositoryCommit": "c2435c3e0f46de784341ac3ed62863ce77e117b4",
+    "LicenseSource": "https://github.com/dotnet/dotnet/blob/c2435c3e0f46de784341ac3ed62863ce77e117b4/LICENSE.TXT",
+    "IncludedLicenseFiles": [
+      "DotNetLibraries-MIT.txt",
+      "Microsoft.Extensions.Primitives-10.0.3-THIRD-PARTY-NOTICES.TXT"
+    ]
+  },
+  {
+    "Package": "Microsoft.Identity.Client/4.83.1",
+    "License": "MIT",
+    "Copyright": "© Microsoft Corporation. All rights reserved.",
+    "Source": "https://go.microsoft.com/fwlink/?linkid=844761",
+    "LicenseUrl": "https://licenses.nuget.org/MIT",
+    "Repository": "https://github.com/AzureAD/microsoft-authentication-library-for-dotnet",
+    "RepositoryCommit": "d5d7de6b103f0d9dd7bca9bf13cbb9f3da37bc9f",
+    "LicenseSource": "https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/blob/d5d7de6b103f0d9dd7bca9bf13cbb9f3da37bc9f/LICENSE",
+    "IncludedLicenseFiles": [
+      "MSAL-MIT.txt"
+    ]
+  },
+  {
+    "Package": "Microsoft.Identity.Client.Extensions.Msal/4.83.1",
+    "License": "MIT",
+    "Copyright": "© Microsoft Corporation. All rights reserved.",
+    "Source": "https://go.microsoft.com/fwlink/?linkid=844761",
+    "LicenseUrl": "https://licenses.nuget.org/MIT",
+    "Repository": "https://github.com/AzureAD/microsoft-authentication-library-for-dotnet",
+    "RepositoryCommit": "d5d7de6b103f0d9dd7bca9bf13cbb9f3da37bc9f",
+    "LicenseSource": "https://github.com/AzureAD/microsoft-authentication-library-for-dotnet/blob/d5d7de6b103f0d9dd7bca9bf13cbb9f3da37bc9f/LICENSE",
+    "IncludedLicenseFiles": [
+      "MSAL-MIT.txt"
+    ]
+  },
+  {
+    "Package": "Microsoft.IdentityModel.Abstractions/8.14.0",
+    "License": "MIT",
+    "Copyright": "© Microsoft Corporation. All rights reserved.",
+    "Source": "https://github.com/AzureAD/azure-activedirectory-identitymodel-extensions-for-dotnet",
+    "LicenseUrl": "https://licenses.nuget.org/MIT",
+    "Repository": "https://github.com/AzureAD/azure-activedirectory-identitymodel-extensions-for-dotnet",
+    "RepositoryCommit": "c8f7d87bcda35557a68f6cb9c55856a2ee733856",
+    "LicenseSource": "https://github.com/AzureAD/azure-activedirectory-identitymodel-extensions-for-dotnet/blob/c8f7d87bcda35557a68f6cb9c55856a2ee733856/LICENSE.txt",
+    "IncludedLicenseFiles": [
+      "IdentityModel-MIT.txt"
+    ]
+  },
+  {
+    "Package": "System.ClientModel/1.10.0",
+    "License": "MIT",
+    "Copyright": "© Microsoft Corporation. All rights reserved.",
+    "Source": "https://github.com/Azure/azure-sdk-for-net/blob/System.ClientModel_1.10.0/sdk/core/System.ClientModel/README.md",
+    "LicenseUrl": "https://licenses.nuget.org/MIT",
+    "Repository": "https://github.com/Azure/azure-sdk-for-net",
+    "RepositoryCommit": "6b41983be6c45a7439db0b25f0c0874d7c867ed9",
+    "LicenseSource": "https://github.com/Azure/azure-sdk-for-net/blob/6b41983be6c45a7439db0b25f0c0874d7c867ed9/LICENSE.txt",
+    "IncludedLicenseFiles": [
+      "Microsoft-MIT.txt"
+    ]
+  },
+  {
+    "Package": "System.Memory.Data/10.0.3",
+    "License": "MIT",
+    "Copyright": "© Microsoft Corporation. All rights reserved.",
+    "Source": "https://dot.net/",
+    "LicenseUrl": "https://licenses.nuget.org/MIT",
+    "Repository": "https://github.com/dotnet/dotnet",
+    "RepositoryCommit": "c2435c3e0f46de784341ac3ed62863ce77e117b4",
+    "LicenseSource": "https://github.com/dotnet/dotnet/blob/c2435c3e0f46de784341ac3ed62863ce77e117b4/LICENSE.TXT",
+    "IncludedLicenseFiles": [
+      "DotNetLibraries-MIT.txt",
+      "System.Memory.Data-10.0.3-THIRD-PARTY-NOTICES.TXT"
+    ]
+  },
+  {
+    "Package": "System.Security.Cryptography.ProtectedData/4.5.0",
+    "License": "MIT",
+    "Copyright": "© Microsoft Corporation.  All rights reserved.",
+    "Source": "https://dot.net/",
+    "LicenseUrl": "https://github.com/dotnet/corefx/blob/master/LICENSE.TXT",
+    "Repository": "",
+    "RepositoryCommit": "",
+    "LicenseSource": "LICENSE.TXT in the restored System.Security.Cryptography.ProtectedData 4.5.0 NuGet package",
+    "IncludedLicenseFiles": [
+      "System.Security.Cryptography.ProtectedData-4.5.0-LICENSE.TXT",
+      "System.Security.Cryptography.ProtectedData-4.5.0-THIRD-PARTY-NOTICES.TXT"
+    ]
+  }
+]

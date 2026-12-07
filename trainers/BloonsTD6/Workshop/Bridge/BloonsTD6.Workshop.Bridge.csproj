@@ -1,0 +1,24 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net6.0</TargetFramework>
+    <AssemblyName>BloonsTD6.Workshop.Bridge</AssemblyName>
+    <PlatformTarget>x64</PlatformTarget>
+    <CheckEolTargetFramework>false</CheckEolTargetFramework>
+    <HelperRuntimeComponents Condition="'$(HelperRuntimeComponents)' == ''">$(MSBuildThisFileDirectory)../../../../.cache/helper-runtime-components</HelperRuntimeComponents>
+    <UnityManagedDirectory Condition="'$(UnityManagedDirectory)' == ''">$(MSBuildThisFileDirectory)../../../../artifacts/helper-runtime-validation/btd6/BepInEx/interop</UnityManagedDirectory>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="../Protocol.cs" Link="Protocol.cs" />
+    <Reference Include="BepInEx.Core"><HintPath>$(HelperRuntimeComponents)/il2cpp-791/BepInEx/core/BepInEx.Core.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="BepInEx.Unity.IL2CPP"><HintPath>$(HelperRuntimeComponents)/il2cpp-791/BepInEx/core/BepInEx.Unity.IL2CPP.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="BepInEx.Unity.Common"><HintPath>$(HelperRuntimeComponents)/il2cpp-791/BepInEx/core/BepInEx.Unity.Common.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Il2CppInterop.Runtime"><HintPath>$(HelperRuntimeComponents)/il2cpp-791/BepInEx/core/Il2CppInterop.Runtime.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Il2CppInterop.Common"><HintPath>$(HelperRuntimeComponents)/il2cpp-791/BepInEx/core/Il2CppInterop.Common.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Il2CppInterop.HarmonySupport"><HintPath>$(HelperRuntimeComponents)/il2cpp-791/BepInEx/core/Il2CppInterop.HarmonySupport.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="0Harmony"><HintPath>$(HelperRuntimeComponents)/il2cpp-791/BepInEx/core/0Harmony.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="$(UnityManagedDirectory)/*.dll"><Private>false</Private></Reference>
+  </ItemGroup>
+  <Target Name="CheckGameReferences" BeforeTargets="ResolveReferences">
+    <Error Condition="!Exists('$(UnityManagedDirectory)/Assembly-CSharp.dll')" Text="Pass UnityManagedDirectory pointing to this exact BTD6 build's verified IL2CPP interop assemblies." />
+  </Target>
+</Project>

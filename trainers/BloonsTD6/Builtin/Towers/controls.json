@@ -1,0 +1,81 @@
+[
+  {
+    "name": "Free Selected Tower Upgrade",
+    "description": "Select a placed standard tower and choose its top, middle or bottom path. Applies its next permitted upgrade at zero cash cost. Honors tier and crosspath locks; excludes heroes and paragons.",
+    "script": "free-selected-upgrade.csx",
+    "kind": "Script",
+    "requiresRuntime": true
+  },
+  {
+    "name": "Give Free Towers",
+    "description": "Add 1–100 free shop placements of a chosen base tower to this match. Use IDs such as DartMonkey, NinjaMonkey, SuperMonkey or BananaFarm. Place them normally; map and tower limits remain.",
+    "script": "give-free-towers.csx",
+    "kind": "Script",
+    "requiresRuntime": true
+  },
+  {
+    "name": "Add Match Cash",
+    "description": "Add a chosen amount of spendable cash to the current match.",
+    "script": "add-cash.csx",
+    "kind": "Script",
+    "requiresRuntime": true
+  },
+  {
+    "name": "Set Match Lives",
+    "description": "Set the current match's lives through the game's health setter.",
+    "script": "set-lives.csx",
+    "kind": "Script",
+    "requiresRuntime": true
+  },
+  {
+    "name": "Set Match Cash",
+    "description": "Set the current match's spendable cash to an exact amount through the game's cash setter.",
+    "script": "set-cash.csx",
+    "kind": "Script",
+    "requiresRuntime": true
+  },
+  {
+    "name": "Inspect Match",
+    "description": "Read-only: report the current match's cash, lives, shield and round.",
+    "script": "inspect-match.csx",
+    "kind": "Script",
+    "requiresRuntime": true
+  },
+  {
+    "name": "Instant Ability Cooldowns",
+    "description": "Enable the game's instant ability cooldown mode for the current match. Turn off to restore normal cooldown behavior.",
+    "script": "instant-cooldowns-on.csx",
+    "disableScript": "instant-cooldowns-off.csx",
+    "kind": "ScriptToggle",
+    "requiresRuntime": true
+  },
+  {
+    "name": "Refresh Ability Cooldowns",
+    "description": "Immediately ready cooldown timers for local tower abilities. Other conditions and charge limits still apply.",
+    "script": "refresh-abilities.csx",
+    "kind": "Script",
+    "requiresRuntime": true
+  },
+  {
+    "name": "Give Selected Hero XP",
+    "description": "Select a placed hero, then grant a chosen amount of XP and let the game apply earned levels.",
+    "script": "give-hero-xp.csx",
+    "kind": "Script",
+    "requiresRuntime": true
+  },
+  {
+    "name": "Refill Match Shield",
+    "description": "Top up the current match's shield to a chosen percentage of its effective maximum. A match with no shield capacity cannot gain one.",
+    "script": "refill-match-shield.csx",
+    "kind": "Script",
+    "requiresRuntime": true
+  },
+  {
+    "name": "Collect Monkey Banks",
+    "description": "Collect available income from all of your Monkey Banks in the current match and report their remaining balance.",
+    "script": "collect-monkey-banks.csx",
+    "kind": "Script",
+    "requiresRuntime": true
+  }
+]
+

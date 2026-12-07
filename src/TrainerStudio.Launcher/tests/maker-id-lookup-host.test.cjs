@@ -1,0 +1,31 @@
+'use strict';
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const { available, startMaker } = require('./helpers/maker-host.cjs');
+
+test('ID lookup discovers named numbers offline and invalidates old catalog selections', { skip: !available, timeout: 120000 }, async t => {
+  const { request, target } = startMaker(t);
+  const profile = await request('maker.createProject', { displayName: 'ID lookup fixture', executablePath: target });
+  const projectId = profile.id;
+  const page = await request('maker.discovery.ids', { projectId, query: 'VisibilityMode 2' });
+  assert.equal(page.total, 1);
+  assert.equal(page.items[0].name, 'Opaque');
+  assert.equal(page.items[0].value, '2');
+  assert.equal(page.items[0].isEnum, true);
+  assert.equal(page.items[0].module, 'TrainerStudio.MemoryFixture.dll');
+  assert.ok(page.snapshotId);
+  assert.ok(Array.isArray(page.warnings));
+  const empty = await request('maker.discovery.ids', { projectId, snapshotId: page.snapshotId, query: 'VisibilityMode 71' });
+  assert.equal(empty.total, 0);
+  assert.deepEqual(empty.items, []);
+  const state = await request('maker.status');
+  assert.equal(state.target, null, 'lookup requires no running or attached game');
+  const scan = await request('maker.discovery.scan', { projectId });
+  assert.notEqual(scan.snapshotId, page.snapshotId);
+  await assert.rejects(request('maker.discovery.ids', { projectId, snapshotId: page.snapshotId }), /catalog changed/);
+  const searched = await request('maker.discovery.search', { projectId, snapshotId: scan.snapshotId, category: 'ids', query: 'Opaque' });
+  assert.equal(searched.items[0].value, '2');
+  const typePage = await request('maker.discovery.search', { projectId, snapshotId: scan.snapshotId, category: 'types', query: 'VisibilityMode' });
+  const members = await request('maker.discovery.members', { projectId, snapshotId: scan.snapshotId, index: typePage.items[0].index, query: 'Opaque' });
+  assert.equal(members.items[0].constantValue, '2');
+});

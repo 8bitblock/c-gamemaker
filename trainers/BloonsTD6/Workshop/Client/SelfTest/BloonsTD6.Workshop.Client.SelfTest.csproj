@@ -1,0 +1,11 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <AssemblyName>BloonsTD6</AssemblyName>
+    <TargetFramework>net10.0-windows</TargetFramework>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../BloonsTD6.Workshop.Client.csproj" />
+    <Compile Include="../../Bridge/BridgeServer.cs" Link="BridgeServer.cs" />
+  </ItemGroup>
+</Project>

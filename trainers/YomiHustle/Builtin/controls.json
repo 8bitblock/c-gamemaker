@@ -1,0 +1,84 @@
+[
+  {
+    "name": "Edit combat boxes and timing (singleplayer)",
+    "description": "Open the live editor for the selected fighter. Drag and resize the hurtbox or an attack hitbox, adjust active frames, and switch each edit on or off.",
+    "script": "actions/combat-editor.csx"
+  },
+  {
+    "name": "Inspect fighter (singleplayer / multiplayer)",
+    "description": "Read the selected fighter’s health, resources and status in a singleplayer decision or an active two-player match.",
+    "script": "actions/inspect.csx"
+  },
+  {
+    "name": "Inspect turn (singleplayer / multiplayer)",
+    "description": "Read the decision tick and fighter state. In multiplayer, a received opponent move appears in the game’s prediction while you choose a response.",
+    "script": "actions/turn.csx"
+  },
+  {
+    "name": "Send ready (multiplayer)",
+    "description": "Send ready while Lock In is open. When the opponent’s move arrives, use Show prediction in HUSTLE and change your own move to compare responses.",
+    "script": "actions/mp-ready.csx",
+    "timeoutSeconds": 90
+  },
+  {
+    "name": "Read opponent move (multiplayer)",
+    "description": "View the received move in HUSTLE’s normal prediction while you try responses. The trainer also shows the opponent’s aim, DI and target.",
+    "script": "actions/mp-read.csx",
+    "timeoutSeconds": 90
+  },
+  {
+    "name": "Set health percentage (singleplayer / host setup)",
+    "description": "Set current health to 1–100% in singleplayer. The host can set that seat’s starting health to an even 2–100% before a Steam challenge or before choosing their fighter in non-Steam character select.",
+    "script": "actions/health.csx"
+  },
+  {
+    "name": "Set super bars (singleplayer / host setup)",
+    "description": "Set current super bars in singleplayer. The host can set that seat’s starting meter to 0–9 bars before a Steam challenge or before choosing their fighter in non-Steam character select.",
+    "script": "actions/super.csx"
+  },
+  {
+    "name": "Refill burst (singleplayer)",
+    "description": "Restore a burst charge during a singleplayer decision when the selected fighter has no burst penalty.",
+    "script": "actions/burst.csx"
+  },
+  {
+    "name": "Refresh air moves (singleplayer)",
+    "description": "Refresh the selected fighter’s air moves during a singleplayer decision.",
+    "script": "actions/air.csx"
+  },
+  {
+    "name": "Refill free cancels (singleplayer)",
+    "description": "Refresh free cancels to the selected fighter’s normal limit during a singleplayer decision.",
+    "script": "actions/cancels.csx"
+  },
+  {
+    "name": "Refill air option meter (singleplayer)",
+    "description": "Fill the selected fighter’s air option meter to its cap during a singleplayer decision.",
+    "script": "actions/option.csx"
+  },
+  {
+    "name": "Set infinite resources (singleplayer / host setup)",
+    "description": "Toggle infinite resources for the selected singleplayer fighter. The host can toggle them for both players before a Steam challenge or before choosing their fighter in non-Steam character select.",
+    "script": "actions/resources.csx"
+  },
+  {
+    "name": "Set burst meter (singleplayer)",
+    "description": "Set the selected fighter’s burst meter from empty to a full charge during a singleplayer decision.",
+    "script": "actions/burst-meter.csx"
+  },
+  {
+    "name": "Set free cancel count (singleplayer)",
+    "description": "Set the selected fighter’s remaining free cancels within their normal limit during a singleplayer decision.",
+    "script": "actions/free-cancels.csx"
+  },
+  {
+    "name": "Set directional influence (singleplayer / host setup)",
+    "description": "Toggle DI for the selected singleplayer fighter. The host can toggle it for both players before a Steam challenge or before choosing their fighter in non-Steam character select.",
+    "script": "actions/di.csx"
+  },
+  {
+    "name": "Set perfect parry assist (singleplayer / host setup)",
+    "description": "Toggle parry assistance for the selected singleplayer fighter. The host can toggle it for both players before a Steam challenge or before choosing their fighter in non-Steam character select.",
+    "script": "actions/parry.csx"
+  }
+]

@@ -1,0 +1,26 @@
+[
+  {
+    "Sha256": "BB1C510909B69522733791F3A0817A487379A52DA6468A492F1C9C19B3EC6F9A",
+    "Url": "https://builds.bepinex.dev/projects/bepinex_be/791/BepInEx-Unity.IL2CPP-win-x64-6.0.0-be.791%2Bb782da4.zip",
+    "Name": "il2cpp-791",
+    "File": "bepinex-il2cpp-791.zip"
+  },
+  {
+    "Sha256": "5DCE6C73F760933957F477839A6E28E5D359F196A5CEF4A5C90F5A7A73FCE82C",
+    "Url": "https://builds.bepinex.dev/projects/bepinex_be/791/BepInEx-Unity.Mono-win-x64-6.0.0-be.791%2Bb782da4.zip",
+    "Name": "mono-791",
+    "File": "bepinex-mono-791.zip"
+  },
+  {
+    "Sha256": "6C57A714A892EFB4E9E1FEF63D608A3391F30EC984031C465404E4EE381A0755",
+    "Url": "https://github.com/BepInEx/BepInEx/releases/download/v5.4.23.6/BepInEx_win_x64_5.4.23.6.zip",
+    "Name": "mono-5.4.23.6",
+    "File": "bepinex-mono-5.4.23.6.zip"
+  },
+  {
+    "Sha256": "7FD81244413F3B15281A30AD1E3C28F6EF1FB9C879581111A9E46BAE8A2F5CCF",
+    "Url": "https://unity.bepinex.dev/libraries/6000.3.23.zip",
+    "Name": "unity-libs-6000.3.23/libraries",
+    "File": "unity-libs-6000.3.23/6000.3.23.zip"
+  }
+]

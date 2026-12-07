@@ -1,0 +1,25 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <UseWPF>true</UseWPF>
+    <AssemblyName>TrainerStudio</AssemblyName>
+    <Product>Trainer Maker</Product>
+    <Title>Trainer Maker</Title>
+    <Description>Trainer authoring, memory tools, and C# debugging.</Description>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../TrainerStudio.Core/TrainerStudio.Core.csproj" />
+    <Compile Include="../Shared/ScriptAssetResolvers.cs" Link="Services/ScriptAssetResolvers.cs" />
+    <InternalsVisibleTo Include="TrainerStudio.AppTests" />
+    <PackageReference Include="AvalonEdit" Version="6.3.1.120" />
+    <PackageReference Include="ICSharpCode.Decompiler" Version="11.1.0.9782" />
+    <PackageReference Include="Iced" Version="1.21.0" />
+    <PackageReference Include="Microsoft.CodeAnalysis.CSharp.Features" Version="4.14.0" />
+    <PackageReference Include="Microsoft.CodeAnalysis.CSharp.Scripting" Version="4.14.0" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="../../adapters/**/*" Exclude="../../adapters/**/bin/**;../../adapters/**/obj/**;../../adapters/**/build/**" Link="adapter-resources/%(RecursiveDir)%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <Content Include="../TrainerStudio.Core/AdapterContracts.cs" Link="adapter-resources/AdapterContracts.cs" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+  </ItemGroup>
+</Project>

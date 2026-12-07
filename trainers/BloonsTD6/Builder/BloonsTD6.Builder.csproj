@@ -1,0 +1,8 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup><OutputType>Exe</OutputType><PlatformTarget>x64</PlatformTarget><AssemblyName>BloonsTD6.Builder</AssemblyName></PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../../../src/TrainerStudio.App/TrainerStudio.App.csproj" />
+    <Compile Remove="SelfTest/**/*.cs" />
+    <InternalsVisibleTo Include="BloonsTD6.Builder.SelfTest" />
+  </ItemGroup>
+</Project>

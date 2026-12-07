@@ -1,0 +1,7 @@
+[
+  { "name": "Check hunter health", "script": "scripts/health.csx" },
+  { "name": "Check visibility and noise", "script": "scripts/concealment.csx" },
+  { "name": "Read reserve coordinates", "script": "scripts/position.csx" },
+  { "name": "Measure distance to a waypoint", "script": "scripts/waypoint-distance.csx" },
+  { "name": "Heal hunter", "script": "scripts/heal.csx" }
+]

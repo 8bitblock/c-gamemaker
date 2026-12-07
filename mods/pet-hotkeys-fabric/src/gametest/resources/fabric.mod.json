@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "id": "pet_hotkeys_test",
+  "version": "1.0.0",
+  "name": "Pet Hotkeys Client GameTests",
+  "environment": "client",
+  "entrypoints": {
+    "fabric-client-gametest": [
+      "dev.oliver.pethotkeys.PetHotkeysClientGameTest"
+    ]
+  },
+  "depends": {
+    "pet_hotkeys": "*",
+    "fabric-client-gametest-api-v1": "*"
+  }
+}

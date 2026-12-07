@@ -1,0 +1,87 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Backend for the Electron Trainer Maker. It reuses Maker's services; the UI lives in src/TrainerStudio.Launcher/maker. -->
+  <PropertyGroup><OutputType>Exe</OutputType><UseWPF>true</UseWPF><PlatformTarget>x64</PlatformTarget></PropertyGroup>
+  <ItemGroup>
+    <Compile Include="../Shared/HustleSessionLaunch.cs" Link="Services/HustleSessionLaunch.cs" />
+    <EmbeddedResource Include="Discovery/HustleNetworkMethods.json" LogicalName="YomiHustle.NetworkMethods.json" />
+    <ProjectReference Include="../TrainerStudio.Memory/TrainerStudio.Memory.csproj" />
+    <Compile Include="../Shared/ScriptAssetResolvers.cs" Link="Services/ScriptAssetResolvers.cs" />
+    <Compile Include="../TrainerStudio.LauncherHost/GameWindowTracker.cs" Link="Services/GameWindowTracker.cs" />
+    <Compile Include="../TrainerStudio.LauncherHost/ScriptDrawingGate.cs" Link="Services/ScriptDrawingGate.cs" />
+    <Compile Include="../TrainerStudio.LauncherHost/InternalMenuSurface.cs" Link="Services/InternalMenuSurface.cs" />
+    <Compile Include="../TrainerStudio.LauncherHost/InternalGraphicsSession.cs" Link="Services/InternalGraphicsSession.cs" />
+    <Compile Include="../TrainerStudio.TrainerWorker/AttachedRuntimeInjection.cs" Link="Services/AttachedRuntimeInjection.cs" />
+    <PackageReference Include="Microsoft.CodeAnalysis.CSharp.Features" Version="4.14.0" />
+    <PackageReference Include="Microsoft.CodeAnalysis.CSharp.Scripting" Version="4.14.0" />
+    <PackageReference Include="ICSharpCode.Decompiler" Version="11.1.0.9782" />
+    <PackageReference Include="Iced" Version="1.21.0" />
+    <Compile Include="../TrainerStudio.App/Services/SessionCoordinator.cs" Link="Services/SessionCoordinator.cs" />
+    <Compile Include="../TrainerStudio.App/Services/ProcessCatalog.cs" Link="Services/ProcessCatalog.cs" />
+    <Compile Include="../TrainerStudio.App/Services/ProfileStore.cs" Link="Services/ProfileStore.cs" />
+    <Compile Include="../TrainerStudio.App/Services/TrainerCompatibilityChecks.cs" Link="Services/TrainerCompatibilityChecks.cs" />
+    <Compile Include="../TrainerStudio.App/Services/ManagedGameDiscovery.cs" Link="Services/ManagedGameDiscovery.cs" />
+    <Compile Include="../TrainerStudio.App/Services/ManagedValueLookup.cs" Link="Services/ManagedValueLookup.cs" />
+    <Compile Include="../TrainerStudio.App/Services/GameHelperGenerator.cs" Link="Services/GameHelperGenerator.cs" />
+    <Compile Include="../TrainerStudio.App/Services/GameHelperGenerator.Build.cs" Link="Services/GameHelperGenerator.Build.cs" />
+    <Compile Include="../TrainerStudio.App/Services/GameHelperGenerator.World.cs" Link="Services/GameHelperGenerator.World.cs" />
+    <Compile Include="../TrainerStudio.App/Services/GameHelperGenerator.Index.cs" Link="Services/GameHelperGenerator.Index.cs" />
+    <Compile Include="../TrainerStudio.App/Services/SdkNaming.cs" Link="Services/SdkNaming.cs" />
+    <Compile Include="../TrainerStudio.App/Services/RustHelperPlan.cs" Link="Services/RustHelperPlan.cs" />
+    <Compile Include="../TrainerStudio.App/Services/RustDirectHelperPlan.cs" Link="Services/RustDirectHelperPlan.cs" />
+    <Compile Include="../TrainerStudio.App/Services/RustHelperEmitter.cs" Link="Services/RustHelperEmitter.cs" />
+    <Compile Include="../TrainerStudio.App/Services/RustPlannerClient.cs" Link="Services/RustPlannerClient.cs" />
+    <Compile Include="../TrainerStudio.App/Services/RustDiscoveryClient.cs" Link="Services/RustDiscoveryClient.cs" />
+    <Compile Include="../TrainerStudio.App/Services/RustHelperDocumentation.cs" Link="Services/RustHelperDocumentation.cs" />
+    <Compile Include="../TrainerStudio.App/Services/RustProviderHelperPlan.cs" Link="Services/RustProviderHelperPlan.cs" />
+    <Compile Include="../TrainerStudio.App/Services/RustRuntimeHelperPlan.cs" Link="Services/RustRuntimeHelperPlan.cs" />
+    <Compile Include="../TrainerStudio.App/Services/RustNativeHelperPlan.cs" Link="Services/RustNativeHelperPlan.cs" />
+    <Compile Include="../TrainerStudio.App/Services/RustRecipeHelperPlan.cs" Link="Services/RustRecipeHelperPlan.cs" />
+    <Compile Include="../TrainerStudio.App/Services/OneClickHelperService.cs" Link="Services/OneClickHelperService.cs" />
+    <Compile Include="../TrainerStudio.App/Services/RuntimeHelperGenerator.cs" Link="Services/RuntimeHelperGenerator.cs" />
+    <Compile Include="../TrainerStudio.App/Services/RuntimeHelperGenerator.Extended.cs" Link="Services/RuntimeHelperGenerator.Extended.cs" />
+    <Compile Include="../TrainerStudio.App/Services/Il2CppBindingGenerator.cs" Link="Services/Il2CppBindingGenerator.cs" />
+    <Compile Include="../TrainerStudio.App/Services/ScriptCompletionService.cs" Link="Services/ScriptCompletionService.cs" />
+    <Compile Include="../TrainerStudio.App/Services/ScriptCompletionService.Signatures.cs" Link="Services/ScriptCompletionService.Signatures.cs" />
+    <Compile Include="../TrainerStudio.App/Services/ScriptCompletionGlobals.cs" Link="Services/ScriptCompletionGlobals.cs" />
+    <Compile Include="../TrainerStudio.App/Services/ScriptInputDeclarations.cs" Link="Services/ScriptInputDeclarations.cs" />
+    <Compile Include="../TrainerStudio.App/Services/ScanOptions.cs" Link="Services/ScanOptions.cs" />
+    <Compile Include="../TrainerStudio.App/Services/DebuggerPreferencesStore.cs" Link="Services/DebuggerPreferencesStore.cs" />
+    <Compile Include="../TrainerStudio.App/Services/ManagedAssemblyRecovery.cs" Link="Services/ManagedAssemblyRecovery.cs" />
+    <Compile Include="../TrainerStudio.App/Services/NativeBinaryRecovery.cs" Link="Services/NativeBinaryRecovery.cs" />
+    <Compile Include="../TrainerStudio.App/Services/NativeGameDetection.cs" Link="Services/NativeGameDetection.cs" />
+    <Compile Include="../TrainerStudio.App/Services/NativeGameHelperPreparation.cs" Link="Services/NativeGameHelperPreparation.cs" />
+    <Compile Include="../TrainerStudio.App/Services/GeneralNativeHelperGenerator.cs" Link="Services/GeneralNativeHelperGenerator.cs" />
+    <Compile Include="../TrainerStudio.App/Services/IsaacRebirthHelper.cs" Link="Services/IsaacRebirthHelper.cs" />
+    <Compile Include="../TrainerStudio.App/Services/EngineProjectResourceGenerator.cs" Link="Services/EngineProjectResourceGenerator.cs" />
+    <Compile Include="../TrainerStudio.App/Services/*ProjectDiscovery.cs" Link="Services/%(Filename)%(Extension)" />
+    <Compile Include="../TrainerStudio.App/Services/UnrealContainers.cs" Link="Services/UnrealContainers.cs" />
+    <Compile Include="../TrainerStudio.App/Services/GlacierHelperGenerator.cs" Link="Services/GlacierHelperGenerator.cs" />
+    <Compile Include="../TrainerStudio.App/Services/ApexNativeHelperGenerator.cs" Link="Services/ApexNativeHelperGenerator.cs" />
+    <Compile Include="../TrainerStudio.App/Services/ApexNativeDiscovery.cs" Link="Services/ApexNativeDiscovery.cs" />
+    <Compile Include="../TrainerStudio.App/Services/EnfusionNativeHelperGenerator.cs" Link="Services/EnfusionNativeHelperGenerator.cs" />
+    <Compile Include="../TrainerStudio.App/Services/EnfusionDataSearch.cs" Link="Services/EnfusionDataSearch.cs" />
+    <Compile Include="../TrainerStudio.App/Services/EnfusionNativeDiscovery.cs" Link="Services/EnfusionNativeDiscovery.cs" />
+    <Compile Include="../TrainerStudio.App/Services/Il2CppRecovery.cs" Link="Services/Il2CppRecovery.cs" />
+    <Compile Include="../TrainerStudio.App/Services/TrainerHelperGenerator.cs" Link="Services/TrainerHelperGenerator.cs" />
+    <Compile Include="../TrainerStudio.App/Services/ManagedHelperLibraryGenerator.cs" Link="Services/ManagedHelperLibraryGenerator.cs" />
+    <Compile Include="../TrainerStudio.App/Services/RecoveryHelperBinding.cs" Link="Services/RecoveryHelperBinding.cs" />
+    <Compile Include="../TrainerStudio.App/Services/NativeRecoveryBinding.cs" Link="Services/NativeRecoveryBinding.cs" />
+    <Compile Include="../TrainerStudio.App/Services/ActionComposerGenerator.cs" Link="Services/ActionComposerGenerator.cs" />
+    <Compile Include="../TrainerStudio.App/Services/ActionTemplateStore.cs" Link="Services/ActionTemplateStore.cs" />
+    <Compile Include="../TrainerStudio.App/Services/AdapterBuildService.cs" Link="Services/AdapterBuildService.cs" />
+    <Compile Include="../TrainerStudio.App/Services/AdapterSampleBuilder.cs" Link="Services/AdapterSampleBuilder.cs" />
+    <Compile Include="../TrainerStudio.App/Services/AdapterSampleSession.cs" Link="Services/AdapterSampleSession.cs" />
+    <Compile Include="../TrainerStudio.App/Services/PublicationReadiness.cs" Link="Services/PublicationReadiness.cs" />
+    <Compile Include="../TrainerStudio.App/Services/TrainerPackageService.cs" Link="Services/TrainerPackageService.cs" />
+    <Compile Include="../TrainerStudio.App/Services/ControlDraftStore.cs" Link="Services/ControlDraftStore.cs" />
+    <Compile Include="../TrainerStudio.App/Services/HelperMemberIndexService.cs" Link="Services/HelperMemberIndexService.cs" />
+    <Compile Include="../TrainerStudio.App/Services/HelperRuntimeSetup.cs" Link="Services/HelperRuntimeSetup.cs" />
+    <Compile Include="../TrainerStudio.App/Services/HelperRuntimeProviderAssets.cs" Link="Services/HelperRuntimeProviderAssets.cs" />
+    <Compile Include="../TrainerStudio.App/Services/GeneratedProjectFiles.cs" Link="Services/GeneratedProjectFiles.cs" />
+    <Compile Include="../TrainerStudio.App/Services/PortableBuildService.cs" Link="Services/PortableBuildService.cs" />
+    <Compile Include="../TrainerStudio.App/Services/RuntimeBindingDependencyAnalyzer.cs" Link="Services/RuntimeBindingDependencyAnalyzer.cs" />
+    <Compile Include="../TrainerStudio.App/Services/PortableBuildSettingsStore.cs" Link="Services/PortableBuildSettingsStore.cs" />
+    <Content Include="../../adapters/**/*" Exclude="../../adapters/**/bin/**;../../adapters/**/obj/**;../../adapters/**/build/**" Link="adapter-resources/%(RecursiveDir)%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <Content Include="../TrainerStudio.Core/AdapterContracts.cs" Link="adapter-resources/AdapterContracts.cs" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+  </ItemGroup>
+</Project>

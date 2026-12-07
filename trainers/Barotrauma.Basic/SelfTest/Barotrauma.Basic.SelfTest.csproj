@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <AssemblyName>Barotrauma.Basic.SelfTest</AssemblyName>
+    <PlatformTarget>x64</PlatformTarget>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../Barotrauma.Basic.Helper.csproj" />
+    <ProjectReference Include="Fixture/Barotrauma.Basic.Fixture.csproj" ReferenceOutputAssembly="false" />
+    <Compile Remove="Fixture/**/*.cs" />
+  </ItemGroup>
+</Project>

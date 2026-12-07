@@ -1,0 +1,8 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup><OutputType>Exe</OutputType><PlatformTarget>x64</PlatformTarget><AssemblyName>BloonsTD6.QuiescenceDiagnostics</AssemblyName></PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../../../../src/TrainerStudio.Memory/TrainerStudio.Memory.csproj" />
+    <Compile Include="../../../../src/TrainerStudio.TrainerWorker/NativeStoppedProcess.cs" Link="Inspection/NativeStoppedProcess.cs" />
+    <Compile Include="../../../../src/TrainerStudio.TrainerWorker/NativeThreadQuiescence.cs" Link="Inspection/NativeThreadQuiescence.cs" />
+  </ItemGroup>
+</Project>

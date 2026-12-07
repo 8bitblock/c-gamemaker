@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup><IsTestProject>true</IsTestProject><IsPackable>false</IsPackable><UseWPF>true</UseWPF><PlatformTarget>x64</PlatformTarget></PropertyGroup>
+  <ItemGroup>
+    <Compile Include="../../src/TrainerStudio.ScriptWorker/ScriptCompilationCache.cs" Link="Worker/ScriptCompilationCache.cs" />
+    <Compile Include="../../src/Shared/ScriptRunHelpers.cs" Link="Worker/ScriptRunHelpers.cs" />
+    <ProjectReference Include="../../src/TrainerStudio.App/TrainerStudio.App.csproj" />
+    <ProjectReference Include="../../src/TrainerStudio.HelperRuntime/TrainerStudio.HelperRuntime.csproj" Aliases="RuntimeEngine" />
+    <ProjectReference Include="../../src/TrainerStudio.TrainerWorker/TrainerStudio.TrainerWorker.csproj" ReferenceOutputAssembly="false" />
+    <ProjectReference Include="../../src/TrainerStudio.ScriptWorker/TrainerStudio.ScriptWorker.csproj" ReferenceOutputAssembly="false" />
+    <ProjectReference Include="../../src/TrainerStudio.DebugWorker/TrainerStudio.DebugWorker.csproj" ReferenceOutputAssembly="false" />
+    <ProjectReference Include="../../src/TrainerStudio.RecoveryWorker/TrainerStudio.RecoveryWorker.csproj" ReferenceOutputAssembly="false" />
+    <ProjectReference Include="../../src/TrainerStudio.Il2CppBindingWorker/TrainerStudio.Il2CppBindingWorker.csproj" ReferenceOutputAssembly="false" />
+    <ProjectReference Include="../TrainerStudio.MemoryFixture/TrainerStudio.MemoryFixture.csproj" ReferenceOutputAssembly="false" />
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.14.1" />
+    <PackageReference Include="xunit" Version="2.9.3" />
+    <PackageReference Include="xunit.runner.visualstudio" Version="3.1.1"><PrivateAssets>all</PrivateAssets></PackageReference>
+  </ItemGroup>
+</Project>

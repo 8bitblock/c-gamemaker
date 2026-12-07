@@ -1,0 +1,36 @@
+PASS: fixture ready
+PASS: all target threads remain stopped during inspection
+PASS: CLRMD resolves static controlled and inherited oxygen fields
+PASS: all three cheat flags are read
+PASS: normal completion resumes target
+PASS: God mode ON is broker-written and verified
+PASS: completed action returns diagnostic address evidence
+PASS: God mode OFF preserves stored oxygen and flags
+PASS: oxygen restore preserves cheat flags
+PASS: target observes strength update and effect-cache invalidation
+PASS: callback exception propagates
+PASS: callback exception resumes target
+PASS: next activation resolves a replaced character after compacting GC
+PASS: existing true flags remain unchanged
+PASS: multiplayer is rejected before any write
+PASS: multiplayer rejection resumes target
+PASS: missing controlled character is rejected
+PASS: missing character rejection resumes target
+PASS: public API rejects invalid target identity
+PASS: owner reached its bounded callback
+PASS: fixture is stopped before owner termination
+PASS: abrupt owner kill automatically resumes and preserves target
+PASS: target remains usable after abrupt owner kill
+PASS: owner reached its bounded callback
+PASS: fixture is stopped before owner termination
+PASS: deadline termination automatically resumes and preserves target
+PASS: target remains usable after deadline termination
+PASS: repeated pause scopes release native handles (growth 0)
+PASS: 28 checks; only synthetic .NET 8 fixture processes were accessed.
+
+2026-10-26 money and visibility extension:
+- dotnet run --project trainers/Barotrauma.Basic/SelfTest/Barotrauma.Basic.SelfTest.csproj -c Release: PASS, 72 synthetic checks, native handle growth 0.
+- Packaged TrainerWorker/ScriptWorker compile-only: all 8 scripts succeeded, zero diagnostics; no target attachment or execution.
+- Helper SHA256: 7966B3F0AAA8C0E830ADED9BB066F229AC01E95E85BC626123F0A80E9E08A49E.
+- Installed helper updated through Explorer; Maker compiled Inspect money and visibility successfully with its actual installed reference.
+- Eight saved controls published in Maker on 2026-10-26 at 15:41 Australia/Sydney. New money/visibility controls have not been tested live in a loaded campaign.

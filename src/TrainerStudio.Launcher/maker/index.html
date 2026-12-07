@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <!-- Monaco injects its own <style> elements and loads codicon fonts from its package folder. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; worker-src 'self' blob:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>Trainer Maker</title>
+  <link rel="stylesheet" href="maker.css">
+  <link rel="stylesheet" href="../node_modules/monaco-editor/min/vs/editor/editor.main.css">
+  <link rel="stylesheet" href="../shared/appearance.css">
+  <link rel="stylesheet" href="../shared/electui-materials.css">
+  <link rel="stylesheet" href="../shared/material-motion.css">
+  <link rel="stylesheet" href="../shared/control-settings.css">
+  <script src="../shared/electui-materials.js" defer></script>
+  <script src="../shared/material-motion.js" defer></script>
+  <script src="../shared/appearance.js" defer></script>
+</head>
+<body>
+  <header class="app-header">
+    <div class="brand"><span class="brand-mark">TM</span><div>Trainer Maker<span class="brand-sub">Your authoring workspace</span></div></div>
+    <div class="app-target"><span id="app-target">No process attached</span><span id="app-target-detail">Choose a project or attach a process</span></div>
+  </header>
+  <aside class="sidebar">
+    <div class="section-label">Workspace</div>
+    <button id="library-nav" class="navigation active">Projects</button>
+    <div class="sidebar-project"><span id="sidebar-profile">Choose a project to get started.</span></div>
+    <nav id="tool-nav" aria-label="Maker tools" hidden></nav>
+    <div class="sidebar-footer">
+      <button class="appearance-trigger" data-open-appearance type="button" aria-haspopup="dialog">◐ <span>Appearance</span></button>
+      <span class="sidebar-caption">Local workspace</span>
+    </div>
+  </aside>
+
+  <main id="workspace" hidden>
+    <header class="project-bar">
+      <div class="project-title">
+        <h1 id="project-name"></h1>
+        <div id="project-path" class="muted mono"></div>
+      </div>
+      <div class="status"><span id="status-dot" class="dot"></span><span id="status-text">Not attached</span></div>
+      <div class="actions">
+        <button id="launch">Launch game</button>
+        <button id="attach" class="primary">Attach</button>
+        <button id="detach" hidden>Detach</button>
+      </div>
+    </header>
+    <p id="hustle-session-note" class="muted" role="status" hidden></p>
+    <div id="helper-progress" class="helper-progress" role="status" hidden><div class="helper-progress-body"><div class="helper-progress-head"><b id="helper-progress-step"></b><span id="helper-progress-time" class="muted" aria-hidden="true"></span></div><span id="helper-progress-text"></span><div id="helper-progress-steps" class="helper-progress-steps" aria-hidden="true"></div><span id="helper-progress-hint" class="muted" hidden>Large games can take a minute or more to compile. You can keep this window open; the game can stay closed.</span></div><button id="helper-cancel" class="small">Cancel</button></div>
+
+    <div class="workspace-heading"><div><span id="tool-kicker" class="eyebrow">WORKSPACE</span><h2 id="tool-title">Trainer workshop</h2><p id="tool-description">Create, edit, and test your project's controls.</p></div><div class="actions"><div id="workshop-actions" class="actions" hidden><button id="helper" title="Automatically prepare the game API and open a checked C# starter. The game can be closed.">Create helper DLL</button><button id="inspect-helper" disabled title="Search generated helper fields, methods and collections">Helper inspector</button></div><button id="network-methods" hidden title="Inspect network method names and evidence in this game's files">Network methods</button><button id="id-lookup" hidden title="Look up names for numeric game IDs and enum values">ID lookup</button></div></div>
+    <div id="tool-host" hidden></div>
+    <section class="body" id="studio-body">
+      <div class="controls-pane">
+        <div class="pane-head"><span>Saved controls</span><button id="new-control" class="small">+ New</button></div>
+        <ul id="controls" class="list" aria-label="Controls"></ul>
+        <div class="control-order"><button id="duplicate-control" class="small">Duplicate</button><button id="control-up" class="small" aria-label="Move control up">↑</button><button id="control-down" class="small" aria-label="Move control down">↓</button></div>
+        <button id="saved-drafts" class="small ghost">Saved drafts</button>
+      </div>
+
+      <div class="editor-pane">
+        <div id="editor-empty" class="empty">
+          <h2>Create a control</h2>
+          <ol>
+            <li>Use <b>Create helper DLL</b> above for a checked C# starter, or <b>+ New</b> for a control you write yourself.</li>
+            <li>Start coding with autocomplete. The game can stay closed while you edit.</li>
+            <li>Use <b>Run offline</b> to try catalog searches, inputs and C# logic without attaching.</li>
+            <li>When you are ready to test, start the game, <b>Attach</b>, and press <b>Run</b>.</li>
+          </ol>
+        </div>
+        <div id="editor-ui" hidden>
+          <div class="control-fields">
+            <label>Name <input id="control-name" maxlength="128"></label>
+            <label>Kind
+              <select id="control-kind"><option value="Script">Run</option><option value="ScriptToggle">Toggle</option></select>
+              <span id="legacy-control-kind" class="legacy-control-kind" hidden></span>
+            </label>
+            <label>Hotkey <input id="control-hotkey" placeholder="Ctrl+Shift+F1" maxlength="64"></label>
+            <label>Deadline (s) <input id="control-timeout" type="number" min="1" max="3600"></label>
+          </div>
+          <div id="drawing-settings" class="drawing-settings" hidden>
+            <label for="internal-renderer">Internal renderer</label>
+            <select id="internal-renderer" title="Choose the game renderer for this attachment">
+              <option value="auto">Auto detect</option><option value="directx9">DirectX 9 / 9Ex</option><option value="directx11">DirectX 11</option><option value="directx12">DirectX 12</option><option value="opengl">OpenGL (WGL)</option>
+            </select>
+            <label for="drawing-mode">Script drawing</label>
+            <select id="drawing-mode" title="Choose where scripts draw during this attachment">
+              <option value="auto">In game with desktop fallback</option><option value="internal">In game only</option><option value="desktop">Desktop overlay</option>
+            </select>
+            <span id="drawing-status" role="status" hidden></span>
+          </div>
+          <div class="editor-toolbar">
+            <div class="tabs" role="tablist">
+              <button id="tab-on" class="tab active" role="tab">On / action script</button>
+              <button id="tab-off" class="tab" role="tab" hidden>Off script</button>
+            </div>
+            <span id="dirty" class="muted"></span>
+            <div class="actions">
+              <button id="save" class="primary">Save</button>
+              <button id="compile">Compile</button>
+              <button id="run" class="accent">▶ Run</button>
+              <button id="run-offline" title="Run catalog searches, inputs and C# logic without game access. Use Run after attachment for game memory and actions.">▷ Run offline</button>
+              <button id="stop">Stop</button>
+              <button id="delete" class="danger">Delete</button>
+            </div>
+          </div>
+          <div id="script-input-tools" class="script-input-tools">
+            <span>Add to script</span>
+            <button id="insert-text-input" class="small">+ Text input</button>
+            <button id="insert-number-input" class="small">+ Number input</button>
+            <button id="insert-slider-input" class="small">+ Slider</button>
+            <button id="insert-toggle-input" class="small">+ Checkbox</button>
+            <button id="insert-choice-input" class="small">+ Dropdown</button>
+            <span class="muted">Edit the inserted line, then use its variable in your logic.</span>
+          </div>
+          <div id="readonly-note" class="note" hidden></div>
+          <div id="recipe-editor" class="recipe-editor" hidden>
+            <div class="tool-grid">
+              <label>Value type<select id="recipe-value-kind"><option>Int8</option><option>UInt8</option><option>Int16</option><option>UInt16</option><option selected>Int32</option><option>UInt32</option><option>Int64</option><option>UInt64</option><option>Float32</option><option>Float64</option></select></label>
+              <label>Written / frozen value<input id="recipe-value" value="100"></label>
+              <label>Address recipe<select id="recipe-kind"><option>Absolute</option><option>ModuleOffset</option><option>PointerChain</option><option>Pattern</option><option>PatternPointerChain</option></select></label>
+              <label>Module name<input id="recipe-module" placeholder="Game.exe or Game.dll"></label>
+              <label>Absolute address<input id="recipe-address" value="0x0"></label>
+              <label>Module offset<input id="recipe-offset" value="0x0"></label>
+              <label>Pointer offsets (comma separated)<input id="recipe-pointers" placeholder="0x18, 0x20"></label>
+              <label>Byte pattern<input id="recipe-pattern" placeholder="48 8B ?? ??"></label>
+              <label>Pattern result offset<input id="recipe-pattern-offset" value="0"></label>
+              <label class="checkbox-label"><input id="recipe-relative" type="checkbox">Resolve relative32 displacement</label>
+              <label>Minimum<input id="recipe-min" type="number" value="0"></label><label>Maximum<input id="recipe-max" type="number" value="100"></label>
+              <label>Slider step<input id="recipe-step" type="number" value="1"></label><label>Refresh interval (ms)<input id="recipe-interval" type="number" value="100" min="30" max="60000"></label>
+            </div>
+            <p class="muted">Pointer steps dereference the current address, then add their offset. Absolute addresses belong to the current attachment.</p>
+            <div class="tool-toolbar"><button id="resolve-recipe">Resolve address</button><button id="test-control" class="primary">Test saved control</button><button id="disable-control">Disable saved control</button></div>
+            <pre id="recipe-result" class="tool-result"></pre>
+          </div>
+          <div id="script-input-error" class="note error" role="status" hidden></div>
+          <div id="parameter-inputs" class="parameter-inputs"></div>
+          <div id="editor" class="editor"></div>
+        </div>
+      </div>
+
+    </section>
+      <div class="output-pane" id="output-pane">
+        <div class="pane-head"><span>Output</span><button id="clear-output" class="small ghost">Clear</button></div>
+        <div id="helper-card" class="card" hidden></div>
+        <div id="observations" class="observations"></div>
+        <ol id="diagnostics" class="diagnostics"></ol>
+        <div id="output" class="output mono" aria-live="polite"></div>
+      </div>
+  </main>
+
+  <section id="welcome" class="library-page" aria-labelledby="library-title">
+    <div class="library-heading"><div><h1 id="library-title">Your projects</h1><p>A home for your trainers and C# projects.</p></div><button id="new-project" class="primary">+ New project</button></div>
+    <div class="library-toolbar"><input id="project-search" type="search" placeholder="Search projects…" aria-label="Search projects"><div class="actions"><button id="import-project">Import trainer package</button><button id="reload" class="ghost" title="Reload projects saved by another Maker window">Reload library</button></div></div>
+    <div class="library-filter"><label class="checkbox-label"><input id="library-archived" type="checkbox">Show archived</label><span id="library-count" class="muted" aria-live="polite"></span></div>
+    <div class="library-scroll"><div id="project-grid" class="project-grid" aria-label="Project library"></div><div id="library-empty" class="library-empty" hidden><p id="library-empty-text">Use New project above to start building for a game or app.</p></div></div>
+  </section>
+  <footer class="statusbar"><span id="workspace-status">Ready</span><span>Ctrl+S save · F5 run · Ctrl+Space complete · Ctrl+Shift+Space arguments</span><span>Local workspace</span></footer>
+
+  <dialog id="project-dialog">
+    <form method="dialog">
+      <h2>New project</h2>
+      <label>Name <input id="project-dialog-name" required maxlength="128" placeholder="Terraria"></label>
+      <label>Game executable
+        <div class="row"><input id="project-dialog-path" required readonly placeholder="Choose the game's .exe"><button id="project-dialog-browse" type="button">Browse…</button><button id="project-dialog-processes" type="button">Running processes</button></div>
+      </label>
+      <p id="project-dialog-error" class="error"></p>
+      <div class="row end"><button id="project-dialog-cancel" type="button">Cancel</button><button id="project-dialog-create" value="create" class="primary">Create</button></div>
+    </form>
+  </dialog>
+
+  <div id="toast" class="toast" role="status" hidden></div>
+  <dialog id="workspace-dialog"><div id="workspace-dialog-content"></div><div class="row end"><button id="workspace-dialog-close">Close</button></div></dialog>
+  <script src="../node_modules/monaco-editor/min/vs/loader.js"></script>
+  <script src="tools-memory-debug.js"></script>
+  <script src="method-arguments.js"></script>
+  <script src="network-snippet.js"></script>
+  <script src="tools-discovery.js"></script>
+  <script src="tools-authoring.js"></script>
+  <script src="tools-project.js"></script>
+  <script src="tools-portable.js"></script>
+  <script src="../shared/drawing-settings.js"></script>
+  <script src="../shared/hustle-session.js"></script>
+  <script src="maker.js"></script>
+</body>
+</html>

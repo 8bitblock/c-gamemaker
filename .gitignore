@@ -1,0 +1,11 @@
+**/bin/
+**/obj/
+.vs/
+.idea/
+artifacts/
+.cache/
+.tools/
+*.user
+*.suo
+TestResults/
+**/node_modules/

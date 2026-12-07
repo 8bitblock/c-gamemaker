@@ -1,0 +1,7 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup><OutputType>Exe</OutputType><PlatformTarget>x64</PlatformTarget><AssemblyName>BloonsTD6.Builder.SelfTest</AssemblyName></PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../BloonsTD6.Builder.csproj" />
+    <PackageReference Include="Microsoft.CodeAnalysis.CSharp.Scripting" Version="4.14.0" />
+  </ItemGroup>
+</Project>

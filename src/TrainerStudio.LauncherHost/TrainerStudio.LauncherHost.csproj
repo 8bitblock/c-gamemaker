@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup><OutputType>Exe</OutputType><UseWPF>true</UseWPF><PlatformTarget>x64</PlatformTarget></PropertyGroup>
+  <ItemGroup>
+    <Compile Include="../Shared/HustleSessionLaunch.cs" Link="Services/HustleSessionLaunch.cs" />
+    <ProjectReference Include="../TrainerStudio.Memory/TrainerStudio.Memory.csproj" />
+    <Compile Include="../TrainerStudio.App/Services/SessionCoordinator.cs" Link="Services/SessionCoordinator.cs" />
+    <Compile Include="../TrainerStudio.App/Services/ProcessCatalog.cs" Link="Services/ProcessCatalog.cs" />
+    <Compile Include="../TrainerStudio.App/Services/ProfileStore.cs" Link="Services/ProfileStore.cs" />
+    <Compile Include="../TrainerStudio.App/Services/TrainerCompatibilityChecks.cs" Link="Services/TrainerCompatibilityChecks.cs" />
+    <Compile Include="../TrainerStudio.TrainerWorker/AttachedRuntimeInjection.cs" Link="Services/AttachedRuntimeInjection.cs" />
+  </ItemGroup>
+</Project>
