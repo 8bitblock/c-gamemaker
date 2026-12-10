@@ -1,7 +1,13 @@
 'use strict';
 (() => {
   const size = bytes => bytes < 1024 ? `${bytes} B` : bytes < 1048576 ? `${(bytes / 1024).toFixed(1)} KB` : `${(bytes / 1048576).toFixed(1)} MB`;
+  const formatElapsed = ms => {
+    const secs = Math.max(0, Math.floor((ms || 0) / 1000));
+    const mins = Math.floor(secs / 60);
+    return `${String(mins).padStart(2, '0')}:${String(secs % 60).padStart(2, '0')}`;
+  };
   const fileRevision = (ctx, projectId) => ctx.state.fileRevisions?.get(projectId) || 0;
+
   function queueFileWrite(ctx, projectId, run) {
     const queues = ctx.state.fileWriteQueues ||= new Map(), revisions = ctx.state.fileRevisions ||= new Map();
     const changed = () => revisions.set(projectId, fileRevision(ctx, projectId) + 1);
@@ -12,6 +18,124 @@
     void pending.then(complete, complete);
     return pending;
   }
+
+  /**
+   * Reusable real-time progress bar component for Gradle compile tasks and mod/EXE bundling.
+   */
+  function createRealtimeProgressBar(h, { id, label }) {
+    const titleEl = h('strong', { class: 'rt-progress-title' }, label);
+    const taskBadge = h('span', { class: 'rt-progress-task mono' }, 'Idle');
+    const percentEl = h('span', { class: 'rt-progress-pct mono' }, '0%');
+    const timeEl = h('span', { class: 'rt-progress-time muted mono' }, '00:00');
+    const fillEl = h('div', { class: 'rt-progress-fill' });
+    fillEl.style.width = '0%';
+    const trackEl = h('div', {
+      class: 'rt-progress-track',
+      role: 'progressbar',
+      'aria-label': label,
+      'aria-valuemin': '0',
+      'aria-valuemax': '100',
+      'aria-valuenow': '0'
+    }, fillEl);
+    const msgEl = h('div', { class: 'rt-progress-msg muted', role: 'status' }, 'Ready to compile and bundle.');
+    const stagesEl = h('div', { class: 'rt-progress-stages' });
+    const logEl = h('pre', { class: 'rt-progress-log mono' });
+    logEl.hidden = true;
+
+    const root = h('div', { class: 'rt-progress-card', 'data-testid': id },
+      h('div', { class: 'rt-progress-head' },
+        h('div', { class: 'rt-progress-head-left' }, titleEl, taskBadge),
+        h('div', { class: 'rt-progress-head-right' }, timeEl, percentEl)
+      ),
+      trackEl,
+      msgEl,
+      stagesEl,
+      logEl
+    );
+
+    const logLines = [];
+    let tickTimer = null;
+    let startedAt = 0;
+
+    function stopTicker() {
+      if (tickTimer !== null) {
+        clearInterval(tickTimer);
+        tickTimer = null;
+      }
+    }
+
+    function reset(stageLabels = []) {
+      stopTicker();
+      logLines.length = 0;
+      logEl.textContent = '';
+      logEl.hidden = true;
+      root.classList.remove('is-running', 'is-done', 'is-cancelled', 'is-error');
+      fillEl.style.width = '0%';
+      trackEl.setAttribute('aria-valuenow', '0');
+      percentEl.textContent = '0%';
+      taskBadge.textContent = 'Starting…';
+      timeEl.textContent = '00:00';
+      msgEl.textContent = 'Preparing build tasks…';
+      stagesEl.replaceChildren(...stageLabels.map((name, i) =>
+        h('span', { class: 'rt-stage-chip', 'data-stage-index': String(i + 1) }, name)
+      ));
+      startedAt = Date.now();
+      root.classList.add('is-running');
+      tickTimer = setInterval(() => {
+        timeEl.textContent = formatElapsed(Date.now() - startedAt);
+      }, 250);
+    }
+
+    function update(payload) {
+      if (!payload) return;
+      const pct = Math.max(0, Math.min(100, Math.round(Number(payload.percent) || 0)));
+      fillEl.style.width = `${pct}%`;
+      trackEl.setAttribute('aria-valuenow', String(pct));
+      percentEl.textContent = `${pct}%`;
+      taskBadge.textContent = payload.task || payload.phase || 'Running';
+      msgEl.textContent = payload.message || payload.phase || '';
+      if (typeof payload.elapsedMs === 'number') {
+        const etaSuffix = payload.etaMs > 0 && payload.status === 'running' ? ` · ETA ~${Math.max(1, Math.ceil(payload.etaMs / 1000))}s` : '';
+        timeEl.textContent = `${formatElapsed(payload.elapsedMs)}${etaSuffix}`;
+      }
+      if (payload.logLine) {
+        logLines.push(payload.logLine);
+        if (logLines.length > 14) logLines.shift();
+        logEl.hidden = false;
+        logEl.textContent = logLines.join('\n');
+        logEl.scrollTop = logEl.scrollHeight;
+      }
+      const stepIdx = Number(payload.stepIndex) || 0;
+      for (const chip of stagesEl.querySelectorAll('.rt-stage-chip')) {
+        const idx = Number(chip.dataset.stageIndex) || 0;
+        chip.classList.toggle('done', idx < stepIdx || (payload.status === 'completed' && idx <= stepIdx));
+        chip.classList.toggle('active', idx === stepIdx && payload.status === 'running');
+      }
+      if (payload.status === 'completed') {
+        stopTicker();
+        root.classList.remove('is-running', 'is-cancelled', 'is-error');
+        root.classList.add('is-done');
+        taskBadge.textContent = 'Completed';
+      } else if (payload.status === 'cancelled') {
+        stopTicker();
+        root.classList.remove('is-running', 'is-done', 'is-error');
+        root.classList.add('is-cancelled');
+        taskBadge.textContent = 'Cancelled';
+      } else if (payload.status === 'failed') {
+        stopTicker();
+        root.classList.remove('is-running', 'is-done', 'is-cancelled');
+        root.classList.add('is-error');
+        taskBadge.textContent = 'Failed';
+      }
+    }
+
+    function fail(message) {
+      update({ status: 'failed', message, task: 'Failed', logLine: `ERROR: ${message}` });
+    }
+
+    return { root, reset, update, fail, stopTicker };
+  }
+
   function fileRow(ctx, profile, file, changed, status) {
     const h = ctx.el;
     const check = h('input', { type: 'checkbox', checked: !!file.includeInNextBuild && !file.builderOnly, disabled: !!file.builderOnly });
@@ -36,6 +160,11 @@
     const uses = (profile.controls || []).filter(control => [control.script, control.disableScript].some(code => code && [file.relativePath, ...(file.referenceAliases || [])].some(alias => code.includes(alias) || code.includes(alias.replaceAll('\\', '/'))))).map(control => control.name);
     return h('tr', {}, h('td', {}, check), h('td', {}, h('b', {}, file.relativePath), h('div', { class: 'muted' }, file.builderOnly ? 'Builder only · source / symbols / documentation' : file.relativePath.split('.').pop().toUpperCase())), h('td', {}, size(file.size)), h('td', {}, uses.length ? uses.join(', ') : file.builderOnly ? 'Retained with build history' : 'Optional or indirect dependency'));
   }
+
+  // Track active real-time progress listeners for Gradle & Portable EXE
+  const activeGradleBars = new Set();
+  const activePortableBars = new Set();
+
   (window.makerTools ||= []).push({
     id: 'files', title: 'Project files', kicker: 'BUILD / PROJECT FILES',
     description: 'Keep files in Maker and choose which runtime files travel with the next trainer build.',
@@ -94,19 +223,140 @@
       return root;
     }
   }, {
-    id: 'portable', title: 'Build trainer EXE', kicker: 'BUILD / PORTABLE TRAINER',
-    description: 'Bundle selected saved games into one EXE. Keep source files and matching PDBs in Maker.',
+    id: 'portable', title: 'Build & mod bundler', kicker: 'BUILD / GRADLE, MOD BUNDLING & UPDATE-PROOF EXE',
+    description: 'Track long Gradle compile and mod bundling tasks in real time, and export update-proof portable trainers that auto-rebind when games patch.',
     render(ctx) {
       const h = ctx.el, projectId = ctx.project().id, root = h('section', { class: 'tool-panel' }), games = h('div');
       const status = h('pre', { class: 'tool-result', role: 'status' }); status.dataset.buildProgress = 'false';
       root.dataset.buildFiles = 'true';
+
+      // ==================== 1. GRADLE COMPILE & MOD BUNDLING CARD ====================
+      const modProjectSelect = h('select', { 'aria-label': 'Gradle or mod project' });
+      const modTaskSelect = h('select', { 'aria-label': 'Gradle compile or bundle task' });
+      const modMetaText = h('p', { class: 'muted' }, 'Loading workspace Gradle and mod projects…');
+      const gradleProgress = createRealtimeProgressBar(h, {
+        id: 'gradle-progress-bar',
+        label: 'Gradle compile & mod bundling'
+      });
+      let modProjects = [];
+      let gradleRunning = false;
+      let currentGradleJobId = null;
+
+      const gradleHandler = payload => {
+        if (!root.isConnected) { activeGradleBars.delete(gradleHandler); return; }
+        if (currentGradleJobId && payload.jobId && payload.jobId !== currentGradleJobId) return;
+        gradleProgress.update(payload);
+      };
+      activeGradleBars.add(gradleHandler);
+
+      const populateModTasks = () => {
+        const proj = modProjects.find(p => p.id === modProjectSelect.value) || modProjects[0];
+        if (!proj) return;
+        modTaskSelect.replaceChildren(...proj.tasks.map(t => h('option', { value: t.id }, t.label)));
+        modMetaText.textContent = `${proj.targetGame} · ${proj.buildFile} · v${proj.version}`;
+      };
+      modProjectSelect.onchange = populateModTasks;
+
+      const runGradleBtn = h('button', {
+        class: 'primary',
+        onclick: async () => {
+          if (gradleRunning) return;
+          const proj = modProjects.find(p => p.id === modProjectSelect.value) || modProjects[0];
+          if (!proj) return;
+          gradleRunning = true;
+          runGradleBtn.disabled = true;
+          cancelGradleBtn.disabled = false;
+          currentGradleJobId = crypto.randomUUID ? crypto.randomUUID() : String(Date.now());
+          const stageNames = proj.kind === 'lua-mod'
+            ? ['Metadata', 'Validate Lua', 'Bundle ZIP', 'Verify']
+            : modTaskSelect.value.includes('clean')
+              ? ['Clean', 'Configure', 'Compile', 'Client', 'Resources', 'Remap JAR', 'Bundle']
+              : ['Configure', 'Compile', 'Client', 'Resources', 'Remap JAR', 'Bundle'];
+          gradleProgress.reset(stageNames);
+          try {
+            const result = await ctx.call('maker.gradle.build', {
+              modProjectId: proj.id,
+              task: modTaskSelect.value,
+              jobId: currentGradleJobId
+            });
+            if (result?.cancelled) {
+              ctx.log(`Gradle task cancelled for ${proj.name}.`, 'info');
+            } else {
+              ctx.log(`Gradle bundle ready: ${result.artifactPath}`, 'ok');
+            }
+          } catch (error) {
+            gradleProgress.fail(error.message);
+          } finally {
+            gradleRunning = false;
+            runGradleBtn.disabled = false;
+            cancelGradleBtn.disabled = true;
+          }
+        }
+      }, 'Run Gradle build & bundle');
+
+      const cancelGradleBtn = h('button', {
+        disabled: true,
+        onclick: () => {
+          if (!gradleRunning) return;
+          cancelGradleBtn.disabled = true;
+          void ctx.call('maker.gradle.cancel', { jobId: currentGradleJobId }).catch(() => {});
+        }
+      }, 'Cancel task');
+
+      const gradleCard = h('div', { class: 'tool-card' },
+        h('h3', {}, 'Gradle compile & mod bundling'),
+        modMetaText,
+        h('div', { class: 'tool-grid' },
+          h('label', {}, 'Mod project', modProjectSelect),
+          h('label', {}, 'Gradle / bundle task', modTaskSelect)
+        ),
+        h('div', { class: 'tool-toolbar' }, runGradleBtn, cancelGradleBtn),
+        gradleProgress.root
+      );
+
+      void ctx.call('maker.gradle.projects', {}, { quiet: true }).then(res => {
+        modProjects = res?.projects || [];
+        modProjectSelect.replaceChildren(...modProjects.map(p => h('option', { value: p.id }, p.name)));
+        populateModTasks();
+      }).catch(error => { modMetaText.textContent = error.message; });
+
+      // ==================== 2. UPDATE-PROOF PORTABLE TRAINER EXE ====================
       const output = h('input', { readOnly: true, placeholder: 'Choose the output EXE' });
+      const autoRebindCheck = h('input', { type: 'checkbox', checked: true });
+      const policySelect = h('select', { 'aria-label': 'Game update helper policy' },
+        h('option', { value: 'auto-rebind' }, 'Auto-rebind on game update (Recommended — zero re-export)'),
+        h('option', { value: 'hybrid-cache' }, 'Hybrid cache + automatic live rebind'),
+        h('option', { value: 'strict-pinned' }, 'Strict pinned build hash (re-export after updates)')
+      );
+      const portableProgress = createRealtimeProgressBar(h, {
+        id: 'portable-progress-bar',
+        label: 'Portable Trainer EXE bundling'
+      });
+
       let settings, loading = true, picking = false, running = false, preparing = false, cancelled = false, dispatched = false, cancellationRequest;
+      let currentPortableJobId = null;
       const current = () => root.isConnected && !root.closest('[hidden]') && ctx.project()?.id === projectId;
       const selected = new Set();
+
+      const portableHandler = payload => {
+        if (!root.isConnected) { activePortableBars.delete(portableHandler); return; }
+        if (currentPortableJobId && payload.jobId && payload.jobId !== currentPortableJobId) return;
+        portableProgress.update(payload);
+        if (status.dataset.buildProgress === 'true') {
+          status.textContent = `${payload.percent ?? 0}% · ${payload.message || payload.phase}`;
+        }
+      };
+      activePortableBars.add(portableHandler);
+
       function request() {
-        return { ...settings, projectIds: [...selected], outputPath: output.value,
-          selectedFileIds: Object.fromEntries([...selected].map(id => [id, (ctx.state.library.profiles.find(profile => profile.id === id)?.files || []).filter(file => file.includeInNextBuild && !file.builderOnly).map(file => file.id)])) };
+        return {
+          ...settings,
+          projectIds: [...selected],
+          outputPath: output.value,
+          autoRebindOnGameUpdate: autoRebindCheck.checked,
+          helperPolicy: autoRebindCheck.checked ? (policySelect.value === 'strict-pinned' ? 'auto-rebind' : policySelect.value) : 'strict-pinned',
+          selectedFileIds: Object.fromEntries([...selected].map(id => [id, (ctx.state.library.profiles.find(profile => profile.id === id)?.files || []).filter(file => file.includeInNextBuild && !file.builderOnly).map(file => file.id)]))
+        };
       }
       function save() {
         if (!settings) return Promise.resolve();
@@ -115,11 +365,24 @@
         ctx.state.portableSettingsWrite = pending;
         return pending;
       }
+      autoRebindCheck.onchange = () => {
+        if (!autoRebindCheck.checked) policySelect.value = 'strict-pinned';
+        else if (policySelect.value === 'strict-pinned') policySelect.value = 'auto-rebind';
+        void save();
+      };
+      policySelect.onchange = () => {
+        autoRebindCheck.checked = policySelect.value !== 'strict-pinned';
+        void save();
+      };
+
       function updateButtons() {
-        root.querySelectorAll('input,button').forEach(node => { node.disabled = loading || picking || running || preparing || node.dataset.builderOnly === 'true' || node.dataset.fileWritePending === 'true'; });
+        root.querySelectorAll('[data-portable-ctrl] input, [data-portable-ctrl] button, [data-portable-ctrl] select').forEach(node => {
+          node.disabled = loading || picking || running || preparing || node.dataset.builderOnly === 'true' || node.dataset.fileWritePending === 'true';
+        });
         cancel.disabled = !running || cancelled;
       }
       function setRunning(value) { running = value; status.dataset.buildProgress = String(value); ctx.state.portableBuilding = value; ctx.state.busy = value; updateButtons(); }
+
       const browse = h('button', { onclick: async () => {
         if (!current() || picking || loading || preparing || running || ctx.state.busy) return;
         picking = true; updateButtons();
@@ -129,6 +392,7 @@
         } catch (error) { if (current()) status.textContent = error.message; }
         finally { picking = false; updateButtons(); }
       } }, 'Choose output');
+
       async function execute(create) {
         if (!current() || !settings || loading || picking || running || preparing || ctx.state.busy) return;
         preparing = true; updateButtons();
@@ -146,29 +410,58 @@
           dispatched = true;
           if (!create) {
             const errors = await ctx.call('maker.build.validate', buildRequest);
-            status.textContent = errors.length ? errors.join('\n') : 'Ready to build. Selected scripts compile and their required files are included.';
+            status.textContent = errors.length ? errors.join('\n') : 'Ready to build. Selected scripts compile, update-proof helper manifests are prepared, and required files are included.';
           } else {
-            const result = await ctx.call('maker.build.create', buildRequest);
-            status.textContent = `Built: ${result.exePath}\nBuild: ${result.buildId}\nSource and PDBs: ${result.symbolsDirectory}${result.diagnostics?.length ? '\n' + result.diagnostics.join('\n') : ''}\nDistribute the EXE. Its runtime cache is created automatically.`;
+            currentPortableJobId = crypto.randomUUID ? crypto.randomUUID() : String(Date.now());
+            portableProgress.reset(['Validate', 'Auto-Rebind Manifest', 'Bundle Helpers', 'Pack EXE', 'Verify']);
+            const result = await ctx.call('maker.build.create', { ...buildRequest, jobId: currentPortableJobId });
+            status.textContent = `Built: ${result.exePath}\nBuild: ${result.buildId}\nUpdate resilience: ${result.autoRebindOnGameUpdate ? `Active (${result.helperPolicy} — game updates auto-rebind without re-making helper or re-exporting)` : 'Strict pinned'}\nSource and PDBs: ${result.symbolsDirectory}${result.diagnostics?.length ? '\n' + result.diagnostics.join('\n') : ''}`;
             ctx.log(`Trainer EXE built: ${result.exePath}`, 'ok');
           }
-        } catch (error) { status.textContent = error.message; }
-        finally { status.dataset.buildProgress = 'false'; await cancellationRequest; setRunning(false); }
+        } catch (error) {
+          portableProgress.fail(error.message);
+          status.textContent = error.message;
+        } finally {
+          status.dataset.buildProgress = 'false';
+          await cancellationRequest;
+          setRunning(false);
+        }
       }
+
       const cancel = h('button', { disabled: true, onclick: () => {
         if (!running || cancelled) return;
         cancelled = true; updateButtons(); status.textContent = 'Cancelling build…';
-        if (dispatched) cancellationRequest = ctx.call('maker.build.cancel').catch(error => { status.textContent = error.message; });
+        if (dispatched) cancellationRequest = ctx.call('maker.build.cancel', { jobId: currentPortableJobId }).catch(error => { status.textContent = error.message; });
       } }, 'Cancel build');
-      root.append(h('div', { class: 'tool-card' }, h('h3', {}, 'Choose games and files'), h('p', { class: 'muted' }, 'Builds use saved controls. Archived games are excluded. Game installations stay on your computer; the trainer carries its own runtime and selected supporting files.'), games),
-        h('div', { class: 'tool-card' }, h('label', {}, 'Output executable', output), h('div', { class: 'tool-toolbar' }, browse, h('button', { onclick: () => execute(false) }, 'Validate build'), h('button', { class: 'primary', onclick: () => execute(true) }, 'Build EXE'), cancel)), status);
+
+      const portableGamesCard = h('div', { class: 'tool-card', 'data-portable-ctrl': 'true' },
+        h('h3', {}, 'Choose games and files for Portable EXE'),
+        h('p', { class: 'muted' }, 'Builds use saved controls. Archived games are excluded. Game installations stay on your computer; the exported trainer embeds symbolic helper anchors so future game updates auto-rebind without re-exporting.'),
+        games
+      );
+
+      const portableActionCard = h('div', { class: 'tool-card', 'data-portable-ctrl': 'true' },
+        h('h3', {}, 'Update-proof export & EXE bundling'),
+        h('div', { class: 'tool-grid' },
+          h('label', {}, 'Output executable', output),
+          h('label', {}, 'Game update compatibility', policySelect)
+        ),
+        h('label', { class: 'checkbox-label resilience-toggle' }, autoRebindCheck, 'Auto-rebind helper on game update (no helper rebuild or re-export required when game patches)'),
+        h('div', { class: 'tool-toolbar' }, browse, h('button', { onclick: () => execute(false) }, 'Validate build'), h('button', { class: 'primary', onclick: () => execute(true) }, 'Build update-proof EXE'), cancel),
+        portableProgress.root
+      );
+
+      root.append(gradleCard, portableActionCard, portableGamesCard, status);
       updateButtons(); status.textContent = 'Loading saved build selections…';
+
       void (async () => {
         await (ctx.state.portableSettingsWrite || Promise.resolve()).catch(() => {});
         if (!current()) return;
         settings = await ctx.call('maker.build.settings');
         if (!current()) return;
         output.value = settings.outputPath || '';
+        autoRebindCheck.checked = settings.autoRebindOnGameUpdate !== false;
+        policySelect.value = settings.helperPolicy || (autoRebindCheck.checked ? 'auto-rebind' : 'strict-pinned');
         const profiles = ctx.state.library.profiles.filter(profile => !profile.archived);
         for (const id of settings.projectIds || []) if (profiles.some(profile => profile.id === id)) selected.add(id);
         for (const profile of profiles) {
@@ -183,6 +476,12 @@
       })().catch(error => { status.textContent = error.message; });
       return root;
     },
-    onEvent(event) { if (event.name === 'maker.build.progress') for (const node of document.querySelectorAll('[data-build-progress="true"]')) node.textContent = event.data.message || event.data.phase; }
+    onEvent(event) {
+      if (event.name === 'maker.gradle.progress') {
+        for (const fn of [...activeGradleBars]) fn(event.data || {});
+      } else if (event.name === 'maker.build.progress') {
+        for (const fn of [...activePortableBars]) fn(event.data || {});
+      }
+    }
   });
 })();

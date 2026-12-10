@@ -37,6 +37,7 @@ function el(tag, props = {}, ...children) {
   for (const [key, value] of Object.entries(props)) {
     if (key === 'class') node.className = value;
     else if (key.startsWith('on')) node.addEventListener(key.slice(2), value);
+    else if (key.startsWith('data-') || key.startsWith('aria-') || key === 'role') node.setAttribute(key, String(value));
     else node[key] = value;
   }
   for (const child of children) if (child != null) node.append(child instanceof Node ? child : document.createTextNode(String(child)));
@@ -252,14 +253,22 @@ function renderStatus() {
 function renderControls() {
   const list = $('controls'); list.replaceChildren();
   const current = project();
-  for (const control of current?.controls || []) {
+  const filterText = ($('control-search')?.value || '').trim().toLowerCase();
+  const allControls = current?.controls || [];
+  const visibleControls = filterText
+    ? allControls.filter(c => `${c.name} ${c.hotkey || ''} ${c.kind}`.toLowerCase().includes(filterText))
+    : allControls;
+  for (const control of visibleControls) {
     const kind = control.kind === 'ScriptToggle' ? 'toggle' : control.kind === 'Script' ? 'script' : control.kind.toLowerCase();
     list.append(el('li', { class: control.id === state.controlId ? 'active' : '', onclick: () => selectControl(control.id) },
       el('span', {}, control.name), el('span', { class: 'meta' }, control.hotkey ? `${kind} · ${control.hotkey}` : kind)));
   }
+  if (filterText && visibleControls.length === 0) {
+    list.append(el('li', { class: 'muted' }, el('span', {}, 'No matching modules')));
+  }
   const helper = state.helpers.get(state.projectId);
-  $('new-control').textContent = '+ New';
-  $('new-control').title = helper ? 'New control starting from the helper example' : 'New script control';
+  $('new-control').textContent = '+ Blank';
+  $('new-control').title = helper ? 'New blank control starting from the helper example' : 'New blank script control';
 }
 function blankControl(script) {
   return { id: uuid(), name: 'New control', kind: 'Script', valueKind: 'Int32',
@@ -328,7 +337,13 @@ function renderEditorState() {
   $('legacy-control-kind').hidden = scriptKind;
   $('legacy-control-kind').textContent = { Button: 'Write button', Toggle: 'Freeze toggle', Slider: 'Value slider', Watch: 'Value watch' }[kind] || kind;
   $('script-input-tools').hidden = !scriptKind;
-  for (const id of ['insert-text-input', 'insert-number-input', 'insert-slider-input', 'insert-toggle-input', 'insert-choice-input']) $(id).disabled = state.busy || !scriptKind;
+  for (const id of [
+    'insert-text-input', 'insert-number-input', 'insert-slider-input', 'insert-toggle-input', 'insert-choice-input',
+    'insert-pos-keyword', 'insert-camera-keyword', 'insert-draw-esp', 'insert-draw-crosshair', 'insert-draw-text',
+    'insert-report-state', 'insert-log', 'format-script', 'toggle-drawing-preview'
+  ]) {
+    if ($(id)) $(id).disabled = state.busy || !scriptKind;
+  }
   for (const input of $('parameter-inputs').querySelectorAll('input,select')) input.disabled = state.busy;
   $('recipe-editor').hidden = scriptKind; $('editor').hidden = !scriptKind;
   $('tab-on').hidden = !scriptKind;
@@ -408,6 +423,7 @@ async function run({ offline = false } = {}) {
     const result = await call('maker.run', { projectId: state.projectId, code: activeCode(), timeoutSeconds: control.timeoutSeconds,
       parameters: control.parameters || [], inputs: readParameterInputs(), ...(offline ? { offline: true, operationId: offlineRequest.operationId } : {}) });
     if (offline && !result?.success) throw new Error(result?.message || 'Offline script did not start.');
+    if (result?.drawingFrame) renderDrawingPreview(result.drawingFrame);
   } catch (error) {
     if (offlineObservationRequest === offlineRequest) offlineObservationRequest = null;
     if (offlineRequest && observationRun?.operationId === offlineRequest.operationId) observationRun = null;
@@ -417,7 +433,7 @@ async function run({ offline = false } = {}) {
 }
 
 // ---------- one-click helper ----------
-async function createHelper() {
+async function createHelper(options = {}) {
   const projectId = state.projectId;
   if (!projectId || state.helperJob) return;
   const job = { projectId, operationId: uuid(), stage: 'preserving', step: 0, startedAt: Date.now(), message: 'Preserving your open edits…', cancelRequested: false, started: false };
@@ -433,7 +449,18 @@ async function createHelper() {
     }
     if (job.cancelRequested) { log('Helper preparation cancelled.', 'info'); return; }
     job.stage = 'starting'; job.message = 'Reading the game metadata…'; renderHelperProgress();
-    const result = await call('maker.helper', { projectId, operationId: job.operationId, protectedControlId: dirty ? controlId : null, readableNames: true });
+    const result = await call('maker.helper', {
+      projectId,
+      operationId: job.operationId,
+      protectedControlId: dirty ? controlId : null,
+      readableNames: options.readableNames !== false,
+      ...(options.runtimeOverride ? { runtimeOverride: options.runtimeOverride } : {}),
+      ...(typeof options.includeMethods === 'boolean' ? { includeMethods: options.includeMethods } : {}),
+      ...(typeof options.includeCollections === 'boolean' ? { includeCollections: options.includeCollections } : {}),
+      ...(typeof options.includeResources === 'boolean' ? { includeResources: options.includeResources } : {}),
+      ...(options.forceRebuild ? { forceRebuild: true } : {}),
+      ...(options.starterStyle ? { starterStyle: options.starterStyle } : {})
+    });
     if (state.helperJob !== job || result?.projectId !== projectId || result.operationId !== job.operationId) return;
     if (result.cancelled) { log('Helper preparation cancelled. Your open edits are unchanged.', 'info'); return; }
     if (!result.profile || !result.starter || !result.helper) throw new Error('The helper did not return a complete starter. Your editor is unchanged.');
@@ -453,12 +480,348 @@ async function createHelper() {
     renderProjects(); renderControls(); renderHelper();
     state.helperFocus = true;
     editor?.focus?.();
-    log(`Ready to code: ${result.helper.playerValues} player values, ${result.helper.rootValues} world values, ${result.helper.methodCount || 0} methods and ${result.helper.collectionCount || 0} collections${result.reused ? ' (reused for this game build)' : ''} in ${elapsedText(Date.now() - job.startedAt)}. Attach when you want to run.`, 'ok');
+    log(`Ready to code: ${result.helper.playerValues} player values, ${result.helper.rootValues} world values, ${result.helper.methodCount || 0} methods and ${result.helper.collectionCount || 0} collections${result.reused ? ' (reused for this game build)' : ' (rebuilt)'} in ${elapsedText(Date.now() - job.startedAt)}. Attach when you want to run.`, 'ok');
   } finally {
     if (state.helperJob === job) state.helperJob = null;
     renderHelperProgress();
     scheduleDraft();
   }
+}
+
+async function openHelperGeneratorDialog() {
+  const projectId = state.projectId;
+  if (!projectId) return;
+  const info = await call('maker.helper.source', { projectId }, { quiet: true });
+  if (state.projectId !== projectId) return;
+
+  const dialog = $('workspace-dialog'), content = $('workspace-dialog-content');
+  const root = el('section', { class: 'helper-generator-dialog' });
+
+  const runtimeSelect = el('select', { ariaLabel: 'Target helper runtime' },
+    ...[
+      ['Auto', `Auto-detect (${info.runtime || 'Native'})`],
+      ['ClrFramework', '.NET / CLR Framework'],
+      ['UnityMono', 'Unity Mono'],
+      ['UnityIl2Cpp', 'Unity IL2CPP'],
+      ['Barotrauma', 'Barotrauma (.NET Core)'],
+      ['HitmanGlacier', 'HITMAN Glacier'],
+      ['TheHunterApex', 'theHunter Apex'],
+      ['Native', 'Native / Godot / Project Resources']
+    ].map(([val, label]) => el('option', { value: val }, label))
+  );
+  runtimeSelect.value = 'Auto';
+
+  const starterSelect = el('select', { ariaLabel: 'Generated starter module style' },
+    el('option', { value: 'inspect' }, 'Inspect & report live stats'),
+    el('option', { value: 'slider' }, 'Boost value with Slider input'),
+    el('option', { value: 'toggle' }, 'Paired On / Off Toggle starter')
+  );
+
+  const includeMethods = el('input', { type: 'checkbox', checked: true });
+  const includeCollections = el('input', { type: 'checkbox', checked: true });
+  const includeResources = el('input', { type: 'checkbox', checked: true });
+  const forceRebuild = el('input', { type: 'checkbox', checked: true });
+
+  const statusNote = el('p', { class: 'muted', role: 'status' },
+    `Current helper: ${info.runtime} · ${info.memberCount} discovered members · #r "trainer-helper:${(info.artifactId || '').slice(0, 12)}…"`
+  );
+  const codePre = el('pre', { class: 'helper-source-preview mono', tabIndex: 0 }, info.generatedSource || '// No helper generated yet.');
+
+  const copyRefBtn = el('button', {
+    class: 'small',
+    type: 'button',
+    onclick: async () => {
+      await api.copyText(`#r "trainer-helper:${info.artifactId}"`);
+      toast('Helper #r reference copied.');
+    }
+  }, 'Copy #r reference');
+
+  const copySourceBtn = el('button', {
+    class: 'small',
+    type: 'button',
+    onclick: async () => {
+      await api.copyText(codePre.textContent || '');
+      toast('Generated C# helper API copied.');
+    }
+  }, 'Copy C# API');
+
+  const buildBtn = el('button', {
+    class: 'primary',
+    type: 'button',
+    onclick: async () => {
+      dialog.close();
+      await busy($('helper'), () => createHelper({
+        runtimeOverride: runtimeSelect.value,
+        starterStyle: starterSelect.value,
+        includeMethods: includeMethods.checked,
+        includeCollections: includeCollections.checked,
+        includeResources: includeResources.checked,
+        forceRebuild: forceRebuild.checked
+      }));
+    }
+  }, 'Generate & open starter');
+
+  const inspectBtn = el('button', {
+    type: 'button',
+    onclick: () => {
+      dialog.close();
+      void busy($('inspect-helper'), showHelperMembers);
+    }
+  }, 'Open Helper Inspector');
+
+  root.append(
+    el('h2', {}, 'Helper DLL generator'),
+    el('p', { class: 'muted' }, 'Customize runtime discovery, inspect the generated typed C# API surface, or rebuild the helper DLL with a tailored starter.'),
+    statusNote,
+    el('div', { class: 'tool-grid helper-gen-grid' },
+      el('label', {}, 'Runtime backend', runtimeSelect),
+      el('label', {}, 'Starter module template', starterSelect)
+    ),
+    el('div', { class: 'row helper-gen-toggles' },
+      el('label', { class: 'checkbox-label' }, includeMethods, 'Include methods'),
+      el('label', { class: 'checkbox-label' }, includeCollections, 'Include collections'),
+      el('label', { class: 'checkbox-label' }, includeResources, 'Include packaged resources'),
+      el('label', { class: 'checkbox-label' }, forceRebuild, 'Force fresh rebuild')
+    ),
+    el('div', { class: 'row helper-gen-bar' },
+      el('strong', {}, 'Generated C# API surface (HelperApi.cs)'),
+      el('div', { class: 'row' }, copyRefBtn, copySourceBtn)
+    ),
+    codePre,
+    el('div', { class: 'row end helper-gen-actions' }, inspectBtn, buildBtn)
+  );
+
+  content.replaceChildren(root);
+  dialog.showModal();
+}
+
+async function openModuleCreatorDialog() {
+  const projectId = state.projectId;
+  if (!projectId || state.busy) return;
+  if (!(await prepareLeave())) return;
+
+  const catalog = await call('maker.templates.list', { projectId }, { quiet: true });
+  if (state.projectId !== projectId) return;
+  const templates = catalog.templates || [];
+  const members = catalog.members || [];
+
+  const dialog = $('workspace-dialog'), content = $('workspace-dialog-content');
+  const root = el('section', { class: 'module-creator' });
+
+  let selectedTemplate = templates[0];
+  let activeCategory = 'All';
+  let previewTimer = null;
+  let lastDraft = null;
+
+  const nameInput = el('input', { type: 'text', maxLength: 128, placeholder: 'e.g. Boost max life' });
+  const kindSelect = el('select', { ariaLabel: 'Module kind' },
+    el('option', { value: 'Script' }, 'Run (one-shot action)'),
+    el('option', { value: 'ScriptToggle' }, 'Toggle (On + Off restore script)')
+  );
+  const hotkeyInput = el('input', { type: 'text', maxLength: 64, placeholder: 'Ctrl+Shift+F6' });
+  const memberSelect = el('select', { ariaLabel: 'Target helper member' });
+  const defaultInput = el('input', { type: 'text', value: '25' });
+  const minInput = el('input', { type: 'text', value: '1' });
+  const maxInput = el('input', { type: 'text', value: '500' });
+  const stepInput = el('input', { type: 'text', value: '5' });
+  const offValueInput = el('input', { type: 'text', value: '100' });
+  const choicesInput = el('input', { type: 'text', value: 'Normal, Boosted, Maximum', placeholder: 'Comma-separated choices' });
+  const styleSelect = el('select', { ariaLabel: 'Coding style' },
+    el('option', { value: 'concise' }, 'Concise keywords (slider, camera, pos, draw)'),
+    el('option', { value: 'standard' }, 'Standard verbose C# (Inputs.*)')
+  );
+  const updateProofCheck = el('input', { type: 'checkbox', checked: true });
+
+  const rangeGroup = el('div', { class: 'tool-grid module-range-grid' },
+    el('label', {}, 'Default', defaultInput),
+    el('label', {}, 'Min', minInput),
+    el('label', {}, 'Max', maxInput),
+    el('label', {}, 'Step', stepInput)
+  );
+  const offRow = el('label', {}, 'Off / restore value', offValueInput);
+  const choicesRow = el('label', {}, 'Dropdown choices (comma-separated)', choicesInput);
+  const memberRow = el('label', {}, 'Bind to discovered helper member', memberSelect);
+  const styleRow = el('div', { class: 'tool-grid module-style-grid' },
+    el('label', {}, 'Coding style', styleSelect),
+    el('label', { class: 'checkbox-label' }, updateProofCheck, 'Update-proof #r "trainer-helper:auto"')
+  );
+
+  const previewCode = el('pre', { class: 'module-preview-code mono', tabIndex: 0 }, '// Generating preview…');
+  const previewMeta = el('p', { class: 'muted', role: 'status' });
+  const categoryBar = el('div', { class: 'row module-categories' });
+  const templateList = el('div', { class: 'template-cards', role: 'listbox', ariaLabel: 'Module templates' });
+
+  function populateMembersForTemplate() {
+    memberSelect.replaceChildren();
+    const filtered = selectedTemplate.id === 'invoke-method'
+      ? members.filter(m => m.kind === 'Method')
+      : selectedTemplate.id === 'collection-search'
+        ? members.filter(m => m.kind === 'Collection' || m.kind === 'ProjectResource')
+        : members.filter(m => ['Field', 'Property', 'Object'].includes(m.kind));
+    const list = filtered.length > 0 ? filtered : members;
+    if (list.length === 0) {
+      memberSelect.append(el('option', { value: '' }, 'Default player value (me.Health)'));
+    } else {
+      for (const m of list) {
+        memberSelect.append(el('option', { value: m.accessPath }, `${m.member} — ${m.accessPath} (${m.kind})`));
+      }
+    }
+  }
+
+  function currentRequest() {
+    const chosenAccessPath = memberSelect.value;
+    const chosenObj = members.find(m => m.accessPath === chosenAccessPath);
+    return {
+      templateId: selectedTemplate.id,
+      name: nameInput.value.trim() || undefined,
+      kind: kindSelect.value,
+      hotkey: hotkeyInput.value.trim(),
+      targetAccessPath: chosenObj?.accessPath || chosenAccessPath || undefined,
+      targetMemberName: chosenObj?.member || undefined,
+      targetKind: chosenObj?.kind || undefined,
+      defaultValue: defaultInput.value.trim() || '25',
+      minimum: minInput.value.trim() || '1',
+      maximum: maxInput.value.trim() || '500',
+      step: stepInput.value.trim() || '5',
+      offValue: offValueInput.value.trim() || '100',
+      choices: choicesInput.value.split(',').map(s => s.trim()).filter(Boolean),
+      codingStyle: styleSelect.value,
+      updateProofReference: updateProofCheck.checked
+    };
+  }
+
+  async function refreshPreview() {
+    clearTimeout(previewTimer);
+    if (!dialog.open || state.projectId !== projectId) return;
+    try {
+      const res = await call('maker.templates.preview', { projectId, request: currentRequest() }, { quiet: true });
+      if (!dialog.open || state.projectId !== projectId) return;
+      lastDraft = res.control;
+      const offSection = res.control.disableScript ? `\n// --- Off / restore script ---\n${res.control.disableScript}` : '';
+      previewCode.textContent = res.control.script + offSection;
+      const paramCount = res.control.parameters?.length || 0;
+      const refLabel = updateProofCheck.checked ? 'Update-proof auto-rebind' : `Pinned ${(catalog.artifactId || '').slice(0, 10)}…`;
+      previewMeta.textContent = `${res.control.kind === 'ScriptToggle' ? 'Toggle (On + Off)' : 'Run script'} · ${paramCount} interactive input${paramCount === 1 ? '' : 's'} · ${refLabel}`;
+    } catch (err) {
+      previewMeta.textContent = err.message;
+    }
+  }
+
+  function schedulePreview() {
+    clearTimeout(previewTimer);
+    previewTimer = setTimeout(() => { void refreshPreview(); }, 80);
+  }
+
+  function selectTemplate(tpl) {
+    selectedTemplate = tpl;
+    kindSelect.value = tpl.kind;
+    if (!nameInput.dataset.touched) {
+      nameInput.value = '';
+      nameInput.placeholder = tpl.defaultName;
+    }
+    memberRow.hidden = !tpl.supportsTargetMember;
+    rangeGroup.hidden = !tpl.supportsNumericRange;
+    offRow.hidden = kindSelect.value !== 'ScriptToggle';
+    choicesRow.hidden = tpl.id !== 'mode-preset-choice';
+    populateMembersForTemplate();
+    renderTemplateCards();
+    void refreshPreview();
+  }
+
+  function renderCategoryBar() {
+    categoryBar.replaceChildren();
+    for (const cat of ['All', 'Drawing', 'Inspect', 'Modify', 'Toggle', 'Utility']) {
+      categoryBar.append(el('button', {
+        type: 'button',
+        class: `small${activeCategory === cat ? ' primary' : ''}`,
+        onclick: () => { activeCategory = cat; renderCategoryBar(); renderTemplateCards(); }
+      }, cat));
+    }
+  }
+
+  function renderTemplateCards() {
+    templateList.replaceChildren();
+    const visible = activeCategory === 'All' ? templates : templates.filter(t => t.category === activeCategory);
+    for (const tpl of visible) {
+      const isSelected = tpl.id === selectedTemplate?.id;
+      const card = el('button', {
+        type: 'button',
+        role: 'option',
+        class: `template-card${isSelected ? ' selected' : ''}`,
+        ariaSelected: String(isSelected),
+        onclick: () => selectTemplate(tpl)
+      },
+        el('div', { class: 'template-card-head' },
+          el('strong', {}, tpl.name),
+          el('span', { class: 'muted' }, tpl.kind === 'ScriptToggle' ? 'Toggle' : 'Run')
+        ),
+        el('span', { class: 'muted' }, tpl.summary)
+      );
+      templateList.append(card);
+    }
+  }
+
+  nameInput.oninput = () => { nameInput.dataset.touched = nameInput.value.trim() ? '1' : ''; schedulePreview(); };
+  kindSelect.onchange = () => { offRow.hidden = kindSelect.value !== 'ScriptToggle'; schedulePreview(); };
+  for (const field of [hotkeyInput, memberSelect, defaultInput, minInput, maxInput, stepInput, offValueInput, choicesInput, styleSelect, updateProofCheck]) {
+    field.oninput = field.onchange = schedulePreview;
+  }
+
+  const createDraftBtn = el('button', {
+    type: 'button',
+    onclick: async () => {
+      const res = await call('maker.templates.create', { projectId, request: currentRequest(), saveImmediately: false });
+      dialog.close();
+      openDraft(structuredClone(res.control), null);
+      log(`Created draft module "${res.control.name}" from template "${selectedTemplate.name}".`, 'ok');
+    }
+  }, 'Open as draft');
+
+  const createSaveBtn = el('button', {
+    type: 'button',
+    class: 'primary',
+    onclick: async () => {
+      const res = await call('maker.templates.create', { projectId, request: currentRequest(), saveImmediately: true });
+      if (res.profile) replaceProject(res.profile);
+      dialog.close();
+      openDraft(structuredClone(res.control), res.control);
+      renderProjects();
+      renderControls();
+      state.toolViews.delete(`${projectId}:project`);
+      await updateHotkeys();
+      log(`Created and saved module "${res.control.name}".`, 'ok');
+      toast(`Module "${res.control.name}" saved.`);
+    }
+  }, 'Create & Save module');
+
+  const configPane = el('div', { class: 'module-creator-config' },
+    el('div', { class: 'tool-grid' },
+      el('label', {}, 'Module name', nameInput),
+      el('label', {}, 'Control kind', kindSelect),
+      el('label', {}, 'Hotkey (optional)', hotkeyInput)
+    ),
+    styleRow,
+    memberRow,
+    rangeGroup,
+    offRow,
+    choicesRow,
+    el('div', { class: 'module-preview-head' }, el('strong', {}, 'Generated script preview'), previewMeta),
+    previewCode,
+    el('div', { class: 'row end module-creator-actions' }, createDraftBtn, createSaveBtn)
+  );
+
+  root.append(
+    el('h2', {}, 'Create module from template'),
+    el('p', { class: 'muted' }, 'Pick a game-aware template, bind it to a discovered helper member, preview the generated C#, and save directly to your trainer.'),
+    categoryBar,
+    el('div', { class: 'module-creator-body' }, templateList, configPane)
+  );
+
+  content.replaceChildren(root);
+  renderCategoryBar();
+  selectTemplate(templates[0]);
+  dialog.showModal();
+  nameInput.focus();
 }
 async function restoreHelper(projectId) {
   const generation = (helperLoads.get(projectId) || 0) + 1; helperLoads.set(projectId, generation);
@@ -528,6 +891,7 @@ function renderHelper() {
     ...(attachedClrFields ? [el('p', { class: 'muted' }, 'Numeric and Boolean scalar fields on supported CLR static-root paths, including game.Player, use the attached process directly. ', bridgeFields, bridgeSetup)] : []),
     el('ul', {}, ...notes.map(note => el('li', {}, note))),
     el('div', { class: 'row' },
+      el('button', { class: 'small', disabled: state.busy, onclick: event => void busy(event.currentTarget, openHelperGeneratorDialog) }, 'View C# API / Rebuild'),
       generalNative && helper.projectEngine ? el('button', { class: 'small', disabled: state.busy, onclick: event => void busy(event.currentTarget, showHelperMembers) },
         helper.projectEngine === 'Godot' ? 'Browse scenes and scripts' : helper.projectEngine === 'GameMaker' ? 'Browse objects and rooms' : 'Browse project resources') : null,
       helper.bindingId && !generalNative ? el('button', { class: 'small', title: attachedUnity ? (helper.runtime === 'UnityMono' ? 'No setup needed. The Trainer Studio Mono runtime loads into the running game automatically on first use; no BepInEx or other loader is used.' : 'No setup needed. The native IL2CPP runtime loads into the running game automatically on first use.') : attachRuntime ? 'Review automatic runtime loading after attachment. No startup setup is needed for the verified Terraria build.' : attachedClrFields ? 'Set up game-thread access to methods, collections, objects and supported value types.' : 'Review optional game runtime components.', onclick: event => void busy(event.currentTarget, showHelperRuntimeSetup) }, attachRuntime || attachedUnity ? 'Runtime details' : attachedClrFields ? 'Game-thread runtime setup' : 'Set up game access') : null,
@@ -623,6 +987,43 @@ async function showHelperMembers() {
       ...(item.available && !item.helperSignature && !item.accessPath && !item.receiverType ? [el('p', { class: 'muted' }, 'This saved index records the game metadata only.')] : []),
       ...(item.available && item.alternatePaths?.length ? [el('p', { class: 'muted' }, 'Other access paths'), el('pre', { tabIndex: 0 }, item.alternatePaths.join('\n'))] : []),
       ...(item.available && item.helperSignature ? [el('p', { class: 'muted' }, resource ? 'Packaged location' : 'Game metadata'), el('pre', { tabIndex: 0 }, item.signature)] : []),
+      el('div', { class: 'row helper-member-actions' },
+        ...(item.available ? [
+          el('button', {
+            class: 'small primary',
+            type: 'button',
+            onclick: () => {
+              const expr = valueExpression || item.accessPath || item.helperName || item.member;
+              insertTextAtCursor(expr);
+              dialog.close();
+              toast(`Inserted "${expr}" into script.`);
+            }
+          }, 'Insert into script'),
+          el('button', {
+            class: 'small',
+            type: 'button',
+            onclick: async () => {
+              const action = item.kind === 'Method' ? 'call' : ['Field', 'Property'].includes(item.kind) ? 'add' : 'inspect';
+              const res = await call('maker.helper.createModule', { projectId, member: item, action, saveImmediately: false });
+              dialog.close();
+              openDraft(structuredClone(res.control), null);
+              log(`Created module draft "${res.control.name}" from helper member ${item.member}.`, 'ok');
+            }
+          }, item.kind === 'Method' ? 'Create call module' : item.kind === 'Collection' || resource ? 'Create search module' : 'Create boost module'),
+          ...(['Field', 'Property'].includes(item.kind) ? [
+            el('button', {
+              class: 'small',
+              type: 'button',
+              onclick: async () => {
+                const res = await call('maker.helper.createModule', { projectId, member: item, action: 'toggle', saveImmediately: false });
+                dialog.close();
+                openDraft(structuredClone(res.control), null);
+                log(`Created toggle module draft "${res.control.name}" from helper member ${item.member}.`, 'ok');
+              }
+            }, 'Create toggle module')
+          ] : [])
+        ] : [])
+      ),
       el('div', { class: 'row helper-copy-actions' },
         ...(valueExpression ? [copy(`C# ${valueLabel} expression`, valueExpression, `Copy C# ${valueLabel}`, `C# ${valueLabel} expression copied. Paste it below the game declaration in your helper starter.`)] : []),
         ...(item.available && item.accessPath ? [copy('Access path', item.accessPath)] : []),
@@ -755,6 +1156,9 @@ function onEvent(event) {
   const data = event.data || {};
   switch (event.name) {
     case 'script.drawingStatus': drawingSettings.receive(data); break;
+    case 'script.drawingFrame':
+      if (!data.projectId || data.projectId === state.projectId) renderDrawingPreview(data.frame);
+      break;
     case 'maker.helper.progress': {
       const job = state.helperJob;
       if (!job || data.projectId !== job.projectId || data.operationId !== job.operationId) break;
@@ -845,6 +1249,43 @@ function renderObservations() {
   }));
 }
 
+function renderDrawingPreview(frame) {
+  const card = $('drawing-preview-card');
+  const canvas = $('internal-drawing-canvas');
+  const meta = $('drawing-preview-meta');
+  if (!card || !canvas) return;
+  card.hidden = false;
+  const normalized = frame || { width: 640, height: 360, lifetimeMilliseconds: 2000, commands: [] };
+  const cmdCount = Array.isArray(normalized.commands) ? normalized.commands.length : 0;
+  const rendererName = normalized.renderer || 'DirectX 11';
+  const cam = normalized.camera;
+  const pos = normalized.playerPos;
+  const camSummary = cam ? ` · FOV ${Math.round(cam.fovDeg)}°` : '';
+  const posSummary = pos ? ` · pos (${Number(pos.x).toFixed(1)}, ${Number(pos.y).toFixed(1)}, ${Number(pos.z).toFixed(1)})` : '';
+  if (meta) {
+    meta.textContent = `${rendererName} · ${cmdCount} draw command${cmdCount === 1 ? '' : 's'}${camSummary}${posSummary}`;
+  }
+  if (window.TrainerDrawingEngine?.renderPreviewViewport) {
+    window.TrainerDrawingEngine.renderPreviewViewport(canvas, normalized);
+  }
+  requestAnimationFrame(() => editor?.layout?.());
+}
+
+async function refreshDrawingPreview() {
+  if (!state.projectId || !models) return;
+  try {
+    const res = await call('maker.drawing.preview', {
+      projectId: state.projectId,
+      code: activeCode(),
+      parameters: state.draft?.parameters || [],
+      inputs: readParameterInputs()
+    }, { quiet: true });
+    renderDrawingPreview(res?.drawingFrame || { width: 640, height: 360, lifetimeMilliseconds: 2000, commands: [] });
+  } catch (error) {
+    log(error.message || 'Could not refresh drawing preview.', 'error');
+  }
+}
+
 // ---------- new project dialog ----------
 let projectDialogVersion = 0, projectDialogWorking = false;
 function openProjectDialog() {
@@ -909,12 +1350,17 @@ function wire() {
     call('maker.launch', { projectId: state.projectId }).then(result => log(result.message, 'info')));
   $('attach').onclick = () => busy($('attach'), attach);
   $('detach').onclick = () => busy($('detach'), async () => { const epoch = backendEpoch; statusRevision++; const status = await call('maker.detach'); if (epoch !== backendEpoch) return; statusRevision++; setSessionStatus(status); await updateHotkeys(); log('Detached.', 'info'); });
-  $('helper').onclick = () => busy($('helper'), createHelper);
+  $('helper').onclick = () => busy($('helper'), () => createHelper());
+  $('configure-helper').onclick = () => busy($('configure-helper'), openHelperGeneratorDialog);
   $('inspect-helper').onclick = () => busy($('inspect-helper'), showHelperMembers);
   $('network-methods').onclick = () => activateTool('network');
   $('id-lookup').onclick = () => activateTool('ids');
   $('helper-cancel').onclick = () => void cancelHelper();
   $('saved-drafts').onclick = () => busy($('saved-drafts'), showSavedDrafts);
+  $('new-from-template').onclick = () => void openModuleCreatorDialog();
+  $('empty-new-module').onclick = () => void openModuleCreatorDialog();
+  $('empty-configure-helper').onclick = () => busy($('empty-configure-helper'), openHelperGeneratorDialog);
+  $('control-search').oninput = renderControls;
   $('new-control').onclick = newControl;
   $('duplicate-control').onclick = () => { if (state.draft && confirmDiscard()) { const copy = structuredClone(collectDraft()); copy.id = uuid(); copy.name += ' (copy)'; copy.hotkey = ''; openDraft(copy, null); } };
   for (const [id, direction] of [['control-up', -1], ['control-down', 1]]) $(id).onclick = () => busy($(id), async () => { if (!state.saved) return; replaceProject(await call('maker.control.move', { projectId: state.projectId, controlId: state.saved.id, direction })); renderControls(); });
@@ -936,6 +1382,35 @@ function wire() {
   $('insert-slider-input').onclick = () => insertScriptInput('slider');
   $('insert-toggle-input').onclick = () => insertScriptInput('toggle');
   $('insert-choice-input').onclick = () => insertScriptInput('choice');
+  $('insert-pos-keyword').onclick = () => insertTextAtCursor('pos.forward(12f); // Shorthand: pos.x, pos.y, pos.z, pos.set(x, y, z), pos.add(dx, dy, dz)\n');
+  $('insert-camera-keyword').onclick = () => insertTextAtCursor('camera.fov = 95;\ncamera.freeCam(true); // Shorthand: camera.pos, camera.yaw, camera.pitch, camera.worldToScreen(pos)\n');
+  $('insert-draw-esp').onclick = () => insertTextAtCursor('draw.clear();\ndraw.esp(world.nearest("enemy"), "#EF4444", showHealth: true, showTracer: true);\n');
+  $('insert-draw-crosshair').onclick = () => insertTextAtCursor('draw.crosshair(10, "#22C55E", 4);\n');
+  $('insert-draw-text').onclick = () => insertTextAtCursor('draw.text(14, 14, $"POS ({pos.x:F1}, {pos.y:F1}, {pos.z:F1}) · FOV {camera.fov:F0}°", "#F8FAFC", 12);\n');
+  $('insert-report-state').onclick = () => insertTextAtCursor('ReportState("custom.status", "Status", "Ready", "Local player");\n');
+  $('insert-log').onclick = () => insertTextAtCursor('Log("Action completed.");\n');
+  $('format-script').onclick = () => busy($('format-script'), async () => {
+    const model = activeModel();
+    const res = await call('maker.script.format', { code: model.getValue() }, { quiet: true });
+    if (typeof res?.code === 'string') {
+      model.setValue(res.code);
+      toast('Script formatted cleanly.');
+    }
+  });
+  $('toggle-drawing-preview').onclick = () => {
+    const card = $('drawing-preview-card');
+    if (card.hidden) {
+      card.hidden = false;
+      requestAnimationFrame(() => editor?.layout?.());
+      void refreshDrawingPreview();
+    } else {
+      card.hidden = true;
+      requestAnimationFrame(() => editor?.layout?.());
+    }
+  };
+  $('refresh-drawing-preview').onclick = () => void refreshDrawingPreview();
+  $('clear-drawing-preview').onclick = () => renderDrawingPreview({ width: 640, height: 360, lifetimeMilliseconds: 2000, commands: [] });
+  $('close-drawing-preview').onclick = () => { $('drawing-preview-card').hidden = true; requestAnimationFrame(() => editor?.layout?.()); };
   for (const node of $('recipe-editor').querySelectorAll('input,select')) node.addEventListener('input', renderEditorState);
   window.addEventListener('keydown', event => {
     if (event.defaultPrevented || event.repeat || state.libraryVisible || state.activeTool !== 'studio' || document.querySelector('dialog[open]')) return;
@@ -1082,6 +1557,30 @@ function insertScriptInput(kind) {
   if (editor.executeEdits) editor.executeEdits('script-input', [{ range: { startLineNumber: position.lineNumber, startColumn: position.column, endLineNumber: position.lineNumber, endColumn: position.column }, text, forceMoveMarkers: true }]);
   else model.setValue(before + text + source.slice(offset));
   editor.pushUndoStop?.(); editor.setPosition?.(position); editor.revealLineInCenter?.(position.lineNumber); editor.focus?.();
+  scheduleInputPreview();
+}
+function insertTextAtCursor(snippet) {
+  if (state.busy) return;
+  if (!state.draft || !SCRIPT_KINDS.has(editorKind())) {
+    const helper = state.helpers.get(state.projectId);
+    const base = helper?.artifactId ? `#r "trainer-helper:${helper.artifactId}"\nCancellation.ThrowIfCancellationRequested();\n` : 'Cancellation.ThrowIfCancellationRequested();\n';
+    openDraft(blankControl(base + snippet), null);
+    return;
+  }
+  const model = state.tab === 'on' ? models.on : models.off;
+  const pos = editor.getPosition?.() || { lineNumber: model.getLineCount(), column: model.getLineMaxColumn(model.getLineCount()) };
+  editor.pushUndoStop?.();
+  if (editor.executeEdits) {
+    editor.executeEdits('maker-snippet', [{
+      range: { startLineNumber: pos.lineNumber, startColumn: pos.column, endLineNumber: pos.lineNumber, endColumn: pos.column },
+      text: snippet,
+      forceMoveMarkers: true
+    }]);
+  } else {
+    model.setValue(model.getValue() + snippet);
+  }
+  editor.pushUndoStop?.();
+  editor.focus?.();
   scheduleInputPreview();
 }
 function scheduleInputPreview() {

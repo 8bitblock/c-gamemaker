@@ -1,0 +1,5 @@
+{
+  "name": "Trainer Studio",
+  "description": "Game library and C# trainer authoring workspace featuring Trainer Launcher, Trainer Maker with Monaco Editor, ElectUI themes, and the 190-module interactive catalog.",
+  "requestFramePermissions": []
+}

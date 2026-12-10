@@ -47,11 +47,12 @@
     <p id="hustle-session-note" class="muted" role="status" hidden></p>
     <div id="helper-progress" class="helper-progress" role="status" hidden><div class="helper-progress-body"><div class="helper-progress-head"><b id="helper-progress-step"></b><span id="helper-progress-time" class="muted" aria-hidden="true"></span></div><span id="helper-progress-text"></span><div id="helper-progress-steps" class="helper-progress-steps" aria-hidden="true"></div><span id="helper-progress-hint" class="muted" hidden>Large games can take a minute or more to compile. You can keep this window open; the game can stay closed.</span></div><button id="helper-cancel" class="small">Cancel</button></div>
 
-    <div class="workspace-heading"><div><span id="tool-kicker" class="eyebrow">WORKSPACE</span><h2 id="tool-title">Trainer workshop</h2><p id="tool-description">Create, edit, and test your project's controls.</p></div><div class="actions"><div id="workshop-actions" class="actions" hidden><button id="helper" title="Automatically prepare the game API and open a checked C# starter. The game can be closed.">Create helper DLL</button><button id="inspect-helper" disabled title="Search generated helper fields, methods and collections">Helper inspector</button></div><button id="network-methods" hidden title="Inspect network method names and evidence in this game's files">Network methods</button><button id="id-lookup" hidden title="Look up names for numeric game IDs and enum values">ID lookup</button></div></div>
+    <div class="workspace-heading"><div><span id="tool-kicker" class="eyebrow">WORKSPACE</span><h2 id="tool-title">Trainer workshop</h2><p id="tool-description">Create, edit, and test your project's controls.</p></div><div class="actions"><div id="workshop-actions" class="actions" hidden><button id="helper" title="Automatically prepare the game API and open a checked C# starter. The game can be closed.">Create helper DLL</button><button id="configure-helper" title="Configure helper runtime options, inspect generated C# API surface, or force rebuild">Helper generator</button><button id="inspect-helper" disabled title="Search generated helper fields, methods and collections">Helper inspector</button></div><button id="network-methods" hidden title="Inspect network method names and evidence in this game's files">Network methods</button><button id="id-lookup" hidden title="Look up names for numeric game IDs and enum values">ID lookup</button></div></div>
     <div id="tool-host" hidden></div>
     <section class="body" id="studio-body">
       <div class="controls-pane">
-        <div class="pane-head"><span>Saved controls</span><button id="new-control" class="small">+ New</button></div>
+        <div class="pane-head"><span>Saved controls</span><div class="pane-head-actions"><button id="new-from-template" class="small primary" title="Create a new module from a game-aware template">+ Module</button><button id="new-control" class="small" title="Create a blank script control">+ Blank</button></div></div>
+        <div class="control-search-wrap"><input id="control-search" type="search" placeholder="Filter modules…" aria-label="Filter saved controls"></div>
         <ul id="controls" class="list" aria-label="Controls"></ul>
         <div class="control-order"><button id="duplicate-control" class="small">Duplicate</button><button id="control-up" class="small" aria-label="Move control up">↑</button><button id="control-down" class="small" aria-label="Move control down">↓</button></div>
         <button id="saved-drafts" class="small ghost">Saved drafts</button>
@@ -61,11 +62,15 @@
         <div id="editor-empty" class="empty">
           <h2>Create a control</h2>
           <ol>
-            <li>Use <b>Create helper DLL</b> above for a checked C# starter, or <b>+ New</b> for a control you write yourself.</li>
-            <li>Start coding with autocomplete. The game can stay closed while you edit.</li>
-            <li>Use <b>Run offline</b> to try catalog searches, inputs and C# logic without attaching.</li>
-            <li>When you are ready to test, start the game, <b>Attach</b>, and press <b>Run</b>.</li>
+            <li>Use <b>+ Module</b> to build a module from a template bound to your game's helper API, or <b>+ Blank</b> to write from scratch.</li>
+            <li>Use <b>Helper generator</b> or <b>Create helper DLL</b> above to inspect and customize the generated C# game API.</li>
+            <li>Use <b>Run offline</b> to test inputs, catalog searches, and C# logic without attaching.</li>
+            <li>When ready to test live, start the game, <b>Attach</b>, and press <b>Run</b>.</li>
           </ol>
+          <div class="row empty-quick-actions">
+            <button id="empty-new-module" type="button" class="primary">+ Create module from template</button>
+            <button id="empty-configure-helper" type="button">Configure helper DLL</button>
+          </div>
         </div>
         <div id="editor-ui" hidden>
           <div class="control-fields">
@@ -104,13 +109,22 @@
             </div>
           </div>
           <div id="script-input-tools" class="script-input-tools">
-            <span>Add to script</span>
-            <button id="insert-text-input" class="small">+ Text input</button>
-            <button id="insert-number-input" class="small">+ Number input</button>
+            <span>Inputs</span>
+            <button id="insert-text-input" class="small">+ Text</button>
+            <button id="insert-number-input" class="small">+ Number</button>
             <button id="insert-slider-input" class="small">+ Slider</button>
-            <button id="insert-toggle-input" class="small">+ Checkbox</button>
-            <button id="insert-choice-input" class="small">+ Dropdown</button>
-            <span class="muted">Edit the inserted line, then use its variable in your logic.</span>
+            <button id="insert-toggle-input" class="small">+ Toggle</button>
+            <button id="insert-choice-input" class="small">+ Choice</button>
+            <span class="tools-sep">Keywords &amp; Draw</span>
+            <button id="insert-pos-keyword" class="small" title="Insert pos shorthand for reading/teleporting player coordinates">+ pos</button>
+            <button id="insert-camera-keyword" class="small" title="Insert camera shorthand for FOV, FreeCam, and worldToScreen">+ camera</button>
+            <button id="insert-draw-esp" class="small" title="Insert one-line 3D-projected internal ESP + health bar + tracer">+ draw.esp</button>
+            <button id="insert-draw-crosshair" class="small" title="Insert center-screen tactical crosshair">+ crosshair</button>
+            <button id="insert-draw-text" class="small" title="Insert contrast-backed internal HUD text using pos &amp; camera">+ draw.text</button>
+            <button id="insert-report-state" class="small">+ ReportState</button>
+            <button id="insert-log" class="small">+ Log</button>
+            <button id="format-script" class="small" title="Cleanly format script indentation and spacing">Format</button>
+            <button id="toggle-drawing-preview" class="small" title="Open or refresh the live internal drawing preview viewport">Drawing preview</button>
           </div>
           <div id="readonly-note" class="note" hidden></div>
           <div id="recipe-editor" class="recipe-editor" hidden>
@@ -134,7 +148,25 @@
           </div>
           <div id="script-input-error" class="note error" role="status" hidden></div>
           <div id="parameter-inputs" class="parameter-inputs"></div>
-          <div id="editor" class="editor"></div>
+          <div class="editor-workspace-split">
+            <div id="editor" class="editor"></div>
+            <div id="drawing-preview-card" class="drawing-preview-card" hidden>
+              <div class="drawing-preview-head">
+                <div class="drawing-preview-title">
+                  <strong>Internal drawing viewport</strong>
+                  <span id="drawing-preview-meta" class="muted mono">DirectX 11 · 0 commands</span>
+                </div>
+                <div class="drawing-preview-actions">
+                  <button id="refresh-drawing-preview" type="button" class="small primary">Render preview</button>
+                  <button id="clear-drawing-preview" type="button" class="small">Clear</button>
+                  <button id="close-drawing-preview" type="button" class="small ghost">Hide</button>
+                </div>
+              </div>
+              <div class="drawing-preview-stage">
+                <canvas id="internal-drawing-canvas" data-testid="internal-drawing-canvas" width="640" height="360"></canvas>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
 
@@ -178,6 +210,8 @@
   <script src="tools-authoring.js"></script>
   <script src="tools-project.js"></script>
   <script src="tools-portable.js"></script>
+  <script src="../drawing/frame.js"></script>
+  <script src="../drawing/renderer.js"></script>
   <script src="../shared/drawing-settings.js"></script>
   <script src="../shared/hustle-session.js"></script>
   <script src="maker.js"></script>

@@ -2,7 +2,7 @@
 (() => {
   (window.makerTools ||= []).push({
     id: 'project', title: 'Project overview', kicker: 'PROJECT / THE WORKBENCH',
-    description: 'Set up your game, test saved controls, and publish a version you can play.',
+    description: 'Set up your game, test saved controls, and publish or export an update-proof trainer.',
     render(ctx) {
       const h = ctx.el, profile = structuredClone(ctx.project()), projectId = profile.id;
       const root = h('div', { class: 'tool-panel' }), status = h('pre', { class: 'tool-result', role: 'status' });
@@ -38,22 +38,94 @@
         if (!confirm('Archive this project? Restore it from Projects → Show archived.')) return;
         await rpc('maker.project.archive'); await ctx.refreshLibrary();
       }, 'danger')));
+
+      // Update-proof export & auto-rebind controls
+      const autoRebindToggle = h('input', { type: 'checkbox', checked: true });
+      const resiliencePolicy = h('select', { 'aria-label': 'Export helper update policy' },
+        h('option', { value: 'auto-rebind' }, 'Auto-rebind helper on game update (Recommended)'),
+        h('option', { value: 'hybrid-cache' }, 'Hybrid cache + live symbol rebind'),
+        h('option', { value: 'strict-pinned' }, 'Strict pinned build hash')
+      );
+      const resilienceSummary = h('p', { class: 'muted mono', 'data-testid': 'resilience-summary' }, 'Loading update-proof export manifest…');
+      const rebindReportBox = h('div', { class: 'resilience-report', 'data-testid': 'rebind-report' });
+
+      const renderResilience = data => {
+        if (!data?.manifest || !current()) return;
+        const m = data.manifest;
+        autoRebindToggle.checked = m.autoRebindOnGameUpdate !== false;
+        resiliencePolicy.value = m.helperPolicy || 'auto-rebind';
+        resilienceSummary.textContent = m.autoRebindOnGameUpdate
+          ? `Update-proof active · #r "${m.helperReference}" · ${m.anchors.length} symbolic anchors · Auto-rebounds: ${m.autoReboundCount}`
+          : `Strict pinned mode · #r "${m.helperReference}" · Game updates will require rebuilding the helper.`;
+        if (data.lastReport) {
+          const r = data.lastReport;
+          rebindReportBox.replaceChildren(
+            h('div', { class: `resilience-banner ${r.reexportRequired ? 'warn' : 'ok'}` },
+              h('strong', {}, r.reexportRequired ? 'Re-export required (Strict mode): ' : 'Zero-re-export auto-rebind verified — '),
+              h('span', {}, r.summary)
+            )
+          );
+        } else {
+          rebindReportBox.replaceChildren();
+        }
+      };
+
+      const syncResilience = async changes => {
+        const res = await rpc('maker.export.resilience', changes);
+        renderResilience(res);
+        return res;
+      };
+      autoRebindToggle.onchange = () => {
+        const enabled = autoRebindToggle.checked;
+        if (!enabled) resiliencePolicy.value = 'strict-pinned';
+        else if (resiliencePolicy.value === 'strict-pinned') resiliencePolicy.value = 'auto-rebind';
+        void syncResilience({ autoRebindOnGameUpdate: enabled, helperPolicy: resiliencePolicy.value });
+      };
+      resiliencePolicy.onchange = () => {
+        autoRebindToggle.checked = resiliencePolicy.value !== 'strict-pinned';
+        void syncResilience({ autoRebindOnGameUpdate: autoRebindToggle.checked, helperPolicy: resiliencePolicy.value });
+      };
+      void syncResilience({}).catch(() => {});
+
       const readiness = h('div');
-      const publication = h('section', { class: 'tool-card' }, h('h3', {}, 'Review & publish'), h('p', { class: 'muted' }, 'The launcher receives a snapshot of your saved controls. Review changes and validate recipes before sharing.'),
+      const publication = h('section', { class: 'tool-card' }, h('h3', {}, 'Review, update-proof export & publish'),
+        h('p', { class: 'muted' }, 'Exported packages and portable trainers embed symbolic helper anchors (#r "trainer-helper:auto") so when the game updates, helpers rebind automatically without re-making the helper or re-exporting.'),
+        h('div', { class: 'resilience-box' },
+          h('div', { class: 'tool-grid' },
+            h('label', { class: 'checkbox-label' }, autoRebindToggle, 'Keep exported trainer working across game updates (auto-rebind helper)'),
+            h('label', {}, 'Helper binding policy', resiliencePolicy)
+          ),
+          resilienceSummary,
+          rebindReportBox
+        ),
         h('div', { class: 'tool-toolbar' }, action('Readiness report', async () => {
           const report = await rpc('maker.project.readiness');
           readiness.replaceChildren(h('p', {}, report.buildStatus), h('p', { class: 'muted' }, report.changes), ...(report.blocker ? [h('p', { class: 'error' }, report.blocker)] : []),
             h('table', { class: 'tool-table' }, h('thead', {}, h('tr', {}, ...['Control', 'Changes', 'Readiness'].map(text => h('th', {}, text)))),
               h('tbody', {}, ...report.controls.map(row => h('tr', {}, h('td', {}, row.name), h('td', {}, row.change), h('td', {}, row.readiness))))));
         }), action('Validate recipes', async () => rpc('maker.control.validate', { controlId: '00000000-0000-0000-0000-000000000000' })),
+        action('Simulate game update & test rebind', async () => {
+          const res = await rpc('maker.export.simulateGameUpdate');
+          renderResilience({ manifest: res.manifest, lastReport: res.report });
+          return res.report.summary;
+        }),
         action('Accept current build', async () => { if (!confirm('Accept the executable currently on disk as the tested build for this project?')) return; await rpc('maker.acceptBuild'); await ctx.refreshLibrary(); return 'Current build accepted.'; }),
         action('Publish to Launcher', button => ctx.publishProject(button), 'primary'),
-        action('Export package', async () => {
+        action('Export update-proof package', async () => {
           if (!current() || !(await ctx.prepareLeave()) || !current()) return;
-          const path = await ctx.api.saveFile({ title: 'Export trainer package', defaultPath: profile.displayName + '.zip', extensions: ['zip'] });
-          if (path && current()) return (await rpc('maker.project.export', { path })).message;
+          const path = await ctx.api.saveFile({ title: 'Export update-proof trainer package', defaultPath: profile.displayName + '.zip', extensions: ['zip'] });
+          if (path && current()) {
+            const exported = await rpc('maker.project.export', {
+              path,
+              autoRebindOnGameUpdate: autoRebindToggle.checked,
+              helperPolicy: resiliencePolicy.value
+            });
+            if (exported.manifest) renderResilience({ manifest: exported.manifest, lastReport: null });
+            return exported.message;
+          }
         }),
         action('Unpublish', async () => { if (confirm('Remove the published snapshot from Launcher? The saved project remains.')) return (await rpc('maker.project.unpublish')).message; })), readiness);
+
       const testing = h('details', { class: 'tool-card' }, h('summary', {}, 'Test saved controls'), h('p', { class: 'muted' }, 'Attach this project first. Actions use the saved version; use Trainer workshop for unfinished edits.'));
       for (const control of profile.controls) {
         const inputs = {}, inputForm = h('div', { class: 'tool-toolbar' });
