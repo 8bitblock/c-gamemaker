@@ -9,3 +9,5 @@ artifacts/
 *.suo
 TestResults/
 **/node_modules/
+.trainer-studio-data/
+

@@ -23,6 +23,7 @@
   <aside class="sidebar">
     <div class="section-label">Workspace</div>
     <button id="library-nav" class="navigation active">Projects</button>
+    <button id="open-command-palette" type="button" class="navigation quick-jump-btn" title="Jump to any game, module, tool, or action (Ctrl+K)"><span>Quick jump</span><kbd>Ctrl K</kbd></button>
     <div class="sidebar-project"><span id="sidebar-profile">Choose a project to get started.</span></div>
     <nav id="tool-nav" aria-label="Maker tools" hidden></nav>
     <div class="sidebar-footer">
@@ -125,6 +126,7 @@
             <button id="insert-log" class="small">+ Log</button>
             <button id="format-script" class="small" title="Cleanly format script indentation and spacing">Format</button>
             <button id="toggle-drawing-preview" class="small" title="Open or refresh the live internal drawing preview viewport">Drawing preview</button>
+            <button id="open-dsl-guide" class="small" title="Quick reference and copyable snippets for pos, camera, draw, and shorthand inputs">? Keywords</button>
           </div>
           <div id="readonly-note" class="note" hidden></div>
           <div id="recipe-editor" class="recipe-editor" hidden>
@@ -164,6 +166,18 @@
               </div>
               <div class="drawing-preview-stage">
                 <canvas id="internal-drawing-canvas" data-testid="internal-drawing-canvas" width="640" height="360"></canvas>
+              </div>
+              <div class="drawing-preview-controls" aria-label="Interactive camera and position preview controls">
+                <label class="draw-ctrl">
+                  <span>Yaw <output id="draw-cam-yaw-val" class="mono">0°</output></span>
+                  <input id="draw-cam-yaw" type="range" min="-45" max="45" step="1" value="0" aria-label="Preview camera yaw">
+                </label>
+                <label class="draw-ctrl">
+                  <span>Pitch <output id="draw-cam-pitch-val" class="mono">-4°</output></span>
+                  <input id="draw-cam-pitch" type="range" min="-25" max="25" step="1" value="-4" aria-label="Preview camera pitch">
+                </label>
+                <button id="draw-pos-step" type="button" class="small" title="Step pos.forward(4) in the preview">Step +4m</button>
+                <button id="draw-pos-reset" type="button" class="small ghost" title="Reset preview camera and player position">Reset</button>
               </div>
             </div>
           </div>

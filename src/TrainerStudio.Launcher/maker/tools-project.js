@@ -121,6 +121,20 @@
               helperPolicy: resiliencePolicy.value
             });
             if (exported.manifest) renderResilience({ manifest: exported.manifest, lastReport: null });
+            if (exported.downloadUrl) {
+              const dlLink = h('a', {
+                class: 'artifact-download-link',
+                href: exported.downloadUrl,
+                download: exported.downloadFileName || 'trainer-package.json',
+                'data-testid': 'export-download-link'
+              }, `⬇ Download ${exported.downloadFileName || 'update-proof package'}`);
+              rebindReportBox.append(
+                h('div', { class: 'resilience-banner ok' },
+                  h('strong', {}, 'Export package ready — '),
+                  dlLink
+                )
+              );
+            }
             return exported.message;
           }
         }),

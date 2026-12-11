@@ -283,6 +283,16 @@
               ctx.log(`Gradle task cancelled for ${proj.name}.`, 'info');
             } else {
               ctx.log(`Gradle bundle ready: ${result.artifactPath}`, 'ok');
+              if (result?.downloadUrl) {
+                gradleDownloadSlot.replaceChildren(
+                  h('a', {
+                    class: 'artifact-download-link',
+                    href: result.downloadUrl,
+                    download: result.downloadFileName || 'gradle-build-manifest.json',
+                    'data-testid': 'gradle-download-link'
+                  }, `⬇ Download ${result.downloadFileName || 'build manifest'}`)
+                );
+              }
             }
           } catch (error) {
             gradleProgress.fail(error.message);
@@ -293,6 +303,8 @@
           }
         }
       }, 'Run Gradle build & bundle');
+
+      const gradleDownloadSlot = h('div', { class: 'rt-download-slot' });
 
       const cancelGradleBtn = h('button', {
         disabled: true,
@@ -311,7 +323,8 @@
           h('label', {}, 'Gradle / bundle task', modTaskSelect)
         ),
         h('div', { class: 'tool-toolbar' }, runGradleBtn, cancelGradleBtn),
-        gradleProgress.root
+        gradleProgress.root,
+        gradleDownloadSlot
       );
 
       void ctx.call('maker.gradle.projects', {}, { quiet: true }).then(res => {

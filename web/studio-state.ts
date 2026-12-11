@@ -49,6 +49,14 @@ import {
   estimateRemainingMs,
   type BuildProgressPayload
 } from './build-pipeline.ts';
+import {
+  buildUpdateProofExportDocument,
+  loadPersistedWorkspace,
+  mergePersistedWithSeedProfiles,
+  sanitizeDownloadFilename,
+  savePersistedWorkspace,
+  type DownloadableArtifact
+} from './workspace-persistence.ts';
 
 export type StudioChannel = 'launcher' | 'maker';
 
@@ -208,27 +216,91 @@ export class StudioWorkspaceState {
   private exportManifests = new Map<string, ResilientExportManifest>();
   private lastRebindReports = new Map<string, GameUpdateRebindReport>();
   private activeBuildCancels = new Map<string, { cancelled: boolean }>();
+  private downloadableArtifacts = new Map<string, DownloadableArtifact>();
+  private persistPath: string | null = null;
 
   private subscribers = new Set<(event: StudioBridgeEvent) => void>();
 
-  constructor(initialProfiles?: StudioProjectProfile[]) {
-    this.profiles = initialProfiles ? structuredClone(initialProfiles) : loadSeedCatalogProfiles();
+  constructor(initialProfiles?: StudioProjectProfile[], options?: { persistPath?: string | null }) {
+    this.persistPath = options?.persistPath || null;
+    const seedProfiles = initialProfiles ? structuredClone(initialProfiles) : loadSeedCatalogProfiles();
+    const persisted = this.persistPath ? loadPersistedWorkspace(this.persistPath) : null;
+
+    this.profiles = persisted
+      ? mergePersistedWithSeedProfiles(seedProfiles, persisted.profiles)
+      : seedProfiles;
+
     for (const profile of this.profiles) {
       this.gameSimStates.set(profile.id, createInitialGameSimulationState());
+      const savedManifest = persisted?.exportManifests?.[profile.id];
       this.exportManifests.set(
         profile.id,
-        createResilientExportManifest(profile, { policy: 'auto-rebind', autoRebindOnGameUpdate: true })
+        savedManifest || createResilientExportManifest(profile, { policy: 'auto-rebind', autoRebindOnGameUpdate: true })
       );
     }
-    this.portableBuildSettings = {
-      outputPath: 'C:\\TrainerStudio\\Builds\\My Trainers.exe',
-      projectIds: this.profiles.slice(0, 2).map(p => p.id),
-      selectedFileIds: Object.fromEntries(
-        this.profiles.map(p => [p.id, p.files.filter(f => f.includeInNextBuild && !f.builderOnly).map(f => f.id)])
-      ),
-      autoRebindOnGameUpdate: true,
-      helperPolicy: 'auto-rebind'
+
+    if (persisted?.overlayPreferences) {
+      this.overlayPreferences = { ...this.overlayPreferences, ...persisted.overlayPreferences };
+    }
+    if (persisted?.overlayShortcuts) {
+      for (const [k, v] of Object.entries(persisted.overlayShortcuts)) {
+        this.overlayShortcuts.set(k, v);
+      }
+    }
+
+    this.portableBuildSettings = persisted?.portableBuildSettings
+      ? { ...persisted.portableBuildSettings }
+      : {
+          outputPath: 'C:\\TrainerStudio\\Builds\\My Trainers.exe',
+          projectIds: this.profiles.slice(0, 2).map(p => p.id),
+          selectedFileIds: Object.fromEntries(
+            this.profiles.map(p => [p.id, p.files.filter(f => f.includeInNextBuild && !f.builderOnly).map(f => f.id)])
+          ),
+          autoRebindOnGameUpdate: true,
+          helperPolicy: 'auto-rebind'
+        };
+  }
+
+  public getArtifact(id: string): DownloadableArtifact | null {
+    return this.downloadableArtifacts.get(id) || null;
+  }
+
+  private registerArtifact(fileName: string, content: string, contentType = 'application/json; charset=utf-8'): DownloadableArtifact {
+    const id = randomUuid();
+    const cleanName = sanitizeDownloadFilename(fileName);
+    const artifact: DownloadableArtifact = {
+      id,
+      fileName: cleanName,
+      contentType,
+      content,
+      sizeBytes: Buffer.byteLength(content, 'utf8'),
+      createdAt: new Date().toISOString()
     };
+    this.downloadableArtifacts.set(id, artifact);
+    if (this.downloadableArtifacts.size > 40) {
+      const oldest = this.downloadableArtifacts.keys().next().value;
+      if (oldest) this.downloadableArtifacts.delete(oldest);
+    }
+    return artifact;
+  }
+
+  private persistIfEnabled(): void {
+    if (!this.persistPath) return;
+    try {
+      // Omit bulky base64 icons on disk (re-hydrated from seed catalog on load) to keep saves fast & tiny
+      const compactProfiles = this.profiles.map(p => ({ ...p, iconDataUrl: '' }));
+      savePersistedWorkspace(this.persistPath, {
+        schemaVersion: 1,
+        savedAt: new Date().toISOString(),
+        profiles: compactProfiles,
+        exportManifests: Object.fromEntries(this.exportManifests.entries()),
+        overlayPreferences: { ...this.overlayPreferences },
+        overlayShortcuts: Object.fromEntries(this.overlayShortcuts.entries()),
+        portableBuildSettings: { ...this.portableBuildSettings }
+      });
+    } catch {
+      // Non-fatal if container storage is read-only
+    }
   }
 
   public subscribe(listener: (event: StudioBridgeEvent) => void): () => void {
@@ -400,6 +472,13 @@ export class StudioWorkspaceState {
           buildMatches: profile.acceptedBuildSha256 === profile.currentBuildSha256 || autoRebound,
           autoRebound,
           rebindSummary,
+          resilience: manifest ? {
+            autoRebindOnGameUpdate: manifest.autoRebindOnGameUpdate,
+            helperPolicy: manifest.helperPolicy,
+            helperReference: manifest.helperReference,
+            anchorCount: manifest.anchors.length,
+            autoReboundCount: manifest.autoReboundCount
+          } : null,
           canAttachAfterUpdate: true,
           canLocateGame: false,
           usesHustleSession: profile.usesHustleSession,
@@ -649,7 +728,16 @@ export class StudioWorkspaceState {
             }, events);
           }
 
-          return { success: true, runId };
+          if (simResult.drawingFrame) {
+            this.emit('launcher', 'launcher.drawingFrame', {
+              trainerId: profile.id,
+              controlId: control.id,
+              controlName: control.name,
+              frame: simResult.drawingFrame
+            }, events);
+          }
+
+          return { success: true, runId, drawingFrame: simResult.drawingFrame || null };
         }
 
         // Legacy recipe control (Toggle, Watch, Slider, Button)
@@ -765,6 +853,7 @@ export class StudioWorkspaceState {
           customHotkey: c.customHotkey
         }));
         this.emit('launcher', 'launcher.keybindings', { trainerId: id, controls }, events);
+        this.persistIfEnabled();
         return { trainerId: id, controls };
       }
 
@@ -799,6 +888,7 @@ export class StudioWorkspaceState {
         this.overlayPreferences.revision += 1;
         const snapshot = { ...this.overlayPreferences };
         this.emit('launcher', 'launcher.overlayPreferences', snapshot, events);
+        this.persistIfEnabled();
         return snapshot;
       }
 
@@ -879,9 +969,36 @@ export class StudioWorkspaceState {
 
   // ==================== MAKER RPC ====================
 
+  private static readonly PERSISTENT_MAKER_METHODS = new Set([
+    'maker.createProject',
+    'maker.project.save',
+    'maker.project.duplicate',
+    'maker.project.archive',
+    'maker.project.restore',
+    'maker.project.import',
+    'maker.project.restoreBackup',
+    'maker.acceptBuild',
+    'maker.publish',
+    'maker.project.unpublish',
+    'maker.project.export',
+    'maker.export.resilience',
+    'maker.export.simulateGameUpdate',
+    'maker.saveControl',
+    'maker.deleteControl',
+    'maker.control.move',
+    'maker.helper',
+    'maker.helper.createModule',
+    'maker.templates.create',
+    'maker.authoring.helper.build',
+    'maker.build.saveSettings'
+  ]);
+
   public invokeMaker(method: string, parameters: Record<string, unknown> = {}): { result: unknown; events: StudioBridgeEvent[] } {
     const events: StudioBridgeEvent[] = [];
     const result = this.handleMakerCore(method, parameters || {}, events);
+    if (StudioWorkspaceState.PERSISTENT_MAKER_METHODS.has(method)) {
+      this.persistIfEnabled();
+    }
     return { result, events };
   }
 
@@ -896,9 +1013,13 @@ export class StudioWorkspaceState {
     }
     if (method === 'maker.build.create') {
       const result = await this.runPortableBuildStream(parameters || {}, events);
+      this.persistIfEnabled();
       return { result, events };
     }
     const result = this.handleMakerCore(method, parameters || {}, events);
+    if (StudioWorkspaceState.PERSISTENT_MAKER_METHODS.has(method)) {
+      this.persistIfEnabled();
+    }
     return { result, events };
   }
 
@@ -979,6 +1100,18 @@ export class StudioWorkspaceState {
         }
       }
 
+      const bundleReport = JSON.stringify({
+        modProjectId: modProject.id,
+        modName: modProject.name,
+        version: modProject.version,
+        task,
+        status: 'completed',
+        artifactPath,
+        completedAt: new Date().toISOString(),
+        logs
+      }, null, 2);
+      const dl = this.registerArtifact(`${modProject.id}-${task}-build-manifest.json`, bundleReport);
+
       return {
         jobId,
         modProjectId: modProject.id,
@@ -988,6 +1121,8 @@ export class StudioWorkspaceState {
         percent: 100,
         elapsedMs: Date.now() - startedAt,
         artifactPath,
+        downloadUrl: `/api/artifacts/${dl.id}`,
+        downloadFileName: dl.fileName,
         logs
       };
     } finally {
@@ -1085,12 +1220,25 @@ export class StudioWorkspaceState {
       }
 
       const totalAnchors = manifests.reduce((sum, m) => sum + m.anchors.length, 0);
+      const portableManifest = JSON.stringify({
+        format: 'trainer-studio-portable-exe-manifest',
+        buildId,
+        exePath,
+        autoRebindOnGameUpdate: autoRebind,
+        helperPolicy: policy,
+        generatedAt: new Date().toISOString(),
+        manifests
+      }, null, 2);
+      const dl = this.registerArtifact(`${path.win32.basename(exePath, '.exe')}-update-proof-manifest.json`, portableManifest);
+
       return {
         exePath,
         buildId,
         symbolsDirectory: `${path.win32.dirname(exePath)}\\Symbols\\${buildId}`,
         autoRebindOnGameUpdate: autoRebind,
         helperPolicy: policy,
+        downloadUrl: `/api/artifacts/${dl.id}`,
+        downloadFileName: dl.fileName,
         resilientManifests: manifests.map(m => ({
           projectId: m.projectId,
           displayName: m.displayName,
@@ -1337,9 +1485,15 @@ export class StudioWorkspaceState {
         if (idx >= 0) profile.files[idx] = manifestEntry;
         else profile.files.push(manifestEntry);
 
+        const bundleDoc = buildUpdateProofExportDocument(profile, manifest);
+        const dl = this.registerArtifact(bundleDoc.fileName, bundleDoc.content);
+
         return {
           path: exportPath,
           manifest,
+          downloadUrl: `/api/artifacts/${dl.id}`,
+          downloadFileName: dl.fileName,
+          downloadSizeBytes: dl.sizeBytes,
           message: autoRebind
             ? `Exported update-proof package "${profile.displayName}" (${profile.controls.length} controls, ${manifest.anchors.length} auto-rebind symbols) to ${exportPath}. Future game updates will rebind automatically without re-making the helper or re-exporting.`
             : `Exported "${profile.displayName}" (${profile.controls.length} controls, ${profile.files.length} files) to ${exportPath}.`
@@ -1397,6 +1551,40 @@ export class StudioWorkspaceState {
         const code = String(params.code ?? '');
         const scriptParams = Array.isArray(params.parameters) ? (params.parameters as StudioControl['parameters']) : [];
         const inputs = (params.inputs && typeof params.inputs === 'object' ? params.inputs : {}) as Record<string, string>;
+        const simState = this.getGameState(profile.id);
+        const camOverride = params.cameraOverride && typeof params.cameraOverride === 'object'
+          ? (params.cameraOverride as { yawDeg?: number; pitchDeg?: number; fovDeg?: number })
+          : null;
+        const posNudge = params.posNudge && typeof params.posNudge === 'object'
+          ? (params.posNudge as { dx?: number; dy?: number; dz?: number; forward?: number; reset?: boolean })
+          : null;
+
+        if (posNudge?.reset) {
+          simState.playerPos = { x: 124.5, y: 64.0, z: -38.2 };
+          simState.camera = { pos: { x: 124.5, y: 65.8, z: -46.7 }, yawDeg: 0, pitchDeg: -4, fovDeg: 75, freeCam: false };
+        }
+        if (camOverride) {
+          if (typeof camOverride.yawDeg === 'number' && Number.isFinite(camOverride.yawDeg)) {
+            simState.camera.yawDeg = Math.max(-180, Math.min(180, camOverride.yawDeg));
+          }
+          if (typeof camOverride.pitchDeg === 'number' && Number.isFinite(camOverride.pitchDeg)) {
+            simState.camera.pitchDeg = Math.max(-60, Math.min(60, camOverride.pitchDeg));
+          }
+          if (typeof camOverride.fovDeg === 'number' && Number.isFinite(camOverride.fovDeg)) {
+            simState.camera.fovDeg = Math.max(30, Math.min(130, camOverride.fovDeg));
+          }
+        }
+        if (posNudge && !posNudge.reset) {
+          if (typeof posNudge.forward === 'number' && Number.isFinite(posNudge.forward)) {
+            const yawRad = (simState.camera.yawDeg * Math.PI) / 180;
+            simState.playerPos.x = Number((simState.playerPos.x + Math.sin(yawRad) * posNudge.forward).toFixed(2));
+            simState.playerPos.z = Number((simState.playerPos.z + Math.cos(yawRad) * posNudge.forward).toFixed(2));
+          }
+          if (typeof posNudge.dx === 'number') simState.playerPos.x = Number((simState.playerPos.x + posNudge.dx).toFixed(2));
+          if (typeof posNudge.dy === 'number') simState.playerPos.y = Number((simState.playerPos.y + posNudge.dy).toFixed(2));
+          if (typeof posNudge.dz === 'number') simState.playerPos.z = Number((simState.playerPos.z + posNudge.dz).toFixed(2));
+        }
+
         const sim = simulateCSharpScriptExecution({
           gameKey: profile.gameKey,
           projectName: profile.displayName,
@@ -1404,13 +1592,18 @@ export class StudioWorkspaceState {
           code,
           parameters: scriptParams,
           inputs,
-          gameState: this.getGameState(profile.id),
+          gameState: simState,
           offline: true
         });
         if (sim.drawingFrame) {
           this.emit('maker', 'script.drawingFrame', { projectId, frame: sim.drawingFrame }, events);
         }
-        return { drawingFrame: sim.drawingFrame || null, logs: sim.logs };
+        return {
+          drawingFrame: sim.drawingFrame || null,
+          logs: sim.logs,
+          camera: { ...simState.camera, pos: { ...simState.camera.pos } },
+          pos: { ...simState.playerPos }
+        };
       }
 
       case 'maker.gradle.projects': {
@@ -2575,7 +2768,7 @@ export class StudioWorkspaceState {
 }
 
 // Populate file IDs on seed profiles so Maker Project Files & Portable Builder work out of the box
-export function createSeededWorkspaceState(): StudioWorkspaceState {
+export function createSeededWorkspaceState(options?: { persistPath?: string | null }): StudioWorkspaceState {
   const profiles = loadSeedCatalogProfiles();
   for (const profile of profiles) {
     profile.files = profile.files.map(file => ({
@@ -2586,5 +2779,5 @@ export function createSeededWorkspaceState(): StudioWorkspaceState {
       builderOnly: file.builderOnly ?? file.relativePath.endsWith('members.json')
     }));
   }
-  return new StudioWorkspaceState(profiles);
+  return new StudioWorkspaceState(profiles, options);
 }

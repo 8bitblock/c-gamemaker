@@ -1,5 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
 import { deterministicUuid, loadSeedCatalogProfiles } from './catalog-loader.ts';
 import {
   compileCSharpScript,
@@ -458,7 +461,7 @@ test('StudioWorkspaceState synchronizes Launcher execution and Maker publish lif
 
 test('Express HTTP routes serve Launcher, Maker (with trailing-slash redirect), and Module Guide cleanly', async () => {
   const { createStudioApp } = await import('../server.ts');
-  const { app } = createStudioApp();
+  const { app } = createStudioApp({ persistPath: null });
   const server = await new Promise<import('node:http').Server>(resolve => {
     const s = app.listen(0, '127.0.0.1', () => resolve(s));
   });
@@ -634,4 +637,156 @@ test('Real-time Gradle compile and mod/EXE bundling pipeline discovers workspace
   assert.ok(exeProgress.length >= 5);
   assert.equal((exeProgress[exeProgress.length - 1].data as { percent: number }).percent, 100);
   assert.equal((exeOut.result as { autoRebindOnGameUpdate: boolean }).autoRebindOnGameUpdate, true);
+});
+
+test('Workspace state persists user controls, overlay preferences, and export manifests to disk across reloads', () => {
+  const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'trainer-studio-persist-'));
+  const persistFile = path.join(tmpDir, 'workspace-state.json');
+  try {
+    const terrariaId = deterministicUuid('trainer-studio:project:terraria');
+    const first = createSeededWorkspaceState({ persistPath: persistFile });
+    first.invokeMaker('maker.templates.create', {
+      projectId: terrariaId,
+      saveImmediately: true,
+      request: {
+        templateId: 'esp-overlay-draw',
+        name: 'Persisted ESP HUD'
+      }
+    });
+    first.invokeMaker('maker.publish', { projectId: terrariaId });
+    first.invokeMaker('maker.project.export', { projectId: terrariaId, path: '/tmp/terraria-persist.trainerproj.zip' });
+    first.invokeLauncher('setOverlayPreferences', { appearance: 'solid', lockToGame: true });
+
+    assert.equal(fs.existsSync(persistFile), true, 'Expected workspace-state.json to be written atomically');
+
+    // Rehydrate a brand-new workspace instance from the saved file
+    const second = createSeededWorkspaceState({ persistPath: persistFile });
+    const lib = second.invokeMaker('maker.library').result as {
+      profiles: Array<{ id: string; controls: Array<{ name: string }> }>;
+    };
+    const terraria = lib.profiles.find(p => p.id === terrariaId)!;
+    assert.ok(terraria.controls.some(c => c.name === 'Persisted ESP HUD'), 'Saved control should survive reload');
+    assert.ok(
+      second.getProjectIcon(terrariaId)?.startsWith('data:image/png;base64,'),
+      'Seed PNG icons should remain intact after rehydration'
+    );
+
+    const prefs = second.invokeLauncher('overlayPreferences').result as { appearance: string; lockToGame: boolean };
+    assert.equal(prefs.appearance, 'solid');
+    assert.equal(prefs.lockToGame, true);
+
+    const openDetail = second.invokeLauncher('open', { id: terrariaId }).result as {
+      controls: Array<{ name: string }>;
+      resilience: { autoRebindOnGameUpdate: boolean; anchorCount: number };
+    };
+    assert.ok(openDetail.controls.some(c => c.name === 'Persisted ESP HUD'));
+    assert.equal(openDetail.resilience.autoRebindOnGameUpdate, true);
+    assert.ok(openDetail.resilience.anchorCount >= 4);
+  } finally {
+    fs.rmSync(tmpDir, { recursive: true, force: true });
+  }
+});
+
+test('Real downloadable artifacts at GET /api/artifacts/:id serve update-proof export packages and Gradle bundles', async () => {
+  const { createStudioApp } = await import('../server.ts');
+  const { app, workspace } = createStudioApp({ persistPath: null });
+  const terrariaId = deterministicUuid('trainer-studio:project:terraria');
+  const server = await new Promise<import('node:http').Server>(resolve => {
+    const s = app.listen(0, '127.0.0.1', () => resolve(s));
+  });
+  try {
+    const addr = server.address() as { port: number };
+    const base = `http://127.0.0.1:${addr.port}`;
+
+    const exported = workspace.invokeMaker('maker.project.export', {
+      projectId: terrariaId,
+      path: 'C:\\Exports\\Terraria.trainerproj.json'
+    }).result as { downloadUrl: string; downloadFileName: string };
+    assert.ok(exported.downloadUrl.startsWith('/api/artifacts/'));
+
+    const exportRes = await fetch(`${base}${exported.downloadUrl}`);
+    assert.equal(exportRes.status, 200);
+    assert.ok(exportRes.headers.get('content-disposition')?.includes('attachment'));
+    const exportDoc = (await exportRes.json()) as {
+      format: string;
+      autoRebindManifest: { autoRebindOnGameUpdate: boolean; anchors: unknown[] };
+      controls: unknown[];
+    };
+    assert.equal(exportDoc.format, 'trainer-studio-update-proof-package');
+    assert.equal(exportDoc.autoRebindManifest.autoRebindOnGameUpdate, true);
+    assert.ok(exportDoc.autoRebindManifest.anchors.length >= 4);
+    assert.ok(exportDoc.controls.length >= 24);
+
+    const gradleOut = await workspace.invokeMakerAsync('maker.gradle.build', {
+      modProjectId: 'pet-hotkeys-fabric',
+      task: 'releaseZip',
+      fast: true
+    });
+    const gradleResult = gradleOut.result as { downloadUrl: string };
+    assert.ok(gradleResult.downloadUrl.startsWith('/api/artifacts/'));
+    const gradleRes = await fetch(`${base}${gradleResult.downloadUrl}`);
+    assert.equal(gradleRes.status, 200);
+    const gradleDoc = (await gradleRes.json()) as { modProjectId: string; status: string };
+    assert.equal(gradleDoc.modProjectId, 'pet-hotkeys-fabric');
+    assert.equal(gradleDoc.status, 'completed');
+
+    const missingRes = await fetch(`${base}/api/artifacts/does-not-exist`);
+    assert.equal(missingRes.status, 404);
+  } finally {
+    await new Promise<void>(resolve => server.close(() => resolve()));
+  }
+});
+
+test('Interactive drawing preview updates camera yaw/pitch/pos and Launcher emits live drawingFrame on script activation', () => {
+  const workspace = createSeededWorkspaceState({ persistPath: null });
+  const terrariaId = deterministicUuid('trainer-studio:project:terraria');
+
+  const created = workspace.invokeMaker('maker.templates.create', {
+    projectId: terrariaId,
+    saveImmediately: true,
+    request: { templateId: 'esp-overlay-draw', name: 'Live ESP Overlay' }
+  }).result as { control: { id: string; script: string; parameters: unknown[] } };
+
+  const preview1 = workspace.invokeMaker('maker.drawing.preview', {
+    projectId: terrariaId,
+    code: created.control.script,
+    parameters: created.control.parameters,
+    cameraOverride: { yawDeg: 22, pitchDeg: -8 },
+    posNudge: { forward: 4 }
+  }).result as {
+    drawingFrame: { commands: unknown[] } | null;
+    camera: { yawDeg: number; pitchDeg: number };
+    pos: { x: number; y: number; z: number };
+  };
+  assert.ok(preview1.drawingFrame && preview1.drawingFrame.commands.length > 0);
+  assert.equal(preview1.camera.yawDeg, 22);
+  assert.equal(preview1.camera.pitchDeg, -8);
+
+  const previewReset = workspace.invokeMaker('maker.drawing.preview', {
+    projectId: terrariaId,
+    code: created.control.script,
+    parameters: created.control.parameters,
+    posNudge: { reset: true }
+  }).result as {
+    camera: { yawDeg: number; pitchDeg: number };
+    pos: { x: number; y: number; z: number };
+  };
+  assert.equal(previewReset.camera.yawDeg, 0);
+  assert.equal(previewReset.pos.z, -38.2);
+
+  // Publish and run from Launcher -> must emit launcher.drawingFrame and return drawingFrame
+  workspace.invokeMaker('maker.publish', { projectId: terrariaId });
+  workspace.invokeLauncher('launch', { id: terrariaId });
+  workspace.invokeLauncher('attach', { id: terrariaId });
+  const activation = workspace.invokeLauncher('activate', {
+    id: terrariaId,
+    controlId: created.control.id
+  });
+  const drawEvent = activation.events.find(e => e.name === 'launcher.drawingFrame') as
+    | { data: { trainerId: string; controlId: string; frame: { commands: unknown[] } } }
+    | undefined;
+  assert.ok(drawEvent, 'Expected Launcher activate to emit launcher.drawingFrame');
+  assert.equal(drawEvent.data.trainerId, terrariaId);
+  assert.ok(drawEvent.data.frame.commands.length > 0);
+  assert.ok((activation.result as { drawingFrame?: { commands: unknown[] } }).drawingFrame?.commands.length);
 });

@@ -62,8 +62,11 @@ function transformGuideHtml(rawHtml: string): string {
   return rawHtml.replace(/<body([^>]*)>/i, `<body$1>${navBar}`);
 }
 
-export function createStudioApp() {
-  const workspace = createSeededWorkspaceState();
+export function createStudioApp(options?: { persistPath?: string | null }) {
+  const defaultPersistPath = options && 'persistPath' in options
+    ? options.persistPath
+    : path.join(ROOT_DIR, '.trainer-studio-data', 'workspace-state.json');
+  const workspace = createSeededWorkspaceState({ persistPath: defaultPersistPath });
   const app = express();
 
   app.use(express.json({ limit: '4mb' }));
@@ -142,6 +145,17 @@ export function createStudioApp() {
 
   app.get('/api/maker/presets', (_req: Request, res: Response) => {
     res.json({ executables: workspace.getPresetExecutables() });
+  });
+
+  app.get('/api/artifacts/:id', (req: Request, res: Response) => {
+    const artifact = workspace.getArtifact(String(req.params.id || ''));
+    if (!artifact) {
+      res.status(404).json({ error: 'Artifact not found or expired.' });
+      return;
+    }
+    res.setHeader('Content-Type', artifact.contentType);
+    res.setHeader('Content-Disposition', `attachment; filename="${artifact.fileName}"`);
+    res.send(artifact.content);
   });
 
   // HTML page entry points

@@ -408,6 +408,21 @@ function updateConnection() {
   if (matches.length) $('detail-status').append(el('span', 'dot'));
   const managed = isHustle();
   $('detail-status').append(el('span', '', connectionError ? 'Trainer connection unavailable' : attached() ? `Trainer attached · PID ${runtime.memory.processId}` : managed ? hustle?.status || 'HUSTLE session unavailable' : matches.length ? `${matches.length === 1 ? 'Game running' : `${matches.length} instances running`} · ready to attach` : 'Game is not running'));
+  const resilienceBadge = $('detail-resilience-badge');
+  if (resilienceBadge) {
+    const res = detail.resilience;
+    if (published && res?.autoRebindOnGameUpdate) {
+      const anchors = Number(res.anchorCount) || 0;
+      resilienceBadge.textContent = detail.autoRebound
+        ? `Update-proof · ${anchors} symbols · Auto-rebound`
+        : `Update-proof · ${anchors} symbols`;
+      resilienceBadge.title = `Helper policy: ${res.helperReference || 'auto-rebind'} (${res.helperPolicy || 'symbolic-rebind-on-update'})`;
+      resilienceBadge.classList.toggle('rebound', detail.autoRebound === true);
+      resilienceBadge.hidden = false;
+    } else {
+      resilienceBadge.hidden = true;
+    }
+  }
   $('launch').hidden = managed && attached();
   if (managed) $('launch').textContent = hustle?.button || 'Check HUSTLE session';
   else if (!$('launch').firstElementChild) {
@@ -472,7 +487,7 @@ async function openTrainer(id, navigation = ++navigationVersion) {
     const response = await api.open(id);
     if (!currentView()) return;
     if (keybindControl) void closeKeybind();
-    if (scriptHistory.trainerId !== id) { scriptHistory = newScriptHistory(id); $('script-results').open = false; $('control-search').value = ''; }
+    if (scriptHistory.trainerId !== id) { scriptHistory = newScriptHistory(id); $('script-results').open = false; $('control-search').value = ''; clearLauncherDrawingPanel(true); }
     selected = id; detail = response;
     hustle?.select(isHustle() ? id : null);
     updateOverlayShortcut(detail.overlayShortcut || overlayShortcut);
@@ -489,12 +504,37 @@ async function openTrainer(id, navigation = ++navigationVersion) {
     if (currentView() && selected === id && !overlayMode) $('back').focus();
   } catch (error) { if (currentView()) throw error; }
 }
+function renderLauncherDrawingFrame(payload) {
+  const panel = $('launcher-drawing-panel');
+  const canvas = $('launcher-drawing-canvas');
+  const meta = $('launcher-drawing-meta');
+  if (!panel || !canvas || !payload?.frame) return;
+  if (payload.trainerId && selected && payload.trainerId !== selected) return;
+  const frame = payload.frame;
+  panel.hidden = false;
+  const cmdCount = Array.isArray(frame.commands) ? frame.commands.length : 0;
+  const label = payload.controlName ? `${payload.controlName} · ` : '';
+  if (meta) {
+    meta.textContent = `${label}${cmdCount} draw cmd${cmdCount === 1 ? '' : 's'} · ${frame.width || 640}×${frame.height || 360}`;
+  }
+  window.TrainerDrawingEngine?.renderPreviewViewport(canvas, frame);
+  panel.scrollIntoView?.({ behavior: 'smooth', block: 'nearest' });
+}
+function clearLauncherDrawingPanel(hidePanel = false) {
+  const panel = $('launcher-drawing-panel');
+  const canvas = $('launcher-drawing-canvas');
+  const meta = $('launcher-drawing-meta');
+  if (canvas) window.TrainerDrawingEngine?.renderPreviewViewport(canvas, null);
+  if (meta) meta.textContent = 'Cleared';
+  if (panel && hidePanel) panel.hidden = true;
+}
 function showLibrary() {
   const previous = selected;
   if (keybindControl) closeKeybind();
   navigationVersion++;
   if ($('process-dialog').open) $('process-dialog').close();
   selected = null; detail = null; selectedRevision = null;
+  clearLauncherDrawingPanel(true);
   hustle?.select(null);
   $('detail-view').hidden = true; $('library-view').hidden = false;
   renderLibrary(); (libraryCards.get(previous)?.card || $('cards').firstElementChild || $('cards')).focus();
@@ -786,7 +826,15 @@ function renderControls() {
       if (slider) value.value = slider.value;
       const previousRun = latestScriptRun(control.id)?.runId;
       if (scriptToggle) value.enabled = !(state?.stateKnown === true && enabled);
-      try { if (toggle && enabled && !scriptToggle) await api.disable(value); else await api.activate(value); }
+      try {
+        if (toggle && enabled && !scriptToggle) await api.disable(value);
+        else {
+          const res = await api.activate(value);
+          if (res?.drawingFrame) {
+            renderLauncherDrawingFrame({ trainerId: selected, controlId: control.id, controlName: control.name, frame: res.drawingFrame });
+          }
+        }
+      }
       catch (error) { if (control.kind === 'Script' || scriptToggle) showScriptRequestError(control, error, previousRun); throw error; }
     });
     button.addEventListener('click', () => run());
@@ -1303,10 +1351,15 @@ api.onEvent(event => {
     runtime.script = event.data; updateConnection();
     if (event.data?.error) showToast(event.data.error, true);
   }
-  else if (event.name === 'launcher.detached') { invalidateScriptSession(event.data); runtime = {}; updateConnection(); }
-  else if (['session.exited', 'worker.disconnected'].includes(event.name)) { invalidateScriptSession(); runtime = {}; updateConnection(); showToast('The game session ended. Trainer execution stopped; previous one-shot changes may remain.'); void refreshLibrary(); }
+  else if (event.name === 'launcher.drawingFrame') {
+    renderLauncherDrawingFrame(event.data);
+  }
+  else if (event.name === 'launcher.detached') { invalidateScriptSession(event.data); clearLauncherDrawingPanel(true); runtime = {}; updateConnection(); }
+  else if (['session.exited', 'worker.disconnected'].includes(event.name)) { invalidateScriptSession(); clearLauncherDrawingPanel(true); runtime = {}; updateConnection(); showToast('The game session ended. Trainer execution stopped; previous one-shot changes may remain.'); void refreshLibrary(); }
   else if (event.name === 'launcher.error') { showToast(event.data, true); void refreshStatus(); }
 });
+$('launcher-drawing-clear')?.addEventListener('click', () => clearLauncherDrawingPanel(false));
+$('launcher-drawing-hide')?.addEventListener('click', () => clearLauncherDrawingPanel(true));
 window.addEventListener('unload', () => { overlayMotionRevision++; overlayMotion?.cancel(); notifications?.destroy(); if (keybindControl) void api.keybindEditing(false); });
 setGameMenuMode(gameMenuMode, internalMenuMode);
 void refreshOverlayPreferences();

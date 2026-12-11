@@ -1265,25 +1265,248 @@ function renderDrawingPreview(frame) {
   if (meta) {
     meta.textContent = `${rendererName} · ${cmdCount} draw command${cmdCount === 1 ? '' : 's'}${camSummary}${posSummary}`;
   }
+  if (cam) {
+    const yawInput = $('draw-cam-yaw'), pitchInput = $('draw-cam-pitch');
+    const yawVal = $('draw-cam-yaw-val'), pitchVal = $('draw-cam-pitch-val');
+    if (yawInput && document.activeElement !== yawInput) yawInput.value = String(Math.round(cam.yawDeg || 0));
+    if (pitchInput && document.activeElement !== pitchInput) pitchInput.value = String(Math.round(cam.pitchDeg || -4));
+    if (yawVal) yawVal.textContent = `${Math.round(cam.yawDeg || 0)}°`;
+    if (pitchVal) pitchVal.textContent = `${Math.round(cam.pitchDeg || -4)}°`;
+  }
   if (window.TrainerDrawingEngine?.renderPreviewViewport) {
     window.TrainerDrawingEngine.renderPreviewViewport(canvas, normalized);
   }
   requestAnimationFrame(() => editor?.layout?.());
 }
 
-async function refreshDrawingPreview() {
+let liveDrawingTimer = null;
+function scheduleLiveDrawingPreview(extra = {}) {
+  const card = $('drawing-preview-card');
+  if (!card || card.hidden || !state.projectId || !models) return;
+  clearTimeout(liveDrawingTimer);
+  liveDrawingTimer = setTimeout(() => { void refreshDrawingPreview(extra); }, 70);
+}
+
+async function refreshDrawingPreview(extra = {}) {
   if (!state.projectId || !models) return;
   try {
     const res = await call('maker.drawing.preview', {
       projectId: state.projectId,
       code: activeCode(),
       parameters: state.draft?.parameters || [],
-      inputs: readParameterInputs()
+      inputs: readParameterInputs(),
+      ...(extra.cameraOverride ? { cameraOverride: extra.cameraOverride } : {}),
+      ...(extra.posNudge ? { posNudge: extra.posNudge } : {})
     }, { quiet: true });
     renderDrawingPreview(res?.drawingFrame || { width: 640, height: 360, lifetimeMilliseconds: 2000, commands: [] });
   } catch (error) {
     log(error.message || 'Could not refresh drawing preview.', 'error');
   }
+}
+
+function openDslQuickReference() {
+  const dialog = $('workspace-dialog'), content = $('workspace-dialog-content');
+  const currentGameKey = project()?.gameKey || 'game';
+  const sections = [
+    {
+      title: 'Position — pos',
+      desc: 'Read or warp local player world coordinates in one line.',
+      items: [
+        { code: 'pos.forward(12f);', note: 'Warp forward along camera look direction' },
+        { code: 'pos.add(0f, 15f, 0f);', note: 'Lift player vertically by +15 units' },
+        { code: 'pos.set(120f, 64f, -40f);', note: 'Teleport directly to world coordinates' }
+      ]
+    },
+    {
+      title: 'Camera — camera',
+      desc: 'Adjust FOV, detach FreeCam, or project 3D coordinates to 2D.',
+      items: [
+        { code: 'camera.fov = 100;', note: 'Override vertical field of view (30°–130°)' },
+        { code: 'camera.freeCam(true);', note: 'Detach camera for free exploration' },
+        { code: 'var pt = camera.worldToScreen(pos);', note: 'Project 3D world point to 2D screen' }
+      ]
+    },
+    {
+      title: 'Internal Drawing — draw',
+      desc: 'Render ESP boxes, health bars, tracers, crosshairs, and HUD pills.',
+      items: [
+        { code: 'draw.esp(world.nearest("enemy"), "#EF4444", showHealth: true, showTracer: true);', note: 'One-line 3D ESP + HP bar + snapline' },
+        { code: 'draw.crosshair(10, "#22C55E", 4);', note: 'Outlined center-screen tactical crosshair' },
+        { code: 'draw.text(14, 14, $"POS ({pos.x:F1}, {pos.y:F1}, {pos.z:F1}) · FOV {camera.fov:F0}°", "#F8FAFC", 12);', note: 'Contrast-backed HUD readout' }
+      ]
+    },
+    {
+      title: 'Concise Inputs & Update-Proof Helpers',
+      desc: 'Write shorter scripts that stay compatible across game patches.',
+      items: [
+        { code: 'var fov = slider("fov", 90, 60, 120, 5, "Camera FOV");', note: 'Shorthand for Inputs.Slider<int>' },
+        { code: 'var show = toggle("esp", true, "Show ESP");', note: 'Shorthand for Inputs.Toggle' },
+        { code: `#r "trainer-helper:auto:${currentGameKey}"`, note: 'Auto-rebinds helper symbols on game updates' }
+      ]
+    }
+  ];
+
+  const grid = el('div', { class: 'dsl-guide-grid' }, ...sections.map(sec =>
+    el('div', { class: 'dsl-guide-card' },
+      el('h3', {}, sec.title),
+      el('p', { class: 'muted' }, sec.desc),
+      ...sec.items.map(item =>
+        el('div', { class: 'dsl-snippet-row' },
+          el('div', { class: 'dsl-snippet-meta' },
+            el('code', { class: 'dsl-snippet-code' }, item.code),
+            el('span', { class: 'dsl-snippet-desc' }, item.note)
+          ),
+          el('button', {
+            type: 'button',
+            class: 'small',
+            onclick: () => {
+              dialog.close();
+              if (state.draft && SCRIPT_KINDS.has(editorKind())) {
+                insertTextAtCursor(item.code + '\n');
+                toast('Inserted snippet into editor.');
+              } else {
+                void api.copyText(item.code);
+                toast('Copied snippet to clipboard.');
+              }
+            }
+          }, 'Insert')
+        )
+      )
+    )
+  ));
+
+  content.replaceChildren(
+    el('section', { class: 'dsl-guide-dialog', 'data-testid': 'dsl-guide-dialog' },
+      el('h2', {}, 'Scripting keywords & internal drawing guide'),
+      el('p', { class: 'muted' }, 'Click Insert on any snippet to drop it directly at your cursor in the C# editor.'),
+      grid
+    )
+  );
+  dialog.showModal();
+}
+
+function openCommandPalette() {
+  if (state.busy && !cancelProcessPicker) return;
+  const dialog = $('workspace-dialog'), content = $('workspace-dialog-content');
+  const activeProj = project();
+  const entries = [];
+
+  if (activeProj) {
+    entries.push(
+      { group: 'Action', title: 'New module from template', subtitle: 'Choose from 10 game-aware & Drawing templates', run: () => void openModuleCreatorDialog() },
+      { group: 'Action', title: 'Helper DLL generator', subtitle: 'View C# API surface or rebuild helper DLL', run: () => void busy($('configure-helper'), openHelperGeneratorDialog) },
+      { group: 'Action', title: 'Open DSL keyword & drawing reference', subtitle: 'pos, camera, draw, slider, toggle snippets', run: () => openDslQuickReference() },
+      { group: 'Tool', title: 'Build & mod bundler', subtitle: 'Real-time Gradle compile progress & update-proof EXE', run: () => activateTool('portable') },
+      { group: 'Tool', title: 'Project overview & update-proof export', subtitle: 'Simulate game update, publish, or download package', run: () => activateTool('project') },
+      { group: 'Tool', title: 'Trainer workshop', subtitle: 'Edit C# modules, shortcuts, and internal drawing', run: () => activateTool('studio') },
+      { group: 'Tool', title: 'Action composer', subtitle: 'Build visual On/Off modules without boilerplate', run: () => activateTool('composer') },
+      { group: 'Tool', title: 'Memory scanner', subtitle: 'Scan live values and save pointer recipes', run: () => activateTool('memory') },
+      { group: 'Tool', title: 'Game API inspector', subtitle: 'Browse discovered fields, methods, and collections', run: () => activateTool('api') }
+    );
+    if (state.draft && SCRIPT_KINDS.has(editorKind())) {
+      entries.push(
+        { group: 'Editor', title: 'Run script offline', subtitle: 'Execute current script & refresh drawing viewport', run: () => void busy($('run-offline'), () => run({ offline: true })) },
+        { group: 'Editor', title: 'Compile current script', subtitle: 'Validate C# & shorthand DSL syntax', run: () => void busy($('compile'), compile) },
+        { group: 'Editor', title: 'Format current script', subtitle: 'Clean up indentation and spacing', run: () => $('format-script').click() },
+        { group: 'Editor', title: 'Toggle Internal drawing viewport', subtitle: 'Show or hide the live 3D drawing canvas', run: () => $('toggle-drawing-preview').click() }
+      );
+    }
+    for (const ctrl of activeProj.controls || []) {
+      entries.push({
+        group: 'Module',
+        title: ctrl.name,
+        subtitle: `${ctrl.kind}${ctrl.hotkey ? ' · ' + ctrl.hotkey : ''} · ${activeProj.displayName}`,
+        run: () => {
+          activateTool('studio');
+          if (confirmDiscard()) openDraft(structuredClone(ctrl), ctrl);
+        }
+      });
+    }
+  }
+
+  for (const prof of state.library?.profiles || []) {
+    if (prof.archived) continue;
+    entries.push({
+      group: 'Game',
+      title: prof.displayName,
+      subtitle: `${prof.controls?.length || 0} modules · ${prof.runtimeLabel || 'Trainer project'}`,
+      run: () => void selectProject(prof.id)
+    });
+  }
+
+  let selectedIdx = 0;
+  let filtered = entries.slice(0, 14);
+  const input = el('input', {
+    type: 'search',
+    class: 'cmd-palette-input',
+    placeholder: 'Jump to a game, module, tool, or action…',
+    'aria-label': 'Command palette search',
+    'data-testid': 'command-palette-input'
+  });
+  const list = el('div', { class: 'cmd-palette-list', role: 'listbox', 'data-testid': 'command-palette-list' });
+
+  function runSelected(idx) {
+    const item = filtered[idx];
+    if (!item) return;
+    dialog.close();
+    item.run();
+  }
+
+  function renderList() {
+    const q = input.value.trim().toLowerCase();
+    filtered = (q
+      ? entries.filter(e => `${e.group} ${e.title} ${e.subtitle}`.toLowerCase().includes(q))
+      : entries
+    ).slice(0, 16);
+    if (selectedIdx >= filtered.length) selectedIdx = Math.max(0, filtered.length - 1);
+
+    if (filtered.length === 0) {
+      list.replaceChildren(el('p', { class: 'muted cmd-palette-empty' }, 'No matching games, modules, or actions.'));
+      return;
+    }
+
+    list.replaceChildren(...filtered.map((item, idx) =>
+      el('button', {
+        type: 'button',
+        role: 'option',
+        class: `cmd-palette-item${idx === selectedIdx ? ' selected' : ''}`,
+        'aria-selected': String(idx === selectedIdx),
+        onclick: () => runSelected(idx)
+      },
+        el('span', { class: 'cmd-palette-badge' }, item.group),
+        el('div', { class: 'cmd-palette-text' },
+          el('strong', { class: 'cmd-palette-title' }, item.title),
+          el('span', { class: 'cmd-palette-sub' }, item.subtitle)
+        )
+      )
+    ));
+  }
+
+  input.oninput = () => { selectedIdx = 0; renderList(); };
+  input.onkeydown = event => {
+    if (event.key === 'ArrowDown') {
+      event.preventDefault();
+      if (filtered.length) { selectedIdx = (selectedIdx + 1) % filtered.length; renderList(); }
+    } else if (event.key === 'ArrowUp') {
+      event.preventDefault();
+      if (filtered.length) { selectedIdx = (selectedIdx - 1 + filtered.length) % filtered.length; renderList(); }
+    } else if (event.key === 'Enter') {
+      event.preventDefault();
+      runSelected(selectedIdx);
+    }
+  };
+
+  content.replaceChildren(
+    el('section', { class: 'cmd-palette', 'data-testid': 'command-palette' },
+      el('h2', {}, 'Quick jump'),
+      input,
+      list,
+      el('p', { class: 'muted cmd-palette-hint' }, '↑ / ↓ navigate · Enter open · Esc close')
+    )
+  );
+  renderList();
+  dialog.showModal();
+  input.focus();
 }
 
 // ---------- new project dialog ----------
@@ -1339,6 +1562,7 @@ $('project-dialog-create').addEventListener('click', async event => {
 // ---------- wiring ----------
 function wire() {
   $('library-nav').onclick = showLibrary;
+  $('open-command-palette').onclick = openCommandPalette;
   $('project-search').oninput = renderLibrary;
   $('library-archived').onchange = renderLibrary;
   $('new-project').onclick = openProjectDialog;
@@ -1411,9 +1635,34 @@ function wire() {
   $('refresh-drawing-preview').onclick = () => void refreshDrawingPreview();
   $('clear-drawing-preview').onclick = () => renderDrawingPreview({ width: 640, height: 360, lifetimeMilliseconds: 2000, commands: [] });
   $('close-drawing-preview').onclick = () => { $('drawing-preview-card').hidden = true; requestAnimationFrame(() => editor?.layout?.()); };
+  $('open-dsl-guide').onclick = openDslQuickReference;
+  $('draw-cam-yaw').oninput = event => {
+    const yawDeg = Number(event.currentTarget.value);
+    $('draw-cam-yaw-val').textContent = `${yawDeg}°`;
+    scheduleLiveDrawingPreview({ cameraOverride: { yawDeg } });
+  };
+  $('draw-cam-pitch').oninput = event => {
+    const pitchDeg = Number(event.currentTarget.value);
+    $('draw-cam-pitch-val').textContent = `${pitchDeg}°`;
+    scheduleLiveDrawingPreview({ cameraOverride: { pitchDeg } });
+  };
+  $('draw-pos-step').onclick = () => void refreshDrawingPreview({ posNudge: { forward: 4 } });
+  $('draw-pos-reset').onclick = () => void refreshDrawingPreview({ posNudge: { reset: true } });
+  $('parameter-inputs').addEventListener('input', () => scheduleLiveDrawingPreview());
+  $('parameter-inputs').addEventListener('change', () => scheduleLiveDrawingPreview());
   for (const node of $('recipe-editor').querySelectorAll('input,select')) node.addEventListener('input', renderEditorState);
   window.addEventListener('keydown', event => {
-    if (event.defaultPrevented || event.repeat || state.libraryVisible || state.activeTool !== 'studio' || document.querySelector('dialog[open]')) return;
+    if (event.defaultPrevented || event.repeat) return;
+    if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'k') {
+      event.preventDefault();
+      if ($('workspace-dialog').open && $('workspace-dialog-content').querySelector('.cmd-palette')) {
+        $('workspace-dialog').close();
+      } else if (!$('workspace-dialog').open) {
+        openCommandPalette();
+      }
+      return;
+    }
+    if (state.libraryVisible || state.activeTool !== 'studio' || document.querySelector('dialog[open]')) return;
     if (event.ctrlKey && event.key.toLowerCase() === 's' && state.draft) { event.preventDefault(); void busy($('save'), saveControl); }
     if (event.key === 'F5' && !event.ctrlKey && !event.altKey && !event.metaKey && !event.shiftKey && state.draft && SCRIPT_KINDS.has(editorKind()) && attached()) { event.preventDefault(); void busy($('run'), run); }
   });
