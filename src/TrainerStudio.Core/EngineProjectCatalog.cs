@@ -134,8 +134,8 @@ public sealed record EngineProjectCatalog(string Engine, IReadOnlyList<EnginePro
         ArgumentNullException.ThrowIfNull(action);
         ArgumentNullException.ThrowIfNull(query);
         var items = Search(query, kind, 0, int.MaxValue);
-        for (int i = 0; i < items.Count; i++) action(items[i]);
-        return items.Count;
+        for (int i = 0; i < items.Length; i++) action(items[i]);
+        return items.Length;
     }
 
     /// <summary>Iterates over every matching entry and projects each one into a custom result list.</summary>
@@ -144,8 +144,8 @@ public sealed record EngineProjectCatalog(string Engine, IReadOnlyList<EnginePro
         ArgumentNullException.ThrowIfNull(selector);
         ArgumentNullException.ThrowIfNull(query);
         var items = Search(query, kind, 0, int.MaxValue);
-        var results = new TResult[items.Count];
-        for (int i = 0; i < items.Count; i++) results[i] = selector(items[i]);
+        var results = new TResult[items.Length];
+        for (int i = 0; i < items.Length; i++) results[i] = selector(items[i]);
         return results;
     }
 
