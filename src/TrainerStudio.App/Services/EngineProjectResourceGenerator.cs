@@ -48,7 +48,8 @@ internal static class EngineProjectResourceGenerator
             {
                 cancellation.ThrowIfCancellationRequested();
                 string name = item.Entry.Name;
-                if (project.Engine is "Godot" or "Source" or "Source 2" or "Unreal Engine") name = Path.GetFileNameWithoutExtension(name);
+                if (project.Engine is "Godot" or "Source" or "Source 2" or "Unreal Engine" or "Unity" or "Creation Engine" or "CryEngine" or "Defold")
+                    name = Path.GetFileNameWithoutExtension(name);
                 string property = UniqueProperty(Identifier(name), names, suffixes);
                 string detail = (item.Entry.Id is int id ? $" {item.Entry.Kind} ID {id}." : "") +
                     (item.Entry.EnginePath is { } enginePath ? $" Engine path: {enginePath}." : "");

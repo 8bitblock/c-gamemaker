@@ -61,6 +61,33 @@ static void validate(const JsonObject& request) {
         for(auto pair:args) if(pair.Key()!=L"collection" && pair.Key()!=L"offset" && pair.Key()!=L"count") throw std::runtime_error("Unknown browse argument.");
         return;
     }
+    if(command==L"$iterate") {
+        auto collection=args.GetNamedString(L"collection");
+        int offset=args.HasKey(L"offset") ? std::stoi(std::wstring(args.GetNamedString(L"offset"))) : 0;
+        int limit=args.HasKey(L"limit") ? std::stoi(std::wstring(args.GetNamedString(L"limit"))) : 500;
+        int pageSize=args.HasKey(L"pageSize") ? std::stoi(std::wstring(args.GetNamedString(L"pageSize"))) : 100;
+        auto query=args.HasKey(L"query") ? args.GetNamedString(L"query") : winrt::hstring{};
+        if(collection.empty() || collection.size()>64 || offset<0 || offset>100000 || limit<1 || limit>5000 || pageSize<1 || pageSize>100 || query.size()>256)
+            throw std::runtime_error("Invalid iterate parameters.");
+        for(auto pair:args)
+            if(pair.Key()!=L"collection" && pair.Key()!=L"offset" && pair.Key()!=L"limit" && pair.Key()!=L"pageSize" && pair.Key()!=L"query")
+                throw std::runtime_error("Unknown iterate argument.");
+        return;
+    }
+    if(command==L"$batch") {
+        auto items=args.GetNamedString(L"items");
+        if(items.empty() || items.size()>32768) throw std::runtime_error("Invalid batch payload.");
+        for(auto pair:args) if(pair.Key()!=L"items" && pair.Key()!=L"continueOnError") throw std::runtime_error("Unknown batch argument.");
+        auto parsed=JsonArray::Parse(items);
+        if(parsed.Size()==0 || parsed.Size()>64) throw std::runtime_error("Batch must contain 1 to 64 commands.");
+        for(auto entry:parsed) {
+            auto sub=entry.GetObject();
+            auto subCmd=sub.GetNamedString(L"commandId");
+            if(subCmd==L"$batch") throw std::runtime_error("Nested batches are not allowed.");
+            validate(sub);
+        }
+        return;
+    }
     JsonObject definition{nullptr};
     for(auto item:manifest.GetNamedArray(L"commands")) if(item.GetObject().GetNamedString(L"id")==command) definition=item.GetObject();
     if(!definition) throw std::runtime_error("Unknown command.");
@@ -120,13 +147,15 @@ static void serve() {
         HANDLE pipe=CreateNamedPipeW(pipeName.c_str(),PIPE_ACCESS_DUPLEX|FILE_FLAG_FIRST_PIPE_INSTANCE,PIPE_TYPE_BYTE|PIPE_READMODE_BYTE|PIPE_NOWAIT|PIPE_REJECT_REMOTE_CLIENTS,1,65536,65536,0,&sa);
         if(pipe==INVALID_HANDLE_VALUE) break;
         bool connected=false;
-        while(!stopping && !connected) { connected=ConnectNamedPipe(pipe,nullptr)!=0 || GetLastError()==ERROR_PIPE_CONNECTED; if(!connected) std::this_thread::sleep_for(std::chrono::milliseconds(10)); }
+        ts::iteration::AdaptiveBackoff connectBackoff;
+        while(!stopping && !connected) { connected=ConnectNamedPipe(pipe,nullptr)!=0 || GetLastError()==ERROR_PIPE_CONNECTED; if(!connected) connectBackoff.pause(); }
         std::string raw; auto until=std::chrono::steady_clock::now()+std::chrono::seconds(12); bool ended=false;
+        ts::iteration::AdaptiveBackoff readBackoff;
         while(!stopping && !ended && raw.size()<=65536 && std::chrono::steady_clock::now()<until) {
             char buffer[4096]; DWORD count{};
-            if(ReadFile(pipe,buffer,sizeof(buffer),&count,nullptr) && count) { raw.append(buffer,count); ended=raw.find('\n')!=std::string::npos; }
+            if(ReadFile(pipe,buffer,sizeof(buffer),&count,nullptr) && count) { raw.append(buffer,count); readBackoff.reset(); ended=raw.find('\n')!=std::string::npos; }
             else if(GetLastError()==ERROR_BROKEN_PIPE) break;
-            else std::this_thread::sleep_for(std::chrono::milliseconds(5));
+            else readBackoff.pause();
         }
         try {
             const auto newline = raw.find('\n');
@@ -163,13 +192,15 @@ static void serve() {
                 // PIPE_NOWAIT can complete a byte write partially. Keep the handle alive until
                 // the reader closes it; DisconnectNamedPipe would discard unread response bytes.
                 auto until=std::chrono::steady_clock::now()+std::chrono::seconds(2);size_t sent=0;
+                ts::iteration::AdaptiveBackoff writeBackoff;
                 while(!stopping&&sent<output.size()&&std::chrono::steady_clock::now()<until) {
                     DWORD written{};if(!WriteFile(pipe,output.data()+sent,static_cast<DWORD>(output.size()-sent),&written,nullptr))break;
-                    sent+=written;if(!written)std::this_thread::sleep_for(std::chrono::milliseconds(5));
+                    sent+=written;if(!written)writeBackoff.pause(); else writeBackoff.reset();
                 }
+                ts::iteration::AdaptiveBackoff drainBackoff;
                 while(!stopping&&std::chrono::steady_clock::now()<until) {
                     if(!PeekNamedPipe(pipe,nullptr,0,nullptr,nullptr,nullptr))break;
-                    std::this_thread::sleep_for(std::chrono::milliseconds(5));
+                    drainBackoff.pause();
                 }
             }
         } catch(...) { }
@@ -199,8 +230,64 @@ extern "C" void __cdecl TS_Pump() {
     auto item=ts::take(); if(!item) return;
     try {
         auto name=item->request.GetNamedString(L"commandId"); auto args=item->request.GetNamedObject(L"arguments");
-        auto answer=ts::execute(std::wstring(name),args);
-        if(name==L"$describe") answer.Insert(L"commands",ts::manifest.GetNamedArray(L"commands"));
+        ts::JsonObject answer{nullptr};
+        if(name==L"$iterate") {
+            auto collection=args.GetNamedString(L"collection");
+            std::size_t startOffset=args.HasKey(L"offset") ? static_cast<std::size_t>(std::stoi(std::wstring(args.GetNamedString(L"offset")))) : 0;
+            std::size_t maxItems=args.HasKey(L"limit") ? static_cast<std::size_t>(std::stoi(std::wstring(args.GetNamedString(L"limit")))) : 500;
+            std::size_t pageSize=args.HasKey(L"pageSize") ? static_cast<std::size_t>(std::stoi(std::wstring(args.GetNamedString(L"pageSize")))) : 100;
+            std::string queryText=args.HasKey(L"query") ? winrt::to_string(args.GetNamedString(L"query")) : std::string{};
+            ts::iteration::FilterQuery filter(queryText);
+            ts::JsonArray matched;
+            ts::iteration::PageCursor cursor{startOffset, pageSize, maxItems};
+            auto all=ts::iteration::iterate_pages<ts::JsonObject>([&](std::size_t offset, std::size_t take) {
+                ts::JsonObject browseArgs;
+                browseArgs.Insert(L"collection", ts::JsonValue::CreateStringValue(collection));
+                browseArgs.Insert(L"offset", ts::JsonValue::CreateStringValue(std::to_wstring(offset)));
+                browseArgs.Insert(L"count", ts::JsonValue::CreateStringValue(std::to_wstring(take)));
+                auto pageRes=ts::execute(L"$browse", browseArgs);
+                std::vector<ts::JsonObject> pageItems;
+                if(pageRes.GetNamedBoolean(L"success", false) && pageRes.HasKey(L"values")) {
+                    auto vals=pageRes.GetNamedObject(L"values");
+                    if(vals.HasKey(L"items")) {
+                        for(auto elem:vals.GetNamedArray(L"items"))
+                            if(elem.ValueType()==winrt::Windows::Data::Json::JsonValueType::Object)
+                                pageItems.push_back(elem.GetObject());
+                    }
+                }
+                return pageItems;
+            }, cursor);
+            for(const auto& obj:all) {
+                if(filter.empty() || filter.matches(winrt::to_string(obj.Stringify()))) matched.Append(obj);
+            }
+            ts::JsonObject values;
+            values.Insert(L"collection", ts::JsonValue::CreateStringValue(collection));
+            values.Insert(L"totalScanned", ts::JsonValue::CreateNumberValue(static_cast<double>(all.size())));
+            values.Insert(L"count", ts::JsonValue::CreateNumberValue(static_cast<double>(matched.Size())));
+            values.Insert(L"items", matched);
+            answer=ts::result(true, L"Iterated collection.", values);
+        } else if(name==L"$batch") {
+            bool continueOnError=args.HasKey(L"continueOnError") && args.GetNamedString(L"continueOnError")==L"true";
+            auto parsed=ts::JsonArray::Parse(args.GetNamedString(L"items"));
+            ts::JsonArray results;
+            bool allOk=true;
+            for(auto entry:parsed) {
+                auto sub=entry.GetObject();
+                auto subCmd=std::wstring(sub.GetNamedString(L"commandId"));
+                auto subArgs=sub.GetNamedObject(L"arguments");
+                auto subRes=ts::execute(subCmd, subArgs);
+                bool ok=subRes.GetNamedBoolean(L"success", false);
+                results.Append(subRes);
+                if(!ok) { allOk=false; if(!continueOnError) break; }
+            }
+            ts::JsonObject values;
+            values.Insert(L"count", ts::JsonValue::CreateNumberValue(static_cast<double>(results.Size())));
+            values.Insert(L"results", results);
+            answer=ts::result(allOk, allOk ? L"Batch completed." : L"Batch completed with errors.", values);
+        } else {
+            answer=ts::execute(std::wstring(name),args);
+            if(name==L"$describe") answer.Insert(L"commands",ts::manifest.GetNamedArray(L"commands"));
+        }
         item->completion.set_value(answer);
     }catch(...) {item->completion.set_value(ts::result(false,L"Native game action failed."));}
 }

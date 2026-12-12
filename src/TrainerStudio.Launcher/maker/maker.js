@@ -340,7 +340,7 @@ function renderEditorState() {
   for (const id of [
     'insert-text-input', 'insert-number-input', 'insert-slider-input', 'insert-toggle-input', 'insert-choice-input',
     'insert-pos-keyword', 'insert-camera-keyword', 'insert-draw-esp', 'insert-draw-crosshair', 'insert-draw-text',
-    'insert-report-state', 'insert-log', 'format-script', 'toggle-drawing-preview'
+    'insert-iterate', 'insert-report-state', 'insert-log', 'format-script', 'toggle-drawing-preview'
   ]) {
     if ($(id)) $(id).disabled = state.busy || !scriptKind;
   }
@@ -1249,6 +1249,24 @@ function renderObservations() {
   }));
 }
 
+let lastPreviewFrame = null;
+
+function syncRenderOptionInputs(options) {
+  const opts = options || window.TrainerDrawingOptions?.get() || { opacity: 1, scale: 1, espStyle: 'auto', outlines: true, showGrid: true, fpsCap: 60 };
+  const opacityInput = $('render-opt-opacity'), opacityVal = $('render-opt-opacity-val');
+  const scaleInput = $('render-opt-scale'), scaleVal = $('render-opt-scale-val');
+  const styleSelect = $('render-opt-esp-style'), fpsSelect = $('render-opt-fps-cap');
+  const outlinesCheck = $('render-opt-outlines'), gridCheck = $('render-opt-grid');
+  if (opacityInput && document.activeElement !== opacityInput) opacityInput.value = String(Math.round(opts.opacity * 100));
+  if (opacityVal) opacityVal.textContent = `${Math.round(opts.opacity * 100)}%`;
+  if (scaleInput && document.activeElement !== scaleInput) scaleInput.value = String(Math.round(opts.scale * 100));
+  if (scaleVal) scaleVal.textContent = `${opts.scale.toFixed(2)}×`;
+  if (styleSelect) styleSelect.value = opts.espStyle || 'auto';
+  if (fpsSelect) fpsSelect.value = String(opts.fpsCap ?? 60);
+  if (outlinesCheck) outlinesCheck.checked = opts.outlines !== false;
+  if (gridCheck) gridCheck.checked = opts.showGrid !== false;
+}
+
 function renderDrawingPreview(frame) {
   const card = $('drawing-preview-card');
   const canvas = $('internal-drawing-canvas');
@@ -1256,15 +1274,14 @@ function renderDrawingPreview(frame) {
   if (!card || !canvas) return;
   card.hidden = false;
   const normalized = frame || { width: 640, height: 360, lifetimeMilliseconds: 2000, commands: [] };
+  lastPreviewFrame = normalized;
+  const opts = window.TrainerDrawingOptions?.get() || { opacity: 1, scale: 1, espStyle: 'auto', outlines: true, showGrid: true, fpsCap: 60 };
   const cmdCount = Array.isArray(normalized.commands) ? normalized.commands.length : 0;
   const rendererName = normalized.renderer || 'DirectX 11';
   const cam = normalized.camera;
   const pos = normalized.playerPos;
   const camSummary = cam ? ` · FOV ${Math.round(cam.fovDeg)}°` : '';
   const posSummary = pos ? ` · pos (${Number(pos.x).toFixed(1)}, ${Number(pos.y).toFixed(1)}, ${Number(pos.z).toFixed(1)})` : '';
-  if (meta) {
-    meta.textContent = `${rendererName} · ${cmdCount} draw command${cmdCount === 1 ? '' : 's'}${camSummary}${posSummary}`;
-  }
   if (cam) {
     const yawInput = $('draw-cam-yaw'), pitchInput = $('draw-cam-pitch');
     const yawVal = $('draw-cam-yaw-val'), pitchVal = $('draw-cam-pitch-val');
@@ -1273,8 +1290,14 @@ function renderDrawingPreview(frame) {
     if (yawVal) yawVal.textContent = `${Math.round(cam.yawDeg || 0)}°`;
     if (pitchVal) pitchVal.textContent = `${Math.round(cam.pitchDeg || -4)}°`;
   }
+  let stats = null;
   if (window.TrainerDrawingEngine?.renderPreviewViewport) {
-    window.TrainerDrawingEngine.renderPreviewViewport(canvas, normalized);
+    stats = window.TrainerDrawingEngine.renderPreviewViewport(canvas, normalized, opts);
+  }
+  if (meta) {
+    const styleLabel = opts.espStyle && opts.espStyle !== 'auto' ? ` · ${opts.espStyle}` : '';
+    const timingLabel = stats && Number.isFinite(stats.elapsedMs) ? ` · ${stats.elapsedMs.toFixed(1)}ms` : '';
+    meta.textContent = `${rendererName} · ${cmdCount} draw command${cmdCount === 1 ? '' : 's'}${styleLabel}${timingLabel}${camSummary}${posSummary}`;
   }
   requestAnimationFrame(() => editor?.layout?.());
 }
@@ -1328,11 +1351,21 @@ function openDslQuickReference() {
     },
     {
       title: 'Internal Drawing — draw',
-      desc: 'Render ESP boxes, health bars, tracers, crosshairs, and HUD pills.',
+      desc: 'Render ESP boxes, corner boxes, health/progress bars, polygons, tracers, crosshairs, and HUD pills.',
       items: [
         { code: 'draw.esp(world.nearest("enemy"), "#EF4444", showHealth: true, showTracer: true);', note: 'One-line 3D ESP + HP bar + snapline' },
         { code: 'draw.crosshair(10, "#22C55E", 4);', note: 'Outlined center-screen tactical crosshair' },
-        { code: 'draw.text(14, 14, $"POS ({pos.x:F1}, {pos.y:F1}, {pos.z:F1}) · FOV {camera.fov:F0}°", "#F8FAFC", 12);', note: 'Contrast-backed HUD readout' }
+        { code: 'draw.text(14, 14, $"POS ({pos.x:F1}, {pos.y:F1}, {pos.z:F1}) · FOV {camera.fov:F0}°", "#F8FAFC", 12);', note: 'Contrast-backed HUD readout' },
+        { code: 'Draw.ProgressBar(16, 48, 180, 12, 75, 100, "#38BDF8", "Stamina");', note: 'Labeled HUD progress bar' }
+      ]
+    },
+    {
+      title: 'Iterate Everything & Transform Results',
+      desc: 'Loop over all project items, live Unreal/Glacier objects, or paged collections and pipe results into any action.',
+      items: [
+        { code: 'var matches = Collect(game.Project.All(), entry => entry, entry => entry.Name.Contains("Health", StringComparison.OrdinalIgnoreCase));\nmatches.Apply((item, i) => Log($"{i + 1}. [{item.Kind}] {item.Name}"));', note: 'Iterate all discovered items & filter/transform results' },
+        { code: 'var actors = game.AllObjects("Character");\nForEach(actors, (actor, i) => Log($"{i}: {actor.Name}"), continueOnError: true);', note: 'Auto-paginate all live Unreal objects & run custom logic' },
+        { code: 'var all = IteratePages((offset, limit) => collection.Page(offset, limit), pageSize: 64);\nLog($"Collected {all.Count} total entries.");', note: 'Auto-paginate any paged API into a full list' }
       ]
     },
     {
@@ -1408,7 +1441,8 @@ function openCommandPalette() {
         { group: 'Editor', title: 'Run script offline', subtitle: 'Execute current script & refresh drawing viewport', run: () => void busy($('run-offline'), () => run({ offline: true })) },
         { group: 'Editor', title: 'Compile current script', subtitle: 'Validate C# & shorthand DSL syntax', run: () => void busy($('compile'), compile) },
         { group: 'Editor', title: 'Format current script', subtitle: 'Clean up indentation and spacing', run: () => $('format-script').click() },
-        { group: 'Editor', title: 'Toggle Internal drawing viewport', subtitle: 'Show or hide the live 3D drawing canvas', run: () => $('toggle-drawing-preview').click() }
+        { group: 'Editor', title: 'Insert Iterate & Transform snippet', subtitle: 'Loop over all items/objects with Collect & ForEach', run: () => $('insert-iterate').click() },
+        { group: 'Editor', title: 'Toggle Internal drawing viewport', subtitle: 'Show or hide the live 3D drawing canvas & render options', run: () => $('toggle-drawing-preview').click() }
       );
     }
     for (const ctrl of activeProj.controls || []) {
@@ -1611,6 +1645,16 @@ function wire() {
   $('insert-draw-esp').onclick = () => insertTextAtCursor('draw.clear();\ndraw.esp(world.nearest("enemy"), "#EF4444", showHealth: true, showTracer: true);\n');
   $('insert-draw-crosshair').onclick = () => insertTextAtCursor('draw.crosshair(10, "#22C55E", 4);\n');
   $('insert-draw-text').onclick = () => insertTextAtCursor('draw.text(14, 14, $"POS ({pos.x:F1}, {pos.y:F1}, {pos.z:F1}) · FOV {camera.fov:F0}°", "#F8FAFC", 12);\n');
+  $('insert-iterate').onclick = () => insertTextAtCursor(
+    '// Iterate through every item/object and pipe the results into any custom action:\n' +
+    'var results = Collect(game.Project.All(), entry => new { entry.Kind, entry.Name, entry.ResourcePath })\n' +
+    '    .Filter(item => !string.IsNullOrWhiteSpace(item.Name))\n' +
+    '    .Apply((item, index) =>\n' +
+    '    {\n' +
+    '        if (index < 20) Log($"{index + 1}. [{item.Kind}] {item.Name}");\n' +
+    '    }, continueOnError: true);\n' +
+    'ReportState("iterate.count", "Matched items", results.Count.ToString());\n'
+  );
   $('insert-report-state').onclick = () => insertTextAtCursor('ReportState("custom.status", "Status", "Ready", "Local player");\n');
   $('insert-log').onclick = () => insertTextAtCursor('Log("Action completed.");\n');
   $('format-script').onclick = () => busy($('format-script'), async () => {
@@ -1636,6 +1680,38 @@ function wire() {
   $('clear-drawing-preview').onclick = () => renderDrawingPreview({ width: 640, height: 360, lifetimeMilliseconds: 2000, commands: [] });
   $('close-drawing-preview').onclick = () => { $('drawing-preview-card').hidden = true; requestAnimationFrame(() => editor?.layout?.()); };
   $('open-dsl-guide').onclick = openDslQuickReference;
+  syncRenderOptionInputs();
+  window.TrainerDrawingOptions?.subscribe(opts => {
+    syncRenderOptionInputs(opts);
+    const card = $('drawing-preview-card');
+    if (card && !card.hidden && lastPreviewFrame) renderDrawingPreview(lastPreviewFrame);
+  });
+  $('render-opt-opacity')?.addEventListener('input', event => {
+    const pct = Number(event.currentTarget.value);
+    if ($('render-opt-opacity-val')) $('render-opt-opacity-val').textContent = `${pct}%`;
+    window.TrainerDrawingOptions?.update({ opacity: pct / 100 });
+  });
+  $('render-opt-scale')?.addEventListener('input', event => {
+    const pct = Number(event.currentTarget.value);
+    if ($('render-opt-scale-val')) $('render-opt-scale-val').textContent = `${(pct / 100).toFixed(2)}×`;
+    window.TrainerDrawingOptions?.update({ scale: pct / 100 });
+  });
+  $('render-opt-esp-style')?.addEventListener('change', event => {
+    window.TrainerDrawingOptions?.update({ espStyle: event.currentTarget.value });
+  });
+  $('render-opt-fps-cap')?.addEventListener('change', event => {
+    window.TrainerDrawingOptions?.update({ fpsCap: Number(event.currentTarget.value) });
+  });
+  $('render-opt-outlines')?.addEventListener('change', event => {
+    window.TrainerDrawingOptions?.update({ outlines: event.currentTarget.checked });
+  });
+  $('render-opt-grid')?.addEventListener('change', event => {
+    window.TrainerDrawingOptions?.update({ showGrid: event.currentTarget.checked });
+  });
+  $('render-opt-reset')?.addEventListener('click', () => {
+    window.TrainerDrawingOptions?.reset();
+    toast('Render options reset to defaults.');
+  });
   $('draw-cam-yaw').oninput = event => {
     const yawDeg = Number(event.currentTarget.value);
     $('draw-cam-yaw-val').textContent = `${yawDeg}°`;

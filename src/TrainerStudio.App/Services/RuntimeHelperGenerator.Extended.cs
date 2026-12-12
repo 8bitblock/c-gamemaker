@@ -111,6 +111,24 @@ public static partial class RuntimeHelperGenerator
             public void Insert(int index, T item) => Change("Insert", RuntimeValue.From(index), Item(item));
             /// <summary>Removes every element.</summary>
             public void Clear() => Change("Clear");
+            /// <summary>Iterates every element in this live collection and returns a composable result for further chaining.</summary>
+            public global::TrainerStudio.Core.IterationResult<T> ForEach(global::System.Action<T, int> action, bool continueOnError = false) =>
+                global::TrainerStudio.Core.Iteration.ForEach(this, action, continueOnError, _api.Cancellation);
+            /// <summary>Returns every element matching <paramref name="predicate"/>.</summary>
+            public global::System.Collections.Generic.IReadOnlyList<T> FindAll(global::System.Func<T, bool> predicate)
+            {
+                global::System.ArgumentNullException.ThrowIfNull(predicate);
+                var matches = new global::System.Collections.Generic.List<T>();
+                foreach (var item in this)
+                {
+                    _api.Cancellation.ThrowIfCancellationRequested();
+                    if (predicate(item)) matches.Add(item);
+                }
+                return matches;
+            }
+            /// <summary>Transforms every element into a new shape and returns a composable result.</summary>
+            public global::TrainerStudio.Core.IterationResult<TResult> Map<TResult>(global::System.Func<T, TResult> selector, global::System.Func<T, bool>? where = null, bool continueOnError = false) =>
+                global::TrainerStudio.Core.Iteration.Collect(this, selector, where, continueOnError, _api.Cancellation);
         }
         /// <summary>A game dictionary. Every member is one request to the game; Keys and Values read the whole dictionary.</summary>
         public sealed class GameDictionary<TKey, TValue> : GameObject, IGameRetarget
@@ -138,6 +156,24 @@ public static partial class RuntimeHelperGenerator
             public void Clear() => Run("Clear");
             public IReadOnlyList<TKey> Keys => Read<TKey>("Keys");
             public IReadOnlyList<TValue> Values => Read<TValue>("Values");
+            /// <summary>Reads every key/value entry in this dictionary into a list.</summary>
+            public global::System.Collections.Generic.IReadOnlyList<global::System.Collections.Generic.KeyValuePair<TKey, TValue>> AllEntries()
+            {
+                var keys = Keys;
+                var entries = new global::System.Collections.Generic.List<global::System.Collections.Generic.KeyValuePair<TKey, TValue>>(keys.Count);
+                foreach (var key in keys)
+                {
+                    _api.Cancellation.ThrowIfCancellationRequested();
+                    entries.Add(new(key, this[key]));
+                }
+                return entries;
+            }
+            /// <summary>Iterates every key/value entry in this dictionary and runs <paramref name="action"/>.</summary>
+            public global::TrainerStudio.Core.IterationResult<global::System.Collections.Generic.KeyValuePair<TKey, TValue>> ForEachEntry(global::System.Action<TKey, TValue> action, bool continueOnError = false)
+            {
+                global::System.ArgumentNullException.ThrowIfNull(action);
+                return global::TrainerStudio.Core.Iteration.ForEach(AllEntries(), (entry, _) => action(entry.Key, entry.Value), continueOnError, _api.Cancellation);
+            }
         }
         internal static partial class GameRuntime
         {

@@ -207,13 +207,15 @@ internal sealed class InternalMenuSurface : IDisposable
 
     public void PublishDrawing(DrawingFrame? frame, long deadline, Guid? runId = null)
     {
-        // The broker validated this complete frame before it reached the host. Write the packed
-        // commands in one operation; the Present thread can skip an in-progress publication.
-        int count = frame?.Commands.Count ?? 0;
+        // The broker validated this complete frame before it reached the host. Lower extended
+        // primitives to the native shared-memory base primitives (line, box, circle, text) so
+        // DX9/DX11/DX12/OpenGL render every shape without breaking the 576-byte binary ABI.
+        var expanded = ExpandForNative(frame);
+        int count = expanded.Count;
         int byteCount = count * CommandSize;
         if (byteCount > commandBuffer.Length) commandBuffer = new byte[byteCount];
         for (int i = 0; i < count; ++i)
-            Encode(frame!.Commands[i], commandBuffer.AsSpan(i * CommandSize, CommandSize));
+            Encode(expanded[i], commandBuffer.AsSpan(i * CommandSize, CommandSize));
         if (drawingSequence >= int.MaxValue - 2) drawingSequence = 0;
         view.Write(DrawOffset, ++drawingSequence);
         Thread.MemoryBarrier();
@@ -232,6 +234,91 @@ internal sealed class InternalMenuSurface : IDisposable
         if (byteCount > 0) view.WriteArray(DrawOffset + HeaderSize, commandBuffer, 0, byteCount);
         Thread.MemoryBarrier();
         view.Write(DrawOffset, ++drawingSequence);
+    }
+
+    private static List<DrawingCommand> ExpandForNative(DrawingFrame? frame)
+    {
+        var output = new List<DrawingCommand>();
+        if (frame is null || frame.Commands.Count == 0) return output;
+        void Emit(DrawingCommand cmd)
+        {
+            if (output.Count < DrawingValidation.MaximumCommands) output.Add(cmd);
+        }
+        foreach (var cmd in frame.Commands)
+        {
+            if (output.Count >= DrawingValidation.MaximumCommands) break;
+            switch (cmd.Kind)
+            {
+                case "line" or "box" or "circle":
+                    Emit(cmd);
+                    break;
+                case "text":
+                    if (!string.IsNullOrEmpty(cmd.Background))
+                    {
+                        double approxW = Math.Max(20, cmd.Text.Length * cmd.FontSize * 0.62) + 10;
+                        double approxH = cmd.FontSize + 6;
+                        double bx = cmd.Align == "center" ? cmd.X - approxW * 0.5 : cmd.Align == "right" ? cmd.X - approxW : cmd.X;
+                        Emit(new("box", X: bx, Y: cmd.Y, Width: approxW, Height: approxH, Color: cmd.Background, Filled: true));
+                        Emit(cmd with { X = bx + 5, Y = cmd.Y + 3, Background = null });
+                    }
+                    else
+                    {
+                        Emit(cmd);
+                    }
+                    break;
+                case "cornerBox":
+                {
+                    double x = cmd.X, y = cmd.Y, w = cmd.Width, h = cmd.Height;
+                    double cl = Math.Min(cmd.CornerLength ?? Math.Max(6, Math.Min(w, h) * 0.25), Math.Min(w, h) * 0.45);
+                    double t = cmd.Thickness;
+                    Emit(new("line", X: x, Y: y, X2: x + cl, Y2: y, Color: cmd.Color, Thickness: t));
+                    Emit(new("line", X: x, Y: y, X2: x, Y2: y + cl, Color: cmd.Color, Thickness: t));
+                    Emit(new("line", X: x + w - cl, Y: y, X2: x + w, Y2: y, Color: cmd.Color, Thickness: t));
+                    Emit(new("line", X: x + w, Y: y, X2: x + w, Y2: y + cl, Color: cmd.Color, Thickness: t));
+                    Emit(new("line", X: x, Y: y + h, X2: x + cl, Y2: y + h, Color: cmd.Color, Thickness: t));
+                    Emit(new("line", X: x, Y: y + h - cl, X2: x, Y2: y + h, Color: cmd.Color, Thickness: t));
+                    Emit(new("line", X: x + w - cl, Y: y + h, X2: x + w, Y2: y + h, Color: cmd.Color, Thickness: t));
+                    Emit(new("line", X: x + w, Y: y + h - cl, X2: x + w, Y2: y + h, Color: cmd.Color, Thickness: t));
+                    break;
+                }
+                case "crosshair":
+                {
+                    double r = cmd.Radius > 0 ? cmd.Radius : 10, g = cmd.Gap ?? 4, t = cmd.Thickness;
+                    Emit(new("line", X: cmd.X - g - r, Y: cmd.Y, X2: cmd.X - g, Y2: cmd.Y, Color: cmd.Color, Thickness: t));
+                    Emit(new("line", X: cmd.X + g, Y: cmd.Y, X2: cmd.X + g + r, Y2: cmd.Y, Color: cmd.Color, Thickness: t));
+                    Emit(new("line", X: cmd.X, Y: cmd.Y - g - r, X2: cmd.X, Y2: cmd.Y - g, Color: cmd.Color, Thickness: t));
+                    Emit(new("line", X: cmd.X, Y: cmd.Y + g, X2: cmd.X, Y2: cmd.Y + g + r, Color: cmd.Color, Thickness: t));
+                    Emit(new("circle", X: cmd.X, Y: cmd.Y, Radius: 1.5, Color: cmd.Color, Filled: true));
+                    break;
+                }
+                case "healthBar" or "progressBar":
+                {
+                    double max = Math.Max(0.0001, cmd.Max ?? 100);
+                    double ratio = Math.Clamp((cmd.Current ?? 0) / max, 0, 1);
+                    string fillColor = cmd.Kind == "healthBar"
+                        ? (ratio > 0.6 ? "#22C55E" : ratio > 0.3 ? "#F59E0B" : "#EF4444")
+                        : cmd.Color;
+                    string bgColor = cmd.Background ?? "#090D14E0";
+                    Emit(new("box", X: cmd.X - 1, Y: cmd.Y - 1, Width: cmd.Width + 2, Height: cmd.Height + 2, Color: bgColor, Filled: true));
+                    if (ratio > 0)
+                        Emit(new("box", X: cmd.X, Y: cmd.Y, Width: cmd.Width * ratio, Height: cmd.Height, Color: fillColor, Filled: true));
+                    Emit(new("box", X: cmd.X - 1, Y: cmd.Y - 1, Width: cmd.Width + 2, Height: cmd.Height + 2, Color: "#FFFFFF40", Thickness: 1));
+                    break;
+                }
+                case "polygon":
+                {
+                    if (cmd.Points is { Count: >= 2 } pts)
+                    {
+                        for (int i = 0; i < pts.Count - 1; i++)
+                            Emit(new("line", X: pts[i].X, Y: pts[i].Y, X2: pts[i + 1].X, Y2: pts[i + 1].Y, Color: cmd.Color, Thickness: cmd.Thickness));
+                        if (cmd.Filled && pts.Count >= 3)
+                            Emit(new("line", X: pts[^1].X, Y: pts[^1].Y, X2: pts[0].X, Y2: pts[0].Y, Color: cmd.Color, Thickness: cmd.Thickness));
+                    }
+                    break;
+                }
+            }
+        }
+        return output;
     }
 
     private static void Encode(DrawingCommand command, Span<byte> buffer)

@@ -37,6 +37,22 @@ public sealed class UnrealGame
     /// <summary>The first live object of a class, or null when none is loaded.</summary>
     public UnrealObject? FindObject(string className, string? nameContains = null) => FindObjects(className, nameContains, 0, 1).FirstOrDefault();
 
+    /// <summary>Auto-paginates every live object matching <paramref name="className"/> and optional <paramref name="nameContains"/>.</summary>
+    public IReadOnlyList<UnrealObject> AllObjects(string className, string? nameContains = null, bool includeDefaults = false, int maxCount = Iteration.DefaultMaxItems) =>
+        Iteration.IteratePages(
+            (offset, limit) => FindObjects(className, nameContains, offset, limit, includeDefaults),
+            pageSize: UnrealValidation.MaximumPage,
+            maxItems: maxCount,
+            cancellation: api.Cancellation);
+
+    /// <summary>Iterates every live object of <paramref name="className"/> and runs <paramref name="action"/>, returning all visited objects.</summary>
+    public IterationResult<UnrealObject> ForEachObject(string className, Action<UnrealObject, int> action, string? nameContains = null, bool includeDefaults = false, bool continueOnError = false, int maxCount = Iteration.DefaultMaxItems) =>
+        Iteration.ForEach(AllObjects(className, nameContains, includeDefaults, maxCount), action, continueOnError, api.Cancellation);
+
+    /// <summary>Collects and transforms every live object of <paramref name="className"/> into a composable result.</summary>
+    public IterationResult<TResult> SelectObjects<TResult>(string className, Func<UnrealObject, TResult> selector, string? nameContains = null, bool includeDefaults = false, Func<UnrealObject, bool>? where = null, bool continueOnError = false, int maxCount = Iteration.DefaultMaxItems) =>
+        Iteration.Collect(AllObjects(className, nameContains, includeDefaults, maxCount), selector, where, continueOnError, api.Cancellation);
+
     /// <summary>One object by exact name or path name, e.g. "/Game/Maps/Arena.Arena:PersistentLevel.BP_Player_C_0".</summary>
     public UnrealObject GetObject(string nameOrPath, string? className = null) =>
         Objects(Call(new(UnrealOperation.FindObjects, module, sha256) { ClassName = className, Name = nameOrPath, Exact = true, Count = 2 })) switch
@@ -135,6 +151,58 @@ public sealed class UnrealObject
 
     /// <summary>The element count of a TArray property.</summary>
     public int Count(string path) => Read(path).Count ?? throw new InvalidOperationException($"{path} is not an array property.");
+
+    /// <summary>Reads all scalar/enum/bool elements of a TArray property up to <paramref name="maxElements"/>.</summary>
+    public IReadOnlyList<T> ReadArray<T>(string arrayPath, int maxElements = 4096) where T : struct
+    {
+        if (maxElements < 1) throw new ArgumentOutOfRangeException(nameof(maxElements), "Choose at least 1 element.");
+        int total = Math.Min(Count(arrayPath), maxElements);
+        var values = new List<T>(total);
+        for (int i = 0; i < total; i++)
+        {
+            game.Api.Cancellation.ThrowIfCancellationRequested();
+            values.Add(Get<T>($"{arrayPath}[{i}]"));
+        }
+        return values;
+    }
+
+    /// <summary>Reads all non-null object references from a TArray of object pointers up to <paramref name="maxElements"/>.</summary>
+    public IReadOnlyList<UnrealObject> ReadObjectArray(string arrayPath, int maxElements = 4096, bool includeNulls = false)
+    {
+        if (maxElements < 1) throw new ArgumentOutOfRangeException(nameof(maxElements), "Choose at least 1 element.");
+        int total = Math.Min(Count(arrayPath), maxElements);
+        var items = new List<UnrealObject>(total);
+        for (int i = 0; i < total; i++)
+        {
+            game.Api.Cancellation.ThrowIfCancellationRequested();
+            if (GetObject($"{arrayPath}[{i}]") is { } obj) items.Add(obj);
+            else if (includeNulls) items.Add(null!);
+        }
+        return items;
+    }
+
+    /// <summary>Iterates every element of a TArray property by index and passes the raw <see cref="UnrealValue"/> to <paramref name="action"/>.</summary>
+    public IterationResult<UnrealValue> ForEachElement(string arrayPath, Action<int, UnrealValue> action, int maxElements = 4096, bool continueOnError = false)
+    {
+        ArgumentNullException.ThrowIfNull(action);
+        if (maxElements < 1) throw new ArgumentOutOfRangeException(nameof(maxElements), "Choose at least 1 element.");
+        int total = Math.Min(Count(arrayPath), maxElements);
+        var values = new List<UnrealValue>(total);
+        var errors = new List<string>();
+        for (int i = 0; i < total; i++)
+        {
+            game.Api.Cancellation.ThrowIfCancellationRequested();
+            try
+            {
+                var value = Read($"{arrayPath}[{i}]");
+                values.Add(value);
+                action(i, value);
+            }
+            catch (OperationCanceledException) { throw; }
+            catch (Exception ex) when (continueOnError) { errors.Add($"[{i}] {ex.Message}"); }
+        }
+        return new(values, errors, total);
+    }
 
     /// <summary>Writes a numeric, enum or bool property and returns the value read back.</summary>
     public T Set<T>(string path, T value) where T : struct =>

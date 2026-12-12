@@ -173,4 +173,34 @@ public sealed class DrawingApiTests
         var global = await service.GetCompletionsAsync("Dra", 3);
         Assert.Contains(global!.Items, item => item.Text == "Draw" && item.Description.Contains("attached game", StringComparison.Ordinal));
     }
+
+    [Fact]
+    public void EnhancedDrawingPrimitivesValidateAndRoundTrip()
+    {
+        var frames = new List<DrawingFrame>();
+        var drawing = new ScriptDrawing(frame => frames.Add(frame), () => { });
+        drawing.BeginFrame(1280, 720, 1000);
+        drawing.CornerBox(100, 120, 80, 140, "#EF4444", thickness: 2f, cornerLength: 16f);
+        drawing.HealthBar(92, 120, 6, 140, 75, 100);
+        drawing.ProgressBar(16, 16, 180, 14, 60, 100, "#38BDF8", "Stamina");
+        drawing.CenterCrosshair(10, "#22C55E", gap: 4);
+        drawing.Polygon([(10f, 10f), (40f, 10f), (25f, 40f)], "#FACC15", filled: true);
+        drawing.Label(140, 100, "Boss · 75 HP", "#F8FAFC");
+        drawing.Tracer(140, 260, "#EF4444");
+        drawing.EspBox(300, 120, 70, 130, "Guard", 0.8f, "#EF4444", showTracer: true);
+        drawing.Radar(1160, 120, 64, [(10f, -15f, "#EF4444")]);
+        drawing.Present();
+
+        var frame = Assert.Single(frames);
+        DrawingValidation.Validate(frame);
+        Assert.Contains(frame.Commands, c => c.Kind == "cornerBox");
+        Assert.Contains(frame.Commands, c => c.Kind == "healthBar");
+        Assert.Contains(frame.Commands, c => c.Kind == "progressBar");
+        Assert.Contains(frame.Commands, c => c.Kind == "crosshair");
+        Assert.Contains(frame.Commands, c => c.Kind == "polygon");
+
+        var projected = drawing.Project3D(0, 0, 10, 0, 0, 0, 0, 0, 90, 1280, 720);
+        Assert.NotNull(projected);
+    }
 }
+

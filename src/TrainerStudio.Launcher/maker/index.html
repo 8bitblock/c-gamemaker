@@ -122,11 +122,12 @@
             <button id="insert-draw-esp" class="small" title="Insert one-line 3D-projected internal ESP + health bar + tracer">+ draw.esp</button>
             <button id="insert-draw-crosshair" class="small" title="Insert center-screen tactical crosshair">+ crosshair</button>
             <button id="insert-draw-text" class="small" title="Insert contrast-backed internal HUD text using pos &amp; camera">+ draw.text</button>
+            <button id="insert-iterate" class="small" title="Insert composable C# iteration snippet to loop over all items/objects and transform results">+ Iterate</button>
             <button id="insert-report-state" class="small">+ ReportState</button>
             <button id="insert-log" class="small">+ Log</button>
             <button id="format-script" class="small" title="Cleanly format script indentation and spacing">Format</button>
             <button id="toggle-drawing-preview" class="small" title="Open or refresh the live internal drawing preview viewport">Drawing preview</button>
-            <button id="open-dsl-guide" class="small" title="Quick reference and copyable snippets for pos, camera, draw, and shorthand inputs">? Keywords</button>
+            <button id="open-dsl-guide" class="small" title="Quick reference and copyable snippets for pos, camera, draw, iteration, and shorthand inputs">? Keywords</button>
           </div>
           <div id="readonly-note" class="note" hidden></div>
           <div id="recipe-editor" class="recipe-editor" hidden>
@@ -178,6 +179,43 @@
                 </label>
                 <button id="draw-pos-step" type="button" class="small" title="Step pos.forward(4) in the preview">Step +4m</button>
                 <button id="draw-pos-reset" type="button" class="small ghost" title="Reset preview camera and player position">Reset</button>
+              </div>
+              <div class="drawing-render-options" data-testid="drawing-render-options" aria-label="Live rendering options">
+                <label class="draw-ctrl" title="Overlay opacity">
+                  <span>Opacity <output id="render-opt-opacity-val" class="mono">100%</output></span>
+                  <input id="render-opt-opacity" type="range" min="25" max="100" step="5" value="100" aria-label="Render opacity">
+                </label>
+                <label class="draw-ctrl" title="Stroke and HUD text scale">
+                  <span>Scale <output id="render-opt-scale-val" class="mono">1.00×</output></span>
+                  <input id="render-opt-scale" type="range" min="75" max="175" step="5" value="100" aria-label="Render scale">
+                </label>
+                <label class="draw-opt-select" title="Override ESP box style across all drawn boxes">
+                  <span>ESP style</span>
+                  <select id="render-opt-esp-style" aria-label="ESP box style">
+                    <option value="auto">Auto</option>
+                    <option value="corner">Corner Box</option>
+                    <option value="box">Full Box</option>
+                    <option value="minimal">Minimal</option>
+                  </select>
+                </label>
+                <label class="draw-opt-select" title="Limit overlay paint rate to save CPU/GPU">
+                  <span>FPS cap</span>
+                  <select id="render-opt-fps-cap" aria-label="Render FPS cap">
+                    <option value="0">Uncapped</option>
+                    <option value="30">30 FPS</option>
+                    <option value="60" selected>60 FPS</option>
+                    <option value="120">120 FPS</option>
+                  </select>
+                </label>
+                <label class="draw-opt-check" title="Draw high-contrast dark outlines behind lines, boxes, and crosshairs">
+                  <input id="render-opt-outlines" type="checkbox" checked>
+                  <span>Outlines</span>
+                </label>
+                <label class="draw-opt-check" title="Show 3D perspective floor grid and horizon in the preview viewport">
+                  <input id="render-opt-grid" type="checkbox" checked>
+                  <span>3D Grid</span>
+                </label>
+                <button id="render-opt-reset" type="button" class="small ghost" title="Reset rendering options to defaults">Defaults</button>
               </div>
             </div>
           </div>

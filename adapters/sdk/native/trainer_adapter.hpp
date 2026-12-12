@@ -5,6 +5,7 @@
 #include <winrt/Windows.Data.Json.h>
 #include <string>
 #include <algorithm>
+#include "ts_iteration_engine.hpp"
 
 namespace ts {
 using winrt::Windows::Data::Json::JsonObject;

@@ -61,6 +61,7 @@
           </select>
         </div>
         <button id="switch-to-game-menu" class="button subtle" type="button" hidden>Use game menu</button>
+        <button id="toggle-render-options" class="button subtle" type="button" aria-expanded="false" title="Configure live overlay rendering options (opacity, scale, ESP style, outlines, 3D grid)">Render options</button>
         <span id="overlay-style-description" class="overlay-style-description"></span>
         <span id="overlay-preferences-status" role="status" aria-live="polite"></span>
       </div>
@@ -76,9 +77,47 @@
             <span id="launcher-drawing-meta" class="launcher-drawing-meta">Ready</span>
           </div>
           <div class="launcher-drawing-actions">
+            <button id="launcher-drawing-sample" class="button subtle" type="button" title="Preview how your current rendering options look on ESP, health bars, crosshairs, and HUD elements">Test sample</button>
             <button id="launcher-drawing-clear" class="button subtle" type="button">Clear</button>
             <button id="launcher-drawing-hide" class="button subtle" type="button">Hide</button>
           </div>
+        </div>
+        <div class="launcher-render-options" data-testid="launcher-render-options" aria-label="Overlay rendering options">
+          <label class="launcher-opt-range">
+            <span>Opacity <output id="launcher-opt-opacity-val">100%</output></span>
+            <input id="launcher-opt-opacity" type="range" min="25" max="100" step="5" value="100" aria-label="Overlay opacity">
+          </label>
+          <label class="launcher-opt-range">
+            <span>Scale <output id="launcher-opt-scale-val">1.00×</output></span>
+            <input id="launcher-opt-scale" type="range" min="75" max="175" step="5" value="100" aria-label="Overlay scale">
+          </label>
+          <label class="launcher-opt-select">
+            <span>ESP style</span>
+            <select id="launcher-opt-esp-style" aria-label="Launcher ESP box style">
+              <option value="auto">Auto</option>
+              <option value="corner">Corner Box</option>
+              <option value="box">Full Box</option>
+              <option value="minimal">Minimal</option>
+            </select>
+          </label>
+          <label class="launcher-opt-select">
+            <span>FPS cap</span>
+            <select id="launcher-opt-fps-cap" aria-label="Launcher render FPS cap">
+              <option value="0">Uncapped</option>
+              <option value="30">30 FPS</option>
+              <option value="60" selected>60 FPS</option>
+              <option value="120">120 FPS</option>
+            </select>
+          </label>
+          <label class="launcher-opt-check">
+            <input id="launcher-opt-outlines" type="checkbox" checked>
+            <span>Outlines</span>
+          </label>
+          <label class="launcher-opt-check">
+            <input id="launcher-opt-grid" type="checkbox" checked>
+            <span>3D Grid</span>
+          </label>
+          <button id="launcher-opt-reset" class="button subtle" type="button">Reset</button>
         </div>
         <div class="launcher-drawing-stage">
           <canvas id="launcher-drawing-canvas" data-testid="launcher-drawing-canvas" width="640" height="360" aria-label="Live internal drawing canvas"></canvas>

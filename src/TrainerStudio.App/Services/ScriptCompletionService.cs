@@ -45,10 +45,14 @@ public sealed partial class ScriptCompletionService : IDisposable
         ["Log"] = "Print a value in Maker's script output and Launcher's script results.",
         ["AssetPath"] = "Find an included project file by its relative name. Example: File.ReadAllText(AssetPath(\"settings.json\")).",
         ["ReportState"] = "Display a value read back from the target in Launcher, separately from script execution state.",
-        ["Draw"] = "Draw lines, boxes, circles and text over the attached game. Call BeginFrame(width, height), add primitives, then Present(). Coordinates use the viewport's top-left origin. FromWorldToScreen adapts a helper's projected point; it does not read a camera.",
+        ["Draw"] = "Draw lines, boxes, corner boxes, circles, health/progress bars, crosshairs, polygons, tracers, ESP overlays and text over the attached game. Call BeginFrame(width, height), add primitives (Line, Box, CornerBox, Circle, HealthBar, ProgressBar, Crosshair, Polygon, Text, Label, EspBox, Radar), then Present(). Coordinates use the viewport's top-left origin. FromWorldToScreen and Project3D project world points.",
         ["Delay"] = "Wait without blocking, with script cancellation. Example: await Delay(100).",
         ["Repeat"] = "Run an action a fixed number of times, waiting between calls. Example: await Repeat(10, 100, () => Log(\"Tick\")). Async actions are awaited; calls never overlap. Stop and the script deadline cancel the wait; an error stops the sequence.",
         ["WaitUntil"] = "Wait for a read-only condition, with cancellation. Example: if (!await WaitUntil(() => game.Player.Exists(), 10000)) { Log(\"Enter a match first.\"); return; }. Returns false on timeout; checks every 100 ms by default.",
+        ["IteratePages"] = "Auto-paginate any offset/limit API until exhausted or maxItems is reached. Example: var all = IteratePages((offset, limit) => game.Project.Find(offset: offset, count: limit), pageSize: 200).",
+        ["ForEach"] = "Iterate through every item in a collection or catalog, execute an action with index, and return a composable IterationResult. Pass continueOnError: true to collect errors without aborting.",
+        ["ForEachAsync"] = "Asynchronously iterate through every item with an optional delay between items. Example: await ForEachAsync(items, async (item, i) => { Log(item); await Delay(20); }, continueOnError: true).",
+        ["Collect"] = "Filter and transform any sequence into a composable IterationResult you can chain with .Filter(), .Map(), .Apply(), .GroupByKey(), or .ToSummary(). Example: Collect(game.Project.All(), e => e.Name, e => e.Kind == \"Item\").",
         ["Cancellation"] = "The script stop token. Check Cancellation.ThrowIfCancellationRequested() in long-running loops.",
         ["Inputs"] = "Create inputs in one script line, then use the returned value in your logic. Examples: Inputs.Text(\"name\", \"\"); Inputs.Toggle(\"enabled\", true); Inputs.Choice(\"mode\", \"Normal\", new[] { \"Normal\", \"Fast\" }); Inputs.Number<int>(\"amount\", 100); Inputs.Slider(\"amount\", 100, 0, 1000, 1). Use literal settings; an optional label names the displayed input."
     };

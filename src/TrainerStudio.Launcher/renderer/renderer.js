@@ -504,29 +504,73 @@ async function openTrainer(id, navigation = ++navigationVersion) {
     if (currentView() && selected === id && !overlayMode) $('back').focus();
   } catch (error) { if (currentView()) throw error; }
 }
-function renderLauncherDrawingFrame(payload) {
+let lastLauncherDrawingPayload = null;
+function buildLauncherSampleFrame() {
+  return {
+    controlName: 'Render preview sample',
+    frame: {
+      width: 640,
+      height: 360,
+      lifetimeMilliseconds: 2000,
+      commands: [
+        { kind: 'cornerBox', x: 252, y: 112, width: 76, height: 132, color: '#EF4444', thickness: 2, cornerLength: 16, outline: true },
+        { kind: 'healthBar', x: 242, y: 112, width: 6, height: 132, current: 78, max: 100, color: '#22C55E', background: '#0F172AC8' },
+        { kind: 'line', x: 320, y: 356, x2: 290, y2: 244, color: '#EF4444', thickness: 1.5, outline: true },
+        { kind: 'text', x: 290, y: 90, text: 'Boss · 14m · 78 HP', color: '#F8FAFC', fontSize: 11, align: 'center', background: '#0F172AD8' },
+        { kind: 'progressBar', x: 18, y: 18, width: 170, height: 16, current: 86, max: 100, color: '#38BDF8', text: 'Shield 86%', background: '#0F172AD0' },
+        { kind: 'crosshair', x: 320, y: 180, radius: 10, gap: 4, color: '#22C55E', thickness: 1.5, outline: true }
+      ]
+    }
+  };
+}
+function syncLauncherRenderOptions(options) {
+  const opts = options || window.TrainerDrawingOptions?.get() || { opacity: 1, scale: 1, espStyle: 'auto', outlines: true, showGrid: true, fpsCap: 60 };
+  const opacityInput = $('launcher-opt-opacity'), opacityVal = $('launcher-opt-opacity-val');
+  const scaleInput = $('launcher-opt-scale'), scaleVal = $('launcher-opt-scale-val');
+  const styleSelect = $('launcher-opt-esp-style'), fpsSelect = $('launcher-opt-fps-cap');
+  const outlinesCheck = $('launcher-opt-outlines'), gridCheck = $('launcher-opt-grid');
+  if (opacityInput && document.activeElement !== opacityInput) opacityInput.value = String(Math.round(opts.opacity * 100));
+  if (opacityVal) opacityVal.textContent = `${Math.round(opts.opacity * 100)}%`;
+  if (scaleInput && document.activeElement !== scaleInput) scaleInput.value = String(Math.round(opts.scale * 100));
+  if (scaleVal) scaleVal.textContent = `${opts.scale.toFixed(2)}×`;
+  if (styleSelect) styleSelect.value = opts.espStyle || 'auto';
+  if (fpsSelect) fpsSelect.value = String(opts.fpsCap ?? 60);
+  if (outlinesCheck) outlinesCheck.checked = opts.outlines !== false;
+  if (gridCheck) gridCheck.checked = opts.showGrid !== false;
+}
+function renderLauncherDrawingFrame(payload, scrollIntoView = true) {
   const panel = $('launcher-drawing-panel');
   const canvas = $('launcher-drawing-canvas');
   const meta = $('launcher-drawing-meta');
   if (!panel || !canvas || !payload?.frame) return;
   if (payload.trainerId && selected && payload.trainerId !== selected) return;
+  lastLauncherDrawingPayload = payload;
   const frame = payload.frame;
+  const opts = window.TrainerDrawingOptions?.get() || { opacity: 1, scale: 1, espStyle: 'auto', outlines: true, showGrid: true, fpsCap: 60 };
   panel.hidden = false;
+  $('toggle-render-options')?.setAttribute('aria-expanded', 'true');
+  const stats = window.TrainerDrawingEngine?.renderPreviewViewport(canvas, frame, opts);
   const cmdCount = Array.isArray(frame.commands) ? frame.commands.length : 0;
   const label = payload.controlName ? `${payload.controlName} · ` : '';
+  const styleLabel = opts.espStyle && opts.espStyle !== 'auto' ? ` · ${opts.espStyle}` : '';
+  const timingLabel = stats && Number.isFinite(stats.elapsedMs) ? ` · ${stats.elapsedMs.toFixed(1)}ms` : '';
   if (meta) {
-    meta.textContent = `${label}${cmdCount} draw cmd${cmdCount === 1 ? '' : 's'} · ${frame.width || 640}×${frame.height || 360}`;
+    meta.textContent = `${label}${cmdCount} draw cmd${cmdCount === 1 ? '' : 's'} · ${frame.width || 640}×${frame.height || 360}${styleLabel}${timingLabel}`;
   }
-  window.TrainerDrawingEngine?.renderPreviewViewport(canvas, frame);
-  panel.scrollIntoView?.({ behavior: 'smooth', block: 'nearest' });
+  if (scrollIntoView) panel.scrollIntoView?.({ behavior: 'smooth', block: 'nearest' });
 }
 function clearLauncherDrawingPanel(hidePanel = false) {
   const panel = $('launcher-drawing-panel');
   const canvas = $('launcher-drawing-canvas');
   const meta = $('launcher-drawing-meta');
-  if (canvas) window.TrainerDrawingEngine?.renderPreviewViewport(canvas, null);
+  lastLauncherDrawingPayload = null;
+  const opts = window.TrainerDrawingOptions?.get() || { opacity: 1, scale: 1, espStyle: 'auto', outlines: true, showGrid: true, fpsCap: 60 };
+  if (canvas) window.TrainerDrawingEngine?.renderPreviewViewport(canvas, null, opts);
   if (meta) meta.textContent = 'Cleared';
-  if (panel && hidePanel) panel.hidden = true;
+  if (panel && hidePanel) {
+    panel.hidden = true;
+    $('toggle-render-options')?.setAttribute('aria-expanded', 'false');
+  }
 }
 function showLibrary() {
   const previous = selected;
@@ -1358,8 +1402,54 @@ api.onEvent(event => {
   else if (['session.exited', 'worker.disconnected'].includes(event.name)) { invalidateScriptSession(); clearLauncherDrawingPanel(true); runtime = {}; updateConnection(); showToast('The game session ended. Trainer execution stopped; previous one-shot changes may remain.'); void refreshLibrary(); }
   else if (event.name === 'launcher.error') { showToast(event.data, true); void refreshStatus(); }
 });
+$('toggle-render-options')?.addEventListener('click', () => {
+  const panel = $('launcher-drawing-panel');
+  if (!panel) return;
+  if (panel.hidden) {
+    renderLauncherDrawingFrame(lastLauncherDrawingPayload || buildLauncherSampleFrame());
+  } else {
+    panel.hidden = true;
+    $('toggle-render-options')?.setAttribute('aria-expanded', 'false');
+  }
+});
+$('launcher-drawing-sample')?.addEventListener('click', () => renderLauncherDrawingFrame(buildLauncherSampleFrame(), false));
 $('launcher-drawing-clear')?.addEventListener('click', () => clearLauncherDrawingPanel(false));
 $('launcher-drawing-hide')?.addEventListener('click', () => clearLauncherDrawingPanel(true));
+syncLauncherRenderOptions();
+window.TrainerDrawingOptions?.subscribe(opts => {
+  syncLauncherRenderOptions(opts);
+  const panel = $('launcher-drawing-panel');
+  if (panel && !panel.hidden) {
+    if (lastLauncherDrawingPayload) renderLauncherDrawingFrame(lastLauncherDrawingPayload, false);
+    else if ($('launcher-drawing-canvas')) window.TrainerDrawingEngine?.renderPreviewViewport($('launcher-drawing-canvas'), null, opts);
+  }
+});
+$('launcher-opt-opacity')?.addEventListener('input', event => {
+  const pct = Number(event.currentTarget.value);
+  if ($('launcher-opt-opacity-val')) $('launcher-opt-opacity-val').textContent = `${pct}%`;
+  window.TrainerDrawingOptions?.update({ opacity: pct / 100 });
+});
+$('launcher-opt-scale')?.addEventListener('input', event => {
+  const pct = Number(event.currentTarget.value);
+  if ($('launcher-opt-scale-val')) $('launcher-opt-scale-val').textContent = `${(pct / 100).toFixed(2)}×`;
+  window.TrainerDrawingOptions?.update({ scale: pct / 100 });
+});
+$('launcher-opt-esp-style')?.addEventListener('change', event => {
+  window.TrainerDrawingOptions?.update({ espStyle: event.currentTarget.value });
+});
+$('launcher-opt-fps-cap')?.addEventListener('change', event => {
+  window.TrainerDrawingOptions?.update({ fpsCap: Number(event.currentTarget.value) });
+});
+$('launcher-opt-outlines')?.addEventListener('change', event => {
+  window.TrainerDrawingOptions?.update({ outlines: event.currentTarget.checked });
+});
+$('launcher-opt-grid')?.addEventListener('change', event => {
+  window.TrainerDrawingOptions?.update({ showGrid: event.currentTarget.checked });
+});
+$('launcher-opt-reset')?.addEventListener('click', () => {
+  window.TrainerDrawingOptions?.reset();
+  showToast('Overlay render options reset to defaults.');
+});
 window.addEventListener('unload', () => { overlayMotionRevision++; overlayMotion?.cancel(); notifications?.destroy(); if (keybindControl) void api.keybindEditing(false); });
 setGameMenuMode(gameMenuMode, internalMenuMode);
 void refreshOverlayPreferences();

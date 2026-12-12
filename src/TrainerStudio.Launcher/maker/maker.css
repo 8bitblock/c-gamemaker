@@ -150,3 +150,64 @@ dialog{background:var(--panel);color:var(--text);border:1px solid var(--ui-borde
   .hustle-lock-results [data-key="yomi-mp-move"] { order: -2; }
   .hustle-lock-results [data-key="yomi-mp-prediction"] { order: -1; }
 }
+
+.editor-workspace-split { display: flex; flex: 1; min-height: 340px; gap: 12px; }
+.editor-workspace-split > .editor { flex: 1 1 50%; min-width: 0; }
+.drawing-preview-card {
+  flex: 0 1 50%;
+  min-width: 360px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--panel);
+  overflow-y: auto;
+}
+.drawing-preview-card[hidden] { display: none; }
+.drawing-preview-head { flex: 0 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+.drawing-preview-title { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.drawing-preview-title strong { font-size: 12px; }
+.drawing-preview-title span { font-size: 11px; overflow-wrap: anywhere; }
+.drawing-preview-actions { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.drawing-preview-stage {
+  flex: 0 0 auto;
+  position: relative;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  overflow: hidden;
+  background: #090d16;
+  width: 100%;
+  min-height: 150px;
+  max-height: 240px;
+  aspect-ratio: 16 / 9;
+}
+.drawing-preview-stage canvas { display: block; width: 100%; height: 100%; object-fit: contain; }
+.drawing-preview-controls,
+.drawing-render-options {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  padding: 8px 10px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--ui-input, var(--bg));
+  font-size: 11px;
+  color: var(--muted);
+}
+.drawing-render-options { gap: 8px 12px; }
+.draw-ctrl { display: inline-flex; flex-direction: column; gap: 3px; min-width: 96px; flex: 1 1 100px; }
+.draw-ctrl > span { display: flex; justify-content: space-between; gap: 6px; font-variant-numeric: tabular-nums; }
+.draw-ctrl input[type="range"] { width: 100%; margin: 0; accent-color: var(--accent); cursor: pointer; }
+.draw-opt-select { display: inline-flex; align-items: center; gap: 5px; }
+.draw-opt-select select { padding: 3px 8px; font-size: 11px; min-height: 26px; width: auto; }
+.draw-opt-check { display: inline-flex; align-items: center; gap: 5px; cursor: pointer; color: var(--text); user-select: none; }
+.draw-opt-check input { accent-color: var(--accent); margin: 0; }
+@media (max-width: 1100px) {
+  .editor-workspace-split { flex-direction: column; }
+  .drawing-preview-card { flex: 0 0 auto; min-width: 0; }
+}
+

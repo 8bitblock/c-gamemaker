@@ -66,6 +66,16 @@ public sealed partial class MemorySession : IDisposable
         try { data = Read(address, count); return true; }
         catch (Win32Exception) { data = []; return false; }
     }
+    /// <summary>Reads directly into a caller-owned buffer without allocating. Used by the scanner's pooled chunk and refine passes.</summary>
+    public bool TryReadInto(ulong address, byte[] buffer, int count, Guid? expected = null)
+    {
+        if (count < 1 || count > 1024 * 1024 || count > buffer.Length) throw new ArgumentOutOfRangeException(nameof(count));
+        lock (gate)
+        {
+            Check(expected); ValidateRange(address, count);
+            return NativeMethods.ReadProcessMemory(handle, (nint)address, buffer, (nuint)count, out var read) && read == (nuint)count;
+        }
+    }
     public void Write(ulong address, byte[] bytes, Guid? expected = null, bool skipWhenPaused = false)
     {
         if (bytes.Length < 1 || bytes.Length > 1024 * 1024) throw new ArgumentOutOfRangeException(nameof(bytes));

@@ -18,6 +18,10 @@ public sealed class ScriptCompletionGlobals : ITrainerScriptApi
     public Task Repeat(int count, int intervalMilliseconds, Action action) => throw Unavailable();
     public Task Repeat(int count, int intervalMilliseconds, Func<Task> action) => throw Unavailable();
     public Task<bool> WaitUntil(Func<bool> condition, int timeoutMilliseconds = 10_000, int pollMilliseconds = 100) => throw Unavailable();
+    public IReadOnlyList<T> IteratePages<T>(Func<int, int, IReadOnlyList<T>> fetchPage, int pageSize = 64, int maxItems = 50_000) => throw Unavailable();
+    public IterationResult<T> ForEach<T>(IEnumerable<T> source, Action<T, int> action, bool continueOnError = false) => throw Unavailable();
+    public Task<IterationResult<T>> ForEachAsync<T>(IEnumerable<T> source, Func<T, int, Task> action, int delayMilliseconds = 0, bool continueOnError = false) => throw Unavailable();
+    public IterationResult<TResult> Collect<T, TResult>(IEnumerable<T> source, Func<T, TResult> selector, Func<T, bool>? where = null, bool continueOnError = false) => throw Unavailable();
     public T Read<T>(ulong address) where T : struct => throw Unavailable();
     public void Write<T>(ulong address, T value) where T : struct => throw Unavailable();
     public byte[] ReadBytes(ulong address, int count) => throw Unavailable();

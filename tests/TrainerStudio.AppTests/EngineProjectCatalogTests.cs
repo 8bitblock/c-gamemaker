@@ -105,4 +105,27 @@ public sealed class EngineProjectCatalogTests
         Assert.Equal(Catalog.Kinds, restored.Kinds);
         Assert.Equal(1, restored.GetByName("Object", "obj_player").RequireId());
     }
+
+    [Fact]
+    public void FullCatalogIterationAndIndexedLookupsSupportChainingAndWithClones()
+    {
+        Assert.Equal(4, Catalog.All().Count);
+        Assert.Equal(2, Catalog.All(kind: "Object").Count);
+        Assert.Equal(["obj_player", "obj_player_ship"], Catalog.SelectEntries(e => e.Name, kind: "Object"));
+        Assert.Equal(["spr_enemy"], Catalog.WhereEntries(e => e.Name.StartsWith("spr_", StringComparison.Ordinal)).Select(e => e.Name).ToArray());
+
+        var visited = new List<string>();
+        var result = Catalog.ForEach((entry, index) => visited.Add($"{index}:{entry.Name}"), kind: "Object", query: "player");
+        Assert.Equal(2, result.Count);
+        Assert.Equal(["0:obj_player", "1:obj_player_ship"], visited);
+
+        var updated = Catalog with
+        {
+            Entries = [..Catalog.Entries, new("Item", "itm_sword", "data.win/ITEM/99", 99)]
+        };
+        Assert.Equal(5, updated.All().Count);
+        Assert.Equal("itm_sword", updated.GetById("Item", 99).Name);
+        Assert.Throws<KeyNotFoundException>(() => Catalog.GetById("Item", 99));
+    }
 }
+

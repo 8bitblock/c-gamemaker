@@ -8,9 +8,16 @@ public sealed class UnrealPageCache(IUnrealMemory inner, int maximumPages = 16_3
 {
     private const int PageSize = 4096, DirectReadBytes = 16 * 1024;
     private readonly Dictionary<ulong, byte[]?> pages = [];
+    private ulong lastPage = ulong.MaxValue;
+    private byte[]? lastBytes;
 
     /// <summary>Forget cached pages. Call at the start of each request and after every write.</summary>
-    public void Clear() => pages.Clear();
+    public void Clear()
+    {
+        pages.Clear();
+        lastPage = ulong.MaxValue;
+        lastBytes = null;
+    }
 
     public bool TryRead(ulong address, Span<byte> destination)
     {
@@ -18,14 +25,32 @@ public sealed class UnrealPageCache(IUnrealMemory inner, int maximumPages = 16_3
         if (destination.Length > DirectReadBytes) return inner.TryRead(address, destination);
         ulong end = address + (ulong)destination.Length;
         if (end < address) return false;
-        for (ulong page = address & ~(ulong)(PageSize - 1); page < end; page += PageSize)
+        ulong firstPage = address & ~(ulong)(PageSize - 1);
+        if (firstPage == lastPage && lastBytes is not null && end <= firstPage + PageSize)
         {
-            if (!pages.TryGetValue(page, out var bytes))
+            lastBytes.AsSpan((int)(address - firstPage), destination.Length).CopyTo(destination);
+            return true;
+        }
+        for (ulong page = firstPage; page < end; page += PageSize)
+        {
+            byte[]? bytes;
+            if (page == lastPage)
+            {
+                bytes = lastBytes;
+            }
+            else if (!pages.TryGetValue(page, out bytes))
             {
                 if (pages.Count >= maximumPages) pages.Clear();
                 bytes = new byte[PageSize];
                 if (!inner.TryRead(page, bytes)) bytes = null;
                 pages[page] = bytes;
+                lastPage = page;
+                lastBytes = bytes;
+            }
+            else
+            {
+                lastPage = page;
+                lastBytes = bytes;
             }
             // An unreadable page can still hold a readable sub-range at an allocation edge; ask directly.
             if (bytes is null) return inner.TryRead(address, destination);
@@ -164,9 +189,8 @@ public static class UnrealRequestHandler
 
     internal static UnrealObjectInfo Info(UnrealReflection reflection, ulong obj, Guid sessionId)
     {
-        var chain = new List<string>();
-        for (ulong type = reflection.ClassOf(obj); type != 0 && chain.Count < 24; type = reflection.SuperOf(type)) chain.Add(reflection.ObjectName(type));
-        return new(new(obj, reflection.IndexOf(obj), sessionId), reflection.ObjectName(obj), chain.FirstOrDefault() ?? "<unknown>",
+        var chain = reflection.ClassChainOf(reflection.ClassOf(obj));
+        return new(new(obj, reflection.IndexOf(obj), sessionId), reflection.ObjectName(obj), chain.Count > 0 ? chain[0] : "<unknown>",
             reflection.PathName(obj), reflection.IsDefaultObject(obj)) { ClassChain = chain };
     }
 }

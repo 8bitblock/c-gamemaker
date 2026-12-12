@@ -1,5 +1,65 @@
 'use strict';
 
+(function () {
+  const STORAGE_KEY = 'trainerStudio.renderOptions.v1';
+  const DEFAULTS = Object.freeze({
+    opacity: 1,
+    scale: 1,
+    espStyle: 'auto',
+    outlines: true,
+    showGrid: true,
+    fpsCap: 60
+  });
+  const listeners = new Set();
+
+  function clampOptions(raw) {
+    if (!raw || typeof raw !== 'object') return { ...DEFAULTS };
+    const opacity = typeof raw.opacity === 'number' && Number.isFinite(raw.opacity) ? Math.max(0.25, Math.min(1, raw.opacity)) : DEFAULTS.opacity;
+    const scale = typeof raw.scale === 'number' && Number.isFinite(raw.scale) ? Math.max(0.75, Math.min(1.75, raw.scale)) : DEFAULTS.scale;
+    const espStyle = ['auto', 'corner', 'box', 'minimal'].includes(raw.espStyle) ? raw.espStyle : DEFAULTS.espStyle;
+    const outlines = raw.outlines === undefined ? DEFAULTS.outlines : Boolean(raw.outlines);
+    const showGrid = raw.showGrid === undefined ? DEFAULTS.showGrid : Boolean(raw.showGrid);
+    const fpsCap = [0, 30, 60, 120].includes(Number(raw.fpsCap)) ? Number(raw.fpsCap) : DEFAULTS.fpsCap;
+    return { opacity, scale, espStyle, outlines, showGrid, fpsCap };
+  }
+
+  function load() {
+    try {
+      const raw = window.localStorage?.getItem(STORAGE_KEY);
+      if (raw) return clampOptions(JSON.parse(raw));
+    } catch { /* ignore storage errors */ }
+    return { ...DEFAULTS };
+  }
+
+  let currentOptions = load();
+
+  function notify() {
+    const snapshot = { ...currentOptions };
+    for (const listener of listeners) {
+      try { listener(snapshot); } catch { /* ignore listener error */ }
+    }
+  }
+
+  function persist(next) {
+    currentOptions = clampOptions(next);
+    try { window.localStorage?.setItem(STORAGE_KEY, JSON.stringify(currentOptions)); } catch { /* ignore */ }
+    notify();
+    return { ...currentOptions };
+  }
+
+  window.TrainerDrawingOptions = Object.freeze({
+    defaults: DEFAULTS,
+    get() { return { ...currentOptions }; },
+    update(patch) { return persist({ ...currentOptions, ...(patch || {}) }); },
+    reset() { return persist({ ...DEFAULTS }); },
+    subscribe(listener) {
+      if (typeof listener !== 'function') return () => {};
+      listeners.add(listener);
+      return () => listeners.delete(listener);
+    }
+  });
+})();
+
 // Maker and Launcher expose the same Draw destination for the current
 // attachment. Native presentation (and any desktop fallback) is host-owned.
 window.createDrawingSettings = function (request, reportError) {

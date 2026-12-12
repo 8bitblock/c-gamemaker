@@ -188,6 +188,33 @@ public static partial class GameHelperGenerator
             public T ReadAt(int index) => GameField.Get<T>(Api, Bind(new() { Kind = ManagedElementSelection.Index, Index = index }));
             public T ReadKey(ManagedCollectionKey key) => GameField.Get<T>(Api, Bind(new() { Kind = ManagedElementSelection.Key, Key = key }));
             public ManagedCollectionResult Page(int offset = 0, int count = 64) => Api.ManagedCollection(new(GameRecipes.Parse(RecipeJson), offset, count));
+            public global::System.Collections.Generic.IReadOnlyList<ManagedCollectionItem> AllEntries(int maxItems = 10_000) =>
+                global::TrainerStudio.Core.Iteration.IteratePages((offset, limit) => Page(offset, limit).Items, pageSize: ManagedCollectionValidation.MaximumPageSize, maxItems: maxItems, cancellation: Api.Cancellation);
+            public global::System.Collections.Generic.IReadOnlyList<(int Index, T Value)> AllValues(int maxItems = 10_000)
+            {
+                var entries = AllEntries(maxItems);
+                var values = new global::System.Collections.Generic.List<(int Index, T Value)>(entries.Count);
+                for (int i = 0; i < entries.Count; i++)
+                {
+                    Api.Cancellation.ThrowIfCancellationRequested();
+                    if (entries[i].IsNull || !string.IsNullOrEmpty(entries[i].Error)) continue;
+                    values.Add((entries[i].Index, ReadAt(entries[i].Index)));
+                }
+                return values;
+            }
+            public global::TrainerStudio.Core.IterationResult<(int Index, T Value)> ForEach(global::System.Action<int, T> action, int maxItems = 10_000, bool continueOnError = false)
+            {
+                global::System.ArgumentNullException.ThrowIfNull(action);
+                return global::TrainerStudio.Core.Iteration.ForEach(AllValues(maxItems), (entry, _) => action(entry.Index, entry.Value), continueOnError, Api.Cancellation);
+            }
+            public global::System.Collections.Generic.IReadOnlyList<(int Index, T Value)> Where(global::System.Func<int, T, bool> predicate, int maxItems = 10_000)
+            {
+                global::System.ArgumentNullException.ThrowIfNull(predicate);
+                var matches = new global::System.Collections.Generic.List<(int Index, T Value)>();
+                foreach (var entry in AllValues(maxItems))
+                    if (predicate(entry.Index, entry.Value)) matches.Add(entry);
+                return matches;
+            }
             protected ManagedFieldRecipe Bind(ManagedElementSelector selector) => ManagedCollectionValidation.Bind(GameRecipes.Parse(RecipeJson), selector);
         }
         public sealed class GameCollectionValue<T> : GameReadOnlyCollectionValue<T> where T : struct
@@ -195,6 +222,25 @@ public static partial class GameHelperGenerator
             internal GameCollectionValue(ITrainerScriptApi api, string recipe) : base(api, recipe) { }
             public void SetAt(int index, T value) => GameField.Set(Api, Bind(new() { Kind = ManagedElementSelection.Index, Index = index }), value);
             public void SetKey(ManagedCollectionKey key, T value) => GameField.Set(Api, Bind(new() { Kind = ManagedElementSelection.Key, Key = key }), value);
+            public global::TrainerStudio.Core.IterationResult<(int Index, T Value)> SetAll(global::System.Func<int, T, T> transform, int maxItems = 10_000, bool continueOnError = false)
+            {
+                global::System.ArgumentNullException.ThrowIfNull(transform);
+                return global::TrainerStudio.Core.Iteration.Collect(AllValues(maxItems), entry =>
+                {
+                    T updated = transform(entry.Index, entry.Value);
+                    SetAt(entry.Index, updated);
+                    return (entry.Index, updated);
+                }, continueOnError: continueOnError, cancellation: Api.Cancellation);
+            }
+            public global::TrainerStudio.Core.IterationResult<(int Index, T Value)> SetWhere(global::System.Func<int, T, bool> predicate, T value, int maxItems = 10_000, bool continueOnError = false)
+            {
+                global::System.ArgumentNullException.ThrowIfNull(predicate);
+                return global::TrainerStudio.Core.Iteration.Collect(Where(predicate, maxItems), entry =>
+                {
+                    SetAt(entry.Index, value);
+                    return (entry.Index, value);
+                }, continueOnError: continueOnError, cancellation: Api.Cancellation);
+            }
         }
         """;
 }

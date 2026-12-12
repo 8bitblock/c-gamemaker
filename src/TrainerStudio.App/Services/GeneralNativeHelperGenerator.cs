@@ -91,6 +91,8 @@ public static class GeneralNativeHelperGenerator
         AddApi("Read", "T Read<T>(AddressRecipe recipe) where T : struct", "Reads a verified persistent numeric recipe through the current broker. " + RecipeLimit);
         AddApi("Set", "T Set<T>(AddressRecipe recipe, T value) where T : struct", "Writes a verified persistent numeric recipe and checks read-back. " + RecipeLimit);
         AddApi("FindDataExports", "IReadOnlyList<NativeDataExport> FindDataExports(string query = \"\", int offset = 0, int count = 50)", "Searches this executable's readable data exports offline. Each result includes its section and write permission.");
+        AddApi("AllDataExports", "IReadOnlyList<NativeDataExport> AllDataExports(string query = \"\")", "Returns every readable data export matching query without manual pagination.");
+        AddApi("ForEachDataExport", "IterationResult<NativeDataExport> ForEachDataExport(Action<NativeDataExport> action, string query = \"\", bool continueOnError = false)", "Iterates every matching data export and returns a composable result.");
         AddApi("ReadDataExport", "T ReadDataExport<T>(string name) where T : struct", "Reads a named data export from the matching executable. Supply its confirmed numeric type.");
         AddApi("SetDataExport", "T SetDataExport<T>(string name, T value) where T : struct", "Writes a named data export in a writable section and checks read-back. Confirm the exported variable's type and size first.");
         foreach (var group in groups)
@@ -127,7 +129,15 @@ public static class GeneralNativeHelperGenerator
                 "Get the exact packaged resource location, including container provenance and import/remap suffixes.", nameof(EngineProjectCatalog), "game.Project");
             AddApi("GetByResourcePath", "EngineProjectEntry GetByResourcePath(string resourcePath)",
                 "Get a resource by its exact engine path. Duplicate paths in different archives require GetByLocation; mount precedence is not guessed.", nameof(EngineProjectCatalog), "game.Project");
-            callableMethods += 5;
+            AddApi("All", "IReadOnlyList<EngineProjectEntry> All(string? kind = null, string query = \"\")",
+                "Returns every indexed resource matching optional kind and query without manual pagination.", nameof(EngineProjectCatalog), "game.Project");
+            AddApi("ForEach", "IReadOnlyList<EngineProjectEntry> ForEach(Action<EngineProjectEntry, int> action, string? kind = null, string query = \"\")",
+                "Iterates every matching resource in the catalog and returns all visited entries.", nameof(EngineProjectCatalog), "game.Project");
+            AddApi("SelectEntries", "IReadOnlyList<TResult> SelectEntries<TResult>(Func<EngineProjectEntry, TResult> selector, string? kind = null, string query = \"\")",
+                "Projects every matching catalog resource into a custom result list.", nameof(EngineProjectCatalog), "game.Project");
+            AddApi("WhereEntries", "IReadOnlyList<EngineProjectEntry> WhereEntries(Func<EngineProjectEntry, bool> predicate, string? kind = null)",
+                "Filters catalog resources with any custom predicate.", nameof(EngineProjectCatalog), "game.Project");
+            callableMethods += 9;
             index.Add(new(nameof(EngineProjectCatalog), "Kinds", "IReadOnlyList<EngineProjectKind> Kinds", true,
                 "Lists resource categories and counts for use with Find's kind filter.", binary.Module, Kind: "Property",
                 HelperSignature: "game.Project.Kinds", HelperName: "game.Project.Kinds"));
@@ -153,6 +163,12 @@ public static class GeneralNativeHelperGenerator
             AddApi("Describe", "UnrealSummary Describe()", "Discovers the engine layout (name pool, object array, property format) and reports the live object count.", unrealOwner, "game.Unreal");
             AddApi("FindObjects", "IReadOnlyList<UnrealObject> FindObjects(string className, string? nameContains = null, int offset = 0, int count = 50, bool includeDefaults = false)",
                 "Live objects whose class is or derives from className, e.g. \"PlayerController\" or a Blueprint class such as \"BP_Enemy_C\". Class defaults are skipped.", unrealOwner, "game.Unreal");
+            AddApi("AllObjects", "IReadOnlyList<UnrealObject> AllObjects(string className, string? nameContains = null, bool includeDefaults = false, int maxCount = 50000)",
+                "Auto-paginates every live object matching className and optional nameContains.", unrealOwner, "game.Unreal");
+            AddApi("ForEachObject", "IterationResult<UnrealObject> ForEachObject(string className, Action<UnrealObject, int> action, string? nameContains = null, bool includeDefaults = false, bool continueOnError = false, int maxCount = 50000)",
+                "Iterates every live object of className and runs your action, returning a composable IterationResult.", unrealOwner, "game.Unreal");
+            AddApi("SelectObjects", "IterationResult<TResult> SelectObjects<TResult>(string className, Func<UnrealObject, TResult> selector, string? nameContains = null, bool includeDefaults = false, Func<UnrealObject, bool>? where = null, bool continueOnError = false, int maxCount = 50000)",
+                "Collects and transforms every live object of className into a composable result.", unrealOwner, "game.Unreal");
             AddApi("FindObject", "UnrealObject? FindObject(string className, string? nameContains = null)", "The first live object of a class, or null.", unrealOwner, "game.Unreal");
             AddApi("GetObject", "UnrealObject GetObject(string nameOrPath, string? className = null)", "One object by exact name or full path name.", unrealOwner, "game.Unreal");
             AddApi("Properties", "IReadOnlyList<UnrealPropertyInfo> Properties(string className)", "Reflected properties of a loaded class or struct, including inherited ones.", unrealOwner, "game.Unreal");
@@ -167,10 +183,13 @@ public static class GeneralNativeHelperGenerator
             AddApi("GetText", "string GetText(string path)", "Reads any supported property as text, including names, strings, object paths and array counts.", objectOwner, "game.Unreal.Player");
             AddApi("GetObject", "UnrealObject? GetObject(string path)", "Follows an object reference property, e.g. Controller or Weapon.", objectOwner, "game.Unreal.Player");
             AddApi("Count", "int Count(string path)", "The element count of a TArray property.", objectOwner, "game.Unreal.Player");
+            AddApi("ReadArray", "IReadOnlyList<T> ReadArray<T>(string arrayPath, int maxElements = 4096) where T : struct", "Reads all scalar/enum/bool elements of a TArray property.", objectOwner, "game.Unreal.Player");
+            AddApi("ReadObjectArray", "IReadOnlyList<UnrealObject> ReadObjectArray(string arrayPath, int maxElements = 4096, bool includeNulls = false)", "Reads all object references in a TArray property.", objectOwner, "game.Unreal.Player");
+            AddApi("ForEachElement", "IterationResult<UnrealValue> ForEachElement(string arrayPath, Action<int, UnrealValue> action, int maxElements = 4096, bool continueOnError = false)", "Iterates every element of a TArray property by index.", objectOwner, "game.Unreal.Player");
             AddApi("Properties", "IReadOnlyList<UnrealPropertyInfo> Properties()", "This object's reflected properties with types and offsets.", objectOwner, "game.Unreal.Player");
             AddApi("IsA", "bool IsA(string className)", "True when the object's class is, or derives from, className.", objectOwner, "game.Unreal.Player");
             AddApi("AddressOf", "ulong AddressOf(string path)", "The property's current address, e.g. for a memory control. It changes when the object is recreated.", objectOwner, "game.Unreal.Player");
-            callableMethods += 15;
+            callableMethods += 21;
         }
         var exportTable = new NativeExportTable(binary.Module, binary.ImageSize,
             binary.Sections.Select(s => new NativeExportTable.Section(s.Name, s.Rva, s.VirtualSize, s.RawSize, s.Readable, s.Writable, s.Executable)).ToArray(),

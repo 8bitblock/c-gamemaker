@@ -1,3 +1,4 @@
+using System.Buffers;
 using System.Buffers.Binary;
 using System.Globalization;
 using System.Text;
@@ -77,6 +78,8 @@ public sealed class UnrealReflection
     private readonly Dictionary<ulong, string> names;
     private readonly Dictionary<(ulong Struct, ulong Name), IReadOnlyList<UnrealProperty>> properties;
     private readonly Dictionary<ulong, string> typeNames;
+    private readonly Dictionary<(ulong Type, string Name), bool> derivesCache;
+    private readonly Dictionary<ulong, IReadOnlyList<string>> classChains;
 
     public UnrealLayout Layout { get; }
 
@@ -84,6 +87,7 @@ public sealed class UnrealReflection
     {
         this.memory = memory; Layout = layout;
         names = shared?.names ?? []; properties = shared?.properties ?? []; typeNames = shared?.typeNames ?? [];
+        derivesCache = shared?.derivesCache ?? []; classChains = shared?.classChains ?? [];
     }
 
     /// <summary>Drops cached pages after a write so read-back observes the new value.</summary>
@@ -387,13 +391,23 @@ public sealed class UnrealReflection
         int value = BinaryPrimitives.ReadUInt16LittleEndian(header), length = Layout.CasePreservingNames ? value >> 1 : value >> 6;
         bool wide = (value & 1) != 0;
         if (length is < 1 or > 1024 || offset + prefix + 2 + length * (wide ? 2 : 1) > stride * NameOffsets) return false;
-        byte[] text = new byte[length * (wide ? 2 : 1)];
-        if (!Read(blockAddress + offset + prefix + 2, text)) return false;
-        string decoded = wide ? Encoding.Unicode.GetString(text) : Encoding.Latin1.GetString(text);
-        if (decoded.Any(char.IsControl)) return false;
-        name = number == 0 ? decoded : decoded + "_" + (number - 1).ToString(CultureInfo.InvariantCulture);
-        if (names.Count < 1_000_000) names[key] = name;
-        return true;
+        int byteLen = length * (wide ? 2 : 1);
+        Span<byte> stackBuf = stackalloc byte[512];
+        byte[]? rented = byteLen > stackBuf.Length ? ArrayPool<byte>.Shared.Rent(byteLen) : null;
+        try
+        {
+            Span<byte> text = rented is null ? stackBuf[..byteLen] : rented.AsSpan(0, byteLen);
+            if (!Read(blockAddress + offset + prefix + 2, text)) return false;
+            string decoded = wide ? Encoding.Unicode.GetString(text) : Encoding.Latin1.GetString(text);
+            if (decoded.Any(char.IsControl)) return false;
+            name = number == 0 ? decoded : decoded + "_" + (number - 1).ToString(CultureInfo.InvariantCulture);
+            if (names.Count < 1_000_000) names[key] = name;
+            return true;
+        }
+        finally
+        {
+            if (rented is not null) ArrayPool<byte>.Shared.Return(rented);
+        }
     }
 
     /// <summary>Reads an FName: comparison index and number, or comparison, display index and number when names preserve case.</summary>
@@ -429,10 +443,20 @@ public sealed class UnrealReflection
         ulong chunk = Pointer(Pointer(Layout.ObjectArray) + 8UL * (uint)chunkIndex);
         var result = new ulong[slots];
         if (chunk == 0) return result;
-        byte[] items = new byte[slots * size];
-        if (!memory.TryRead(chunk, items)) { for (int slot = 0; slot < slots; slot++) result[slot] = Pointer(chunk + (ulong)(slot * size)); return result; }
-        for (int slot = 0; slot < slots; slot++) result[slot] = BinaryPrimitives.ReadUInt64LittleEndian(items.AsSpan(slot * size));
-        return result;
+        int totalBytes = slots * size;
+        byte[] items = ArrayPool<byte>.Shared.Rent(totalBytes);
+        try
+        {
+            var span = items.AsSpan(0, totalBytes);
+            if (!memory.TryRead(chunk, span))
+            {
+                for (int slot = 0; slot < slots; slot++) result[slot] = Pointer(chunk + (ulong)(slot * size));
+                return result;
+            }
+            for (int slot = 0; slot < slots; slot++) result[slot] = BinaryPrimitives.ReadUInt64LittleEndian(span.Slice(slot * size));
+            return result;
+        }
+        finally { ArrayPool<byte>.Shared.Return(items); }
     }
 
     /// <summary>True when the object is still at its own slot in GUObjectArray, i.e. a live registered UObject.</summary>
@@ -466,9 +490,25 @@ public sealed class UnrealReflection
     /// <summary>True when <paramref name="type"/> is, or derives from, a class/struct with this name.</summary>
     public bool Derives(ulong type, string name)
     {
+        if (type == 0) return false;
+        var key = (type, name.ToLowerInvariant());
+        if (derivesCache.TryGetValue(key, out bool cached)) return cached;
+        bool matched = false;
         for (int depth = 0; type != 0 && depth < 64; depth++, type = SuperOf(type))
-            if (TryObjectName(type, out string current) && current.Equals(name, StringComparison.OrdinalIgnoreCase)) return true;
-        return false;
+            if (TryObjectName(type, out string current) && current.Equals(name, StringComparison.OrdinalIgnoreCase)) { matched = true; break; }
+        if (derivesCache.Count < 131_072) derivesCache[key] = matched;
+        return matched;
+    }
+
+    /// <summary>Cached class inheritance chain for a UClass/UStruct pointer, nearest first.</summary>
+    public IReadOnlyList<string> ClassChainOf(ulong type)
+    {
+        if (type == 0) return [];
+        if (classChains.TryGetValue(type, out var cached)) return cached;
+        var chain = new List<string>();
+        for (ulong current = type; current != 0 && chain.Count < 24; current = SuperOf(current)) chain.Add(ObjectName(current));
+        if (classChains.Count < 65_536) classChains[type] = chain;
+        return chain;
     }
 
     // ------------------------------------------------------------------ Properties

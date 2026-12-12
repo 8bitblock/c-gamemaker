@@ -28,6 +28,23 @@ public abstract class NativeCatalogGame(Type helperType)
         return Exports.Ordered.Where(item => item.Name.Contains(term, StringComparison.OrdinalIgnoreCase)).Skip(offset).Take(count).ToArray();
     }
 
+    /// <summary>Returns every readable data export matching <paramref name="query"/> without manual pagination.</summary>
+    public IReadOnlyList<NativeDataExport> AllDataExports(string query = "")
+    {
+        ArgumentNullException.ThrowIfNull(query);
+        string term = query.Trim();
+        return term.Length == 0
+            ? Exports.Ordered
+            : Exports.Ordered.Where(item => item.Name.Contains(term, StringComparison.OrdinalIgnoreCase)).ToArray();
+    }
+
+    /// <summary>Iterates every matching data export and returns a composable result for further processing.</summary>
+    public IterationResult<NativeDataExport> ForEachDataExport(Action<NativeDataExport> action, string query = "", bool continueOnError = false)
+    {
+        ArgumentNullException.ThrowIfNull(action);
+        return Iteration.ForEach(AllDataExports(query), (item, _) => action(item), continueOnError);
+    }
+
     /// <summary>Reads a scalar at the exact export name. Supply the type confirmed for the exported variable.</summary>
     public T ReadDataExport<T>(string name) where T : struct => Read<T>(Recipe<T>(name, write: false));
 

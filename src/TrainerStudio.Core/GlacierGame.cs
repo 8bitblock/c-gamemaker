@@ -25,6 +25,7 @@ public class GlacierGame
     public GlacierEntities Entities { get; }
     public string AccessInstructions => GlacierValidation.AccessInstructions;
     public GlacierResult Describe() => Call(GlacierOperation.Describe);
+    internal CancellationToken Cancellation => api.Cancellation;
     internal GlacierResult Call(GlacierOperation operation, GlacierEntitySelector? entity = null, string property = "", JsonElement? value = null,
         GlacierTransform? transform = null, string filter = "", int offset = 0, int count = 100, GlacierVector3? position = null)
     {
@@ -42,6 +43,22 @@ public sealed class GlacierEntities
     internal GlacierEntities(GlacierGame game) => this.game = game;
     /// <summary>Filters current entity names and native type names; pages contain at most 200 items.</summary>
     public GlacierResult List(string filter = "", int offset = 0, int count = 100) => game.Call(GlacierOperation.ListEntities, filter: filter, offset: offset, count: count);
+    /// <summary>Auto-paginates all matching entity snapshots up to <paramref name="maxCount"/>.</summary>
+    public IReadOnlyList<GlacierEntitySnapshot> All(string filter = "", int maxCount = 10_000) =>
+        Iteration.IteratePages(
+            (offset, limit) => List(filter, offset, limit).Entities,
+            pageSize: 200,
+            maxItems: maxCount,
+            cancellation: game.Cancellation);
+    /// <summary>Auto-paginates all matching entities as interactive <see cref="GlacierEntity"/> handles.</summary>
+    public IReadOnlyList<GlacierEntity> AllHandles(string filter = "", int maxCount = 10_000) =>
+        All(filter, maxCount).Select(Get).ToArray();
+    /// <summary>Iterates every matching entity, passing both its interactive handle and snapshot to <paramref name="action"/>.</summary>
+    public IterationResult<GlacierEntitySnapshot> ForEach(Action<GlacierEntity, GlacierEntitySnapshot> action, string filter = "", bool continueOnError = false, int maxCount = 10_000)
+    {
+        ArgumentNullException.ThrowIfNull(action);
+        return Iteration.ForEach(All(filter, maxCount), (snapshot, _) => action(Get(snapshot), snapshot), continueOnError, game.Cancellation);
+    }
     /// <summary>Resolves a logical ID again on each operation. It is not a retained native pointer.</summary>
     public GlacierEntity Get(GlacierEntitySelector selector) { game.ValidateSelector(selector); return new(game, selector); }
     public GlacierEntity Get(GlacierEntitySnapshot entity) => Get(entity.Selector);

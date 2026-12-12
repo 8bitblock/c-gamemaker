@@ -23,6 +23,10 @@ internal static class EngineProjectDiscovery
             ?? RgssProjectDiscovery.Read(profile.ExecutablePath, cancellation)
             ?? RenPyProjectDiscovery.Read(profile.ExecutablePath, cancellation)
             ?? SourceProjectDiscovery.Read(profile, cancellation)
-            ?? UnrealProjectDiscovery.Read(profile.ExecutablePath, cancellation);
+            ?? UnrealProjectDiscovery.Read(profile.ExecutablePath, cancellation)
+            ?? UnityProjectDiscovery.Read(profile.ExecutablePath, cancellation)
+            ?? BethesdaProjectDiscovery.Read(profile.ExecutablePath, cancellation)
+            ?? CryEngineProjectDiscovery.Read(profile.ExecutablePath, cancellation)
+            ?? DefoldProjectDiscovery.Read(profile.ExecutablePath, cancellation);
     }
 }

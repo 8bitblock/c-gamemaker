@@ -8,7 +8,7 @@ const { EventEmitter } = require('node:events');
 const { createRequire } = require('node:module');
 const { pathToFileURL } = require('node:url');
 const { normalizeFrame } = require('../drawing/frame.js');
-const { createDrawingRenderer } = require('../drawing/renderer.js');
+const { createDrawingRenderer, normalizeRenderOptions, renderPreviewViewport } = require('../drawing/renderer.js');
 
 const runId = '11111111-1111-1111-1111-111111111111', sessionId = '22222222-2222-2222-2222-222222222222';
 const secondRun = '33333333-3333-3333-3333-333333333333', secondSession = '44444444-4444-4444-4444-444444444444';
@@ -274,3 +274,66 @@ test('a slow renderer has one in-flight message and only the newest pending fram
   await h.time.advance(260); assert.equal(window.visible, false); assert.equal(window.messages.length, 2);
   h.overlay.dispose(); assert.equal(h.ipcMain.listenerCount('trainer:drawing-painted'), 0); assert.equal(h.time.timers.size, 0);
 });
+
+test('enhanced primitives validate cleanly and render with live options (opacity, scale, espStyle, outlines, grid)', () => {
+  const normalized = normalizeFrame({
+    width: 640,
+    height: 360,
+    lifetimeMilliseconds: 1200,
+    commands: [
+      { kind: 'cornerBox', x: 100, y: 80, width: 60, height: 110, color: '#EF4444', thickness: 2, cornerLength: 14, outline: true },
+      { kind: 'healthBar', x: 92, y: 80, width: 5, height: 110, current: 75, max: 100, color: '#22C55E' },
+      { kind: 'progressBar', x: 16, y: 16, width: 160, height: 12, current: 60, max: 100, color: '#38BDF8', text: 'Shield' },
+      { kind: 'crosshair', x: 320, y: 180, size: 10, gap: 4, color: '#22C55E', outline: true },
+      { kind: 'polygon', points: [{ x: 10, y: 10 }, { x: 40, y: 10 }, { x: 25, y: 40 }], color: '#FACC15', filled: true, opacity: 0.7 }
+    ]
+  });
+  assert.ok(normalized);
+  assert.equal(normalized.commands.length, 5);
+  assert.equal(normalized.commands[2].kind, 'progressBar');
+  assert.equal(normalized.commands[4].kind, 'polygon');
+
+  const opts = normalizeRenderOptions({ opacity: 0.65, scale: 1.5, espStyle: 'minimal', outlines: false, showGrid: false, fpsCap: 30 });
+  assert.deepEqual(opts, { opacity: 0.65, scale: 1.5, espStyle: 'minimal', outlines: false, showGrid: false, fpsCap: 30 });
+  assert.deepEqual(normalizeRenderOptions({ opacity: 99, scale: 0.1, espStyle: 'unknown', fpsCap: 999 }), {
+    opacity: 1, scale: 0.75, espStyle: 'auto', outlines: true, showGrid: true, fpsCap: 60
+  });
+
+  const calls = [];
+  const ctx = {
+    globalAlpha: 1,
+    save() { calls.push(['save']); },
+    restore() { calls.push(['restore']); },
+    setTransform(...a) { calls.push(['setTransform', ...a]); },
+    clearRect(...a) { calls.push(['clearRect', ...a]); },
+    createLinearGradient() { return { addColorStop() {} }; },
+    createRadialGradient() { return { addColorStop() {} }; },
+    beginPath() { calls.push(['beginPath']); },
+    closePath() { calls.push(['closePath']); },
+    moveTo(...a) { calls.push(['moveTo', ...a]); },
+    lineTo(...a) { calls.push(['lineTo', ...a]); },
+    stroke() { calls.push(['stroke']); },
+    fill() { calls.push(['fill']); },
+    fillRect(...a) { calls.push(['fillRect', ...a]); },
+    strokeRect(...a) { calls.push(['strokeRect', ...a]); },
+    arc(...a) { calls.push(['arc', ...a]); },
+    fillText(...a) { calls.push(['fillText', ...a]); },
+    measureText(t) { return { width: String(t).length * 7 }; }
+  };
+  const canvas = { width: 640, height: 360, getContext: () => ctx };
+  const stats = renderPreviewViewport(canvas, normalized, opts);
+  assert.equal(stats.commands, 5);
+  assert.equal(typeof stats.elapsedMs, 'number');
+  assert.ok(calls.some(c => c[0] === 'fillText' && c[1] === 'Shield'));
+  assert.ok(calls.some(c => c[0] === 'closePath'));
+  assert.equal(ctx.globalAlpha, 1);
+
+  // Full box style converts cornerBox into strokeRect
+  calls.length = 0;
+  renderPreviewViewport(canvas, {
+    width: 640, height: 360, lifetimeMilliseconds: 500,
+    commands: [{ kind: 'cornerBox', x: 50, y: 50, width: 40, height: 80, color: '#EF4444' }]
+  }, { espStyle: 'box', outlines: false, showGrid: false });
+  assert.ok(calls.some(c => c[0] === 'strokeRect' && c[1] === 50 && c[2] === 50 && c[3] === 40 && c[4] === 80));
+});
+

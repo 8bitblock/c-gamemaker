@@ -1,3 +1,4 @@
+using System.Buffers;
 using System.IO;
 using System.Reflection.PortableExecutable;
 using System.Security.Cryptography;
@@ -22,7 +23,7 @@ public static class NativeGameDetection
     private const int ReadBufferBytes = 1024 * 1024;
     private const string HunterReviewedSha256 = "33C8306E52C5541A5B87E4AF576F4149F3DA0C23B36775372EC6C41ADBAB73CA";
 
-    private sealed record Marker(string Text, byte[] Bytes);
+    private sealed record Marker(string Text, byte[] Bytes, string? EngineHint = null);
     private static readonly Marker[] Markers =
     [
         CreateMarker("ZHitman5"),
@@ -33,7 +34,16 @@ public static class NativeGameDetection
         CreateMarker("const class CRttiTypeId &__cdecl Rtti_GetTypeId<class CAnimalGroup>(const char *)"),
         CreateMarker("EnfusionBasedGame"),
         CreateMarker("Enfusion.timestamps.v1"),
-        CreateMarker(".?AVEnforceScriptContext@enf@@")
+        CreateMarker(".?AVEnforceScriptContext@enf@@"),
+        // Broad engine evidence markers (informational only; do not override NativeGameKind)
+        CreateMarker("/Script/CoreUObject", "Unreal Engine"),
+        CreateMarker("UnityPlayer", "Unity"),
+        CreateMarker("CrySystem", "CryEngine / O3DE"),
+        CreateMarker("TESObjectREFR", "Creation Engine"),
+        CreateMarker("via.Application", "RE Engine"),
+        CreateMarker("Frostbite", "Frostbite"),
+        CreateMarker("idTech", "id Tech"),
+        CreateMarker("Godot Engine", "Godot")
     ];
 
     public static NativeGameIdentity Detect(string executablePath, CancellationToken cancellation = default)
@@ -69,7 +79,7 @@ public static class NativeGameDetection
 
             var evidence = new List<string>();
             var found = FindMarkers(stream, headers, cancellation, out bool truncated);
-            for (int index = 0; index < found.Length; index++)
+            for (int index = 0; index < 9; index++)
                 if (found[index] is long offset)
                     evidence.Add($"{Markers[index].Text} at file offset 0x{offset:X} in readable, non-executable PE data.");
 
@@ -80,6 +90,12 @@ public static class NativeGameDetection
             var kind = architecture == NativeArchitecture.X64 && familyCount == 1
                 ? hitman ? NativeGameKind.HitmanGlacier : hunter ? NativeGameKind.TheHunterApex : NativeGameKind.ArmaReforgerEnfusion
                 : NativeGameKind.Native;
+            if (kind == NativeGameKind.Native)
+            {
+                for (int index = 9; index < Markers.Length; index++)
+                    if (found[index] is long hintOffset)
+                        evidence.Add($"Detected {Markers[index].EngineHint} marker ({Markers[index].Text}) at file offset 0x{hintOffset:X}.");
+            }
             if (truncated) evidence.Add("Identity marker scanning reached the 64 MiB non-executable data limit; detection is partial.");
             if (familyCount > 1) evidence.Add("Conflicting game-family markers were found; no engine-specific helper was selected.");
             else if (kind == NativeGameKind.Native)
@@ -102,58 +118,73 @@ public static class NativeGameDetection
         }
     }
 
-    private static Marker CreateMarker(string value) => new(value, Encoding.ASCII.GetBytes("\0" + value + "\0"));
+    private static Marker CreateMarker(string value, string? engineHint = null) => new(value, Encoding.ASCII.GetBytes("\0" + value + "\0"), engineHint);
 
     internal static string HashFile(FileStream stream, CancellationToken cancellation)
     {
         stream.Position = 0;
         using var hash = IncrementalHash.CreateHash(HashAlgorithmName.SHA256);
-        var buffer = new byte[ReadBufferBytes];
-        int count;
-        while ((count = stream.Read(buffer)) != 0)
+        var buffer = ArrayPool<byte>.Shared.Rent(ReadBufferBytes);
+        try
         {
-            cancellation.ThrowIfCancellationRequested();
-            hash.AppendData(buffer, 0, count);
+            int count;
+            while ((count = stream.Read(buffer, 0, ReadBufferBytes)) != 0)
+            {
+                cancellation.ThrowIfCancellationRequested();
+                hash.AppendData(buffer, 0, count);
+            }
+            return Convert.ToHexString(hash.GetHashAndReset());
         }
-        return Convert.ToHexString(hash.GetHashAndReset());
+        finally { ArrayPool<byte>.Shared.Return(buffer); }
     }
 
     private static long?[] FindMarkers(FileStream stream, PEHeaders headers, CancellationToken cancellation, out bool truncated)
     {
         var found = new long?[Markers.Length];
+        int remaining = Markers.Length;
         int overlap = Markers.Max(marker => marker.Bytes.Length) - 1;
-        var buffer = new byte[ReadBufferBytes + overlap];
+        var buffer = ArrayPool<byte>.Shared.Rent(ReadBufferBytes + overlap);
         long remainingBudget = MaximumIdentityScanBytes;
         truncated = false;
-        foreach (var section in headers.SectionHeaders)
+        try
         {
-            cancellation.ThrowIfCancellationRequested();
-            if (!section.SectionCharacteristics.HasFlag(SectionCharacteristics.MemRead) ||
-                section.SectionCharacteristics.HasFlag(SectionCharacteristics.MemExecute) || section.SizeOfRawData == 0) continue;
-            long raw = (uint)section.PointerToRawData, rawSize = (uint)section.SizeOfRawData;
-            if (section.VirtualSize < 0 || raw + rawSize > stream.Length)
-                throw new InvalidDataException("A PE data section extends outside the selected file.");
-            long length = section.VirtualSize == 0 ? rawSize : Math.Min(rawSize, section.VirtualSize);
-            if (length > remainingBudget) truncated = true;
-            length = Math.Min(length, remainingBudget);
-            remainingBudget -= length;
-            stream.Position = raw;
-            int carry = 0;
-            long consumed = 0;
-            while (consumed < length)
+            foreach (var section in headers.SectionHeaders)
             {
                 cancellation.ThrowIfCancellationRequested();
-                int count = (int)Math.Min(ReadBufferBytes, length - consumed);
-                stream.ReadExactly(buffer.AsSpan(carry, count));
-                var bytes = buffer.AsSpan(0, carry + count);
-                for (int index = 0; index < Markers.Length; index++)
-                    if (found[index] is null && bytes.IndexOf(Markers[index].Bytes) is int position && position >= 0)
-                        found[index] = raw + consumed - carry + position + 1;
-                consumed += count;
-                carry = Math.Min(overlap, bytes.Length);
-                bytes[^carry..].CopyTo(buffer);
+                if (remaining == 0 || remainingBudget == 0) break;
+                if (!section.SectionCharacteristics.HasFlag(SectionCharacteristics.MemRead) ||
+                    section.SectionCharacteristics.HasFlag(SectionCharacteristics.MemExecute) || section.SizeOfRawData == 0) continue;
+                long raw = (uint)section.PointerToRawData, rawSize = (uint)section.SizeOfRawData;
+                if (section.VirtualSize < 0 || raw + rawSize > stream.Length)
+                    throw new InvalidDataException("A PE data section extends outside the selected file.");
+                long length = section.VirtualSize == 0 ? rawSize : Math.Min(rawSize, section.VirtualSize);
+                if (length > remainingBudget) truncated = true;
+                length = Math.Min(length, remainingBudget);
+                remainingBudget -= length;
+                stream.Position = raw;
+                int carry = 0;
+                long consumed = 0;
+                while (consumed < length && remaining > 0)
+                {
+                    cancellation.ThrowIfCancellationRequested();
+                    int count = (int)Math.Min(ReadBufferBytes, length - consumed);
+                    stream.ReadExactly(buffer.AsSpan(carry, count));
+                    var bytes = buffer.AsSpan(0, carry + count);
+                    for (int index = 0; index < Markers.Length; index++)
+                    {
+                        if (found[index] is null && bytes.IndexOf(Markers[index].Bytes) is int position && position >= 0)
+                        {
+                            found[index] = raw + consumed - carry + position + 1;
+                            remaining--;
+                        }
+                    }
+                    consumed += count;
+                    carry = Math.Min(overlap, bytes.Length);
+                    bytes[^carry..].CopyTo(buffer);
+                }
             }
+            return found;
         }
-        return found;
+        finally { ArrayPool<byte>.Shared.Return(buffer); }
     }
 }
