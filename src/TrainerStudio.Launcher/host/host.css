@@ -8,39 +8,55 @@
 .host-nav-links {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  margin-left: auto;
+  gap: 20px;
   flex-shrink: 0;
   -webkit-app-region: no-drag;
 }
 
-.browser-hosted header {
-  gap: 16px;
+.titlebar .host-nav-links {
+  margin-left: auto;
+  margin-right: 14px;
 }
 
 .host-nav-links a {
+  position: relative;
   display: inline-flex;
   align-items: center;
-  padding: 4px 10px;
-  border-radius: 6px;
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  background: rgba(255, 255, 255, 0.04);
-  color: inherit;
+  padding: 4px 2px;
+  color: var(--muted, #9aa4b5);
   text-decoration: none;
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 500;
   line-height: 1.2;
   white-space: nowrap;
-  transition: background 120ms ease, border-color 120ms ease;
+  transition: color 140ms ease;
+}
+
+.host-nav-links a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -2px;
+  height: 2px;
+  border-radius: 2px;
+  background: transparent;
+  transition: background-color 140ms ease;
 }
 
 .host-nav-links a:hover {
-  background: rgba(255, 255, 255, 0.1);
-  border-color: rgba(255, 255, 255, 0.28);
+  color: var(--text, #eef1f6);
+}
+
+.host-nav-links a:hover::after {
+  background: color-mix(in srgb, var(--accent, #38bdf8), transparent 55%);
 }
 
 .host-nav-links a.active {
-  background: rgba(56, 189, 248, 0.16);
-  border-color: rgba(56, 189, 248, 0.5);
-  color: #f8fafc;
+  color: var(--text, #eef1f6);
+  font-weight: 600;
+}
+
+.host-nav-links a.active::after {
+  background: var(--accent, #38bdf8);
 }

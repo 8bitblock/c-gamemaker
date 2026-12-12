@@ -70,6 +70,8 @@ export interface TrainerProjectRecord {
     helperReference: string;
     helperPolicy: string;
   };
+  helpers: Array<{ id: string; name: string; engine: string }>;
+  adapters: Array<{ id: string; name: string; transport: string }>;
   controls: TrainerControlRecord[];
 }
 
@@ -160,8 +162,15 @@ function createDefaultProfiles(): TrainerProjectRecord[] {
         autoRebindOnGameUpdate: true,
         anchorCount: 48,
         helperReference: 'unreal-reflection-cached',
-        helperPolicy: 'symbolic-rebind-on-update'
+        helperPolicy: 'auto-rebind'
       },
+      helpers: [
+        { id: 'ue5-gobjects-helper', name: 'UnrealReflection.Cached.dll', engine: 'Unreal Engine 5' },
+        { id: 'ue5-camera-helper', name: 'PlayerCameraManager.Helper.dll', engine: 'Unreal Engine 5' }
+      ],
+      adapters: [
+        { id: 'ue5-dx12-adapter', name: 'InternalMenu.DX12.Native', transport: 'named-pipe' }
+      ],
       controls: [
         makeControl({
           id: 'ue5-esp-overlay',
@@ -230,8 +239,14 @@ function createDefaultProfiles(): TrainerProjectRecord[] {
         autoRebindOnGameUpdate: true,
         anchorCount: 36,
         helperReference: 'unity-il2cpp-discovery',
-        helperPolicy: 'symbolic-rebind-on-update'
+        helperPolicy: 'auto-rebind'
       },
+      helpers: [
+        { id: 'unity-il2cpp-helper', name: 'Starlight.Il2CppInterop.dll', engine: 'Unity IL2CPP' }
+      ],
+      adapters: [
+        { id: 'unity-dx11-adapter', name: 'InternalMenu.DX11.Native', transport: 'named-pipe' }
+      ],
       controls: [
         makeControl({
           id: 'unity-iterate-items',
@@ -281,8 +296,12 @@ function createDefaultProfiles(): TrainerProjectRecord[] {
         autoRebindOnGameUpdate: true,
         anchorCount: 29,
         helperReference: 'bethesda-plugin-catalog',
-        helperPolicy: 'symbolic-rebind-on-update'
+        helperPolicy: 'auto-rebind'
       },
+      helpers: [
+        { id: 'creation-catalog-helper', name: 'RealmArchive.Catalog.dll', engine: 'Creation Engine' }
+      ],
+      adapters: [],
       controls: [
         makeControl({
           id: 'creation-catalog-iter',
@@ -316,8 +335,14 @@ function createDefaultProfiles(): TrainerProjectRecord[] {
         autoRebindOnGameUpdate: true,
         anchorCount: 22,
         helperReference: 'native-cpp20-iteration-sdk',
-        helperPolicy: 'symbolic-rebind-on-update'
+        helperPolicy: 'auto-rebind'
       },
+      helpers: [
+        { id: 'native-exports-helper', name: 'CustomEngine.NativeExports.dll', engine: 'CryEngine / Native' }
+      ],
+      adapters: [
+        { id: 'cpp20-pipe-adapter', name: 'trainer_adapter.cpp ($iterate/$batch)', transport: 'named-pipe' }
+      ],
       controls: [
         makeControl({
           id: 'native-batch-iter',
@@ -423,7 +448,7 @@ function buildPreviewFrameFromCode(
     });
   }
   if (!hasAnyDraw || /ProgressBar/i.test(text)) {
-    const labelMatch = text.match(/ProgressBar\([^)]*"([^"]+)"/);
+    const labelMatch = text.match(/ProgressBar\([^;\n]*,\s*"([^"#\n]+)"\s*\)/);
     commands.push({
       kind: 'progressBar',
       x: 16,
@@ -450,7 +475,7 @@ function buildPreviewFrameFromCode(
     });
   }
   if (!hasAnyDraw || /Label|Text|draw\.text/i.test(text)) {
-    const labelMatch = text.match(/(?:Label|Text|draw\.text)\([^)]*"([^"]+)"/);
+    const labelMatch = text.match(/(?:Draw\.Label|Draw\.Text|draw\.text)\(\s*[^,\n]+,\s*[^,\n]+,\s*\$?"([^"\n]+)"/);
     commands.push({
       kind: 'text',
       x: 285 + shiftX,
@@ -514,7 +539,11 @@ export function createSeededWorkspaceState(options?: { persistPath?: string | nu
         state = {
           ...state,
           ...raw,
-          profiles: raw.profiles
+          profiles: raw.profiles.map(p => ({
+            ...p,
+            helpers: Array.isArray(p.helpers) ? p.helpers : [],
+            adapters: Array.isArray(p.adapters) ? p.adapters : []
+          }))
         };
       }
     } catch {
@@ -870,13 +899,85 @@ export function createSeededWorkspaceState(options?: { persistPath?: string | nu
             autoRebindOnGameUpdate: true,
             anchorCount: 12,
             helperReference: 'auto-discovery',
-            helperPolicy: 'symbolic-rebind-on-update'
+            helperPolicy: 'auto-rebind'
           },
+          helpers: [],
+          adapters: [],
           controls: []
         };
         state.profiles.unshift(profile);
         saveState();
         return profile;
+      }
+      case 'maker.project.save': {
+        const profile = findProfile(String(parameters.projectId || ''));
+        if (!profile) throw new Error('Project not found.');
+        if (typeof parameters.displayName === 'string' && parameters.displayName.trim()) {
+          profile.displayName = parameters.displayName.trim();
+        }
+        if (typeof parameters.executablePath === 'string' && parameters.executablePath.trim()) {
+          profile.executablePath = parameters.executablePath.trim();
+        }
+        if (typeof parameters.iconPath === 'string') {
+          profile.iconPath = parameters.iconPath.trim();
+        }
+        saveState();
+        return profile;
+      }
+      case 'maker.export.resilience': {
+        const profile = findProfile(String(parameters.projectId || ''));
+        if (!profile) throw new Error('Project not found.');
+        if (typeof parameters.autoRebindOnGameUpdate === 'boolean') {
+          profile.resilience.autoRebindOnGameUpdate = parameters.autoRebindOnGameUpdate;
+        }
+        if (typeof parameters.helperPolicy === 'string') {
+          profile.resilience.helperPolicy = parameters.helperPolicy;
+        }
+        saveState();
+        return {
+          manifest: {
+            autoRebindOnGameUpdate: profile.resilience.autoRebindOnGameUpdate,
+            helperReference: profile.resilience.helperReference,
+            helperPolicy: profile.resilience.helperPolicy,
+            anchors: Array.from({ length: profile.resilience.anchorCount }, (_, i) => `anchor_${i + 1}`),
+            autoReboundCount: 0
+          },
+          lastReport: null
+        };
+      }
+      case 'maker.export.simulateGameUpdate': {
+        const profile = findProfile(String(parameters.projectId || ''));
+        if (!profile) throw new Error('Project not found.');
+        const strict = !profile.resilience.autoRebindOnGameUpdate;
+        return {
+          manifest: {
+            autoRebindOnGameUpdate: profile.resilience.autoRebindOnGameUpdate,
+            helperReference: profile.resilience.helperReference,
+            helperPolicy: profile.resilience.helperPolicy,
+            anchors: Array.from({ length: profile.resilience.anchorCount }, (_, i) => `anchor_${i + 1}`),
+            autoReboundCount: strict ? 0 : 1
+          },
+          report: {
+            reexportRequired: strict,
+            summary: strict
+              ? `Strict mode detected a build hash change on ${profile.displayName}; re-export required.`
+              : `Rebound all ${profile.resilience.anchorCount} symbolic anchors on ${profile.displayName} in 14ms with zero re-export.`
+          }
+        };
+      }
+      case 'maker.project.readiness': {
+        const profile = findProfile(String(parameters.projectId || ''));
+        if (!profile) throw new Error('Project not found.');
+        return {
+          buildStatus: `Verified target executable (${profile.engine})`,
+          changes: `${profile.controls.length} controls ready · ${profile.resilience.anchorCount} symbolic anchors verified`,
+          blocker: null,
+          controls: profile.controls.map(c => ({
+            name: c.name,
+            change: 'Up to date',
+            readiness: 'Ready'
+          }))
+        };
       }
       case 'maker.project.restore': {
         const profile = findProfile(String(parameters.projectId || ''));

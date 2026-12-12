@@ -53,7 +53,7 @@
     },
     ready: async () => true,
     confirmClose: async () => true,
-    setHotkeys: async () => true,
+    setHotkeys: async () => [],
     showFolder: async () => true,
     openClassic: async () => {
       window.location.href = '/';
@@ -67,16 +67,17 @@
 
   window.addEventListener('DOMContentLoaded', () => {
     document.body.classList.add('browser-hosted');
-    const sidebarBrand = document.querySelector('.sidebar-head, .brand, header');
-    if (sidebarBrand && !document.getElementById('host-nav-links')) {
+    const slot = document.getElementById('host-nav-slot') || document.querySelector('header.app-header');
+    if (slot && !document.getElementById('host-nav-links')) {
       const nav = document.createElement('nav');
       nav.id = 'host-nav-links';
       nav.className = 'host-nav-links';
+      nav.setAttribute('aria-label', 'Workspace navigation');
       nav.innerHTML =
         '<a href="/">Launcher</a>' +
-        '<a href="/maker/" class="active">Maker</a>' +
-        '<a href="/guide">Guide</a>';
-      sidebarBrand.appendChild(nav);
+        '<a href="/maker/" class="active" aria-current="page">Maker</a>' +
+        '<a href="/guide">190-Module Guide</a>';
+      slot.appendChild(nav);
     }
   });
 })();

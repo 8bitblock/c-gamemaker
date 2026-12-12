@@ -133,13 +133,17 @@ function renderLibrary() {
   for (const item of profiles) {
     const icon = el('span', { class: 'project-art', ariaHidden: 'true' }, item.displayName.trim().slice(0, 1).toUpperCase() || '?');
     const running = state.processes.some(process => process.executablePath?.replaceAll('\\', '/').toLowerCase() === item.executablePath.replaceAll('\\', '/').toLowerCase());
+    const controlCountText = `${item.controls.length} ${item.controls.length === 1 ? 'control' : 'controls'}`;
+    const metaParts = item.archived
+      ? ['Archived', 'Restore project']
+      : [item.engine || 'Trainer project', controlCountText, ...(running ? ['Running'] : [])];
     const card = el('button', { class: 'project-tile' + (item.archived ? ' archived' : ''), title: item.executablePath,
       onclick: async () => {
         if (state.busy || state.portableBuilding) return;
         if (item.archived) {
           try { await call('maker.project.restore', { projectId: item.id }); await loadLibrary(); } catch { }
         } else await selectProject(item.id);
-      } }, icon, el('strong', {}, item.displayName), el('span', { class: 'project-meta' }, item.archived ? 'Archived · Restore project' : running ? '● Running' : `${item.controls.length} controls`));
+      } }, icon, el('strong', {}, item.displayName), el('span', { class: 'project-meta' + (running && !item.archived ? ' is-running' : '') }, metaParts.join(' · ')));
     card.dataset.projectId = item.id; card.setAttribute('aria-label', item.archived ? `Restore ${item.displayName}` : item.displayName);
     grid.append(card);
     if (api.projectIcon) {
@@ -255,6 +259,7 @@ function renderControls() {
   const current = project();
   const filterText = ($('control-search')?.value || '').trim().toLowerCase();
   const allControls = current?.controls || [];
+  if ($('controls-count')) $('controls-count').textContent = String(allControls.length);
   const visibleControls = filterText
     ? allControls.filter(c => `${c.name} ${c.hotkey || ''} ${c.kind}`.toLowerCase().includes(filterText))
     : allControls;
@@ -1726,6 +1731,33 @@ function wire() {
   $('draw-pos-reset').onclick = () => void refreshDrawingPreview({ posNudge: { reset: true } });
   $('parameter-inputs').addEventListener('input', () => scheduleLiveDrawingPreview());
   $('parameter-inputs').addEventListener('change', () => scheduleLiveDrawingPreview());
+  const toggleOutputBtn = $('toggle-output-pane');
+  if (toggleOutputBtn) {
+    toggleOutputBtn.onclick = () => {
+      const pane = $('output-pane');
+      if (!pane) return;
+      const collapsed = pane.classList.toggle('collapsed');
+      toggleOutputBtn.textContent = collapsed ? 'Expand' : 'Collapse';
+      toggleOutputBtn.setAttribute('aria-expanded', String(!collapsed));
+      requestAnimationFrame(() => editor?.layout?.());
+    };
+  }
+  const toolMenus = [...document.querySelectorAll('.tool-menu')];
+  for (const menu of toolMenus) {
+    menu.addEventListener('toggle', () => {
+      if (menu.open) {
+        for (const other of toolMenus) if (other !== menu) other.open = false;
+      }
+    });
+    menu.addEventListener('click', event => {
+      if (event.target.closest('.tool-menu-item')) menu.open = false;
+    });
+  }
+  document.addEventListener('click', event => {
+    for (const menu of toolMenus) {
+      if (menu.open && !menu.contains(event.target)) menu.open = false;
+    }
+  });
   for (const node of $('recipe-editor').querySelectorAll('input,select')) node.addEventListener('input', renderEditorState);
   window.addEventListener('keydown', event => {
     if (event.defaultPrevented || event.repeat) return;
