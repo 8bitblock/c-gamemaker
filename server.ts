@@ -1,7 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import express, { type Request, type Response } from 'express';
-import { createSeededWorkspaceState, type StudioChannel } from './web/studio-state.ts';
+import { createSeededWorkspaceState, type StudioChannel } from './src/TrainerStudio.Launcher/host/studio-state.ts';
 
 const APP_TITLE = 'Trainer Studio';
 const APP_DESCRIPTION =
@@ -9,7 +9,7 @@ const APP_DESCRIPTION =
 
 const ROOT_DIR = process.cwd();
 const LAUNCHER_ROOT = path.join(ROOT_DIR, 'src/TrainerStudio.Launcher');
-const WEB_PUBLIC_ROOT = path.join(ROOT_DIR, 'web/public');
+const HOST_BRIDGE_ROOT = path.join(LAUNCHER_ROOT, 'host');
 const MONACO_ROOT = path.join(ROOT_DIR, 'node_modules/monaco-editor');
 const GUIDE_HTML_PATH = path.join(ROOT_DIR, 'docs/trainer-module-guide.html');
 
@@ -30,8 +30,8 @@ function transformLauncherHtml(rawHtml: string): string {
     `<meta name="description" content="${escapeHtmlAttr(APP_DESCRIPTION)}">`,
     `<meta property="og:title" content="${escapeHtmlAttr(APP_TITLE)}">`,
     `<meta property="og:description" content="${escapeHtmlAttr(APP_DESCRIPTION)}">`,
-    `<link rel="stylesheet" href="/web-bridge/web-host.css">`,
-    `<script src="/web-bridge/launcher-bridge.js"></script>`
+    `<link rel="stylesheet" href="/host-bridge/host.css">`,
+    `<script src="/host-bridge/launcher-bridge.js"></script>`
   ].join('\n  ');
   html = html.replace(/(<meta name="viewport"[^>]*>)/i, `$1\n  ${headInjection}`);
   return html;
@@ -50,8 +50,8 @@ function transformMakerHtml(rawHtml: string): string {
     `<meta property="og:title" content="${escapeHtmlAttr(APP_TITLE)}">`,
     `<meta property="og:description" content="${escapeHtmlAttr(APP_DESCRIPTION)}">`,
     `<meta name="viewport" content="width=device-width, initial-scale=1">`,
-    `<link rel="stylesheet" href="/web-bridge/web-host.css">`,
-    `<script src="/web-bridge/maker-bridge.js"></script>`
+    `<link rel="stylesheet" href="/host-bridge/host.css">`,
+    `<script src="/host-bridge/maker-bridge.js"></script>`
   ].join('\n  ');
   html = html.replace(/(<meta charset="utf-8">)/i, `$1\n  ${headInjection}`);
   return html;
@@ -164,7 +164,7 @@ export function createStudioApp(options?: { persistPath?: string | null }) {
     res.send(launcherHtml);
   });
 
-  app.get(['/maker', '/maker/index.html'], (req: Request, res: Response) => {
+  app.get(['/maker', '/maker/', '/maker/index.html'], (req: Request, res: Response) => {
     if (req.path === '/maker') {
       const qs = req.originalUrl.includes('?') ? req.originalUrl.slice(req.originalUrl.indexOf('?')) : '';
       res.redirect(302, `/maker/${qs}`);
@@ -180,7 +180,7 @@ export function createStudioApp(options?: { persistPath?: string | null }) {
   });
 
   // Static asset directories
-  app.use('/web-bridge', express.static(WEB_PUBLIC_ROOT));
+  app.use('/host-bridge', express.static(HOST_BRIDGE_ROOT));
   app.use('/renderer', express.static(path.join(LAUNCHER_ROOT, 'renderer')));
   app.use('/maker', express.static(path.join(LAUNCHER_ROOT, 'maker')));
   app.use('/shared', express.static(path.join(LAUNCHER_ROOT, 'shared')));
