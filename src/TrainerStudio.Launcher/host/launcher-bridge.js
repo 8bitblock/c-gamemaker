@@ -42,8 +42,11 @@
     status: () => invoke('status'),
     drawingMode: value => invoke('drawingMode', value),
     reconnect: () => invoke('reconnect'),
-    maker: async id => {
-      const res = await invoke('maker', id ? { id } : {});
+    maker: async (id, tool) => {
+      const payload = {};
+      if (id) payload.id = id;
+      if (tool) payload.tool = tool;
+      const res = await invoke('maker', payload);
       if (res?.url) window.location.href = res.url;
       return res;
     },
@@ -68,18 +71,17 @@
 
   window.addEventListener('DOMContentLoaded', () => {
     document.body.classList.add('browser-hosted');
-    const titlebar = document.querySelector('.titlebar');
-    if (titlebar && !document.getElementById('host-nav-links')) {
+    const slot = document.getElementById('host-nav-slot') || document.querySelector('.titlebar');
+    if (slot && !document.getElementById('host-nav-links')) {
       const nav = document.createElement('nav');
       nav.id = 'host-nav-links';
       nav.className = 'host-nav-links';
+      nav.setAttribute('aria-label', 'Workspace navigation');
       nav.innerHTML =
-        '<a href="/" class="active">Launcher</a>' +
+        '<a href="/" class="active" aria-current="page">Launcher</a>' +
         '<a href="/maker/">Maker</a>' +
         '<a href="/guide">190-Module Guide</a>';
-      const controls = titlebar.querySelector('.window-controls');
-      if (controls) titlebar.insertBefore(nav, controls);
-      else titlebar.appendChild(nav);
+      slot.appendChild(nav);
     }
   });
 })();

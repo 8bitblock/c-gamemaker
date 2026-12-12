@@ -272,6 +272,80 @@ function iconNode(item, className) {
   else { const glyph = el('span', 'fallback-icon'); glyph.setAttribute('aria-hidden', 'true'); box.append(glyph); }
   return box;
 }
+function trainerCardMeta(item) {
+  const parts = [];
+  const runningCount = item.running?.length || 0;
+  if (runningCount > 0) parts.push(runningCount === 1 ? 'Running' : `${runningCount} running`);
+  if (Number.isFinite(item.controlCount)) parts.push(`${item.controlCount} ${item.controlCount === 1 ? 'control' : 'controls'}`);
+  if (item.engine) parts.push(item.engine);
+  if (!parts.length) parts.push(item.published === false ? 'Draft in Maker' : 'Ready to launch');
+  return parts.join(' · ');
+}
+let lastSidebarTrainersKey = '';
+function syncShellChrome() {
+  if (overlayMode) return;
+  const appTarget = $('app-target');
+  const appTargetDetail = $('app-target-detail');
+  if (appTarget && appTargetDetail) {
+    if (attached()) {
+      appTarget.textContent = `Attached · PID ${runtime.memory.processId}`;
+      appTargetDetail.textContent = detail?.name || runtime.memory.processName || 'Game process';
+    } else if (detail) {
+      appTarget.textContent = detail.name;
+      const matchCount = detail.matches?.length || 0;
+      appTargetDetail.textContent = matchCount ? `${matchCount} running · ready to attach` : 'Not attached';
+    } else {
+      const runningTotal = library.filter(t => t.running?.length > 0).length;
+      appTarget.textContent = 'No process attached';
+      appTargetDetail.textContent = library.length ? `${library.length} trainers · ${runningTotal} running` : 'Choose a trainer or attach a running game';
+    }
+  }
+  const libNav = $('sidebar-library-nav');
+  if (libNav) {
+    const onLibrary = !selected;
+    libNav.classList.toggle('active', onLibrary);
+    if (onLibrary) libNav.setAttribute('aria-current', 'page');
+    else libNav.removeAttribute('aria-current');
+  }
+  const profile = $('sidebar-profile');
+  if (profile) profile.textContent = detail ? detail.name : 'Choose a trainer to get started.';
+  const detailEngine = $('detail-engine');
+  if (detailEngine && detail) {
+    const item = library.find(x => x.id === selected);
+    const engineName = detail.engine || item?.engine;
+    detailEngine.textContent = engineName || (detail.published === false ? 'Draft trainer' : 'Published trainer');
+  }
+  const workspaceStatus = $('workspace-status');
+  if (workspaceStatus) {
+    if (connectionError) workspaceStatus.textContent = 'Connection lost · Click Reconnect';
+    else if (attached()) workspaceStatus.textContent = `Attached · ${detail?.name || 'Trainer'} (PID ${runtime.memory.processId})`;
+    else if (detail) workspaceStatus.textContent = `Inspecting · ${detail.name} (${detail.controls.length} controls)`;
+    else workspaceStatus.textContent = `Ready · ${library.length} ${library.length === 1 ? 'trainer' : 'trainers'}`;
+  }
+  const sidebarTrainers = $('sidebar-trainers');
+  if (sidebarTrainers) {
+    const key = library.map(item => `${item.id}:${item.name}:${item.running?.length || 0}:${item.id === selected ? 1 : 0}:${item.id === selected && attached() ? 1 : 0}`).join('|');
+    if (key !== lastSidebarTrainersKey) {
+      lastSidebarTrainersKey = key;
+      sidebarTrainers.replaceChildren(...library.map(item => {
+        const btn = el('button', 'sidebar-trainer-btn' + (item.id === selected ? ' active' : ''));
+        btn.type = 'button';
+        btn.dataset.sidebarTrainer = item.id;
+        btn.title = item.name;
+        const isLive = (item.running?.length || 0) > 0 || (item.id === selected && attached());
+        const dot = el('span', 'sidebar-trainer-dot' + (isLive ? ' on' : ''));
+        dot.setAttribute('aria-hidden', 'true');
+        const label = el('span', 'sidebar-trainer-name', item.name);
+        btn.append(dot, label);
+        btn.addEventListener('click', () => {
+          if (selected === item.id) return;
+          void action(() => openTrainer(item.id));
+        });
+        return btn;
+      }));
+    }
+  }
+}
 function renderLibrary() {
   const cards = $('cards'), focused = document.activeElement?.dataset.trainerId;
   const ids = new Set(library.map(item => item.id));
@@ -281,22 +355,30 @@ function renderLibrary() {
   let next = cards.firstElementChild;
   for (const item of library) {
     const { id, name, icon } = item;
+    const metaText = trainerCardMeta(item);
+    const isRunning = (item.running?.length || 0) > 0;
     let entry = libraryCards.get(id);
     if (!entry) {
       const card = el('button', 'game-card'); card.type = 'button'; card.dataset.trainerId = id;
       card.setAttribute('aria-label', name);
-      card.append(iconNode(item, 'game-icon'), el('h2', '', name));
+      const iconEl = iconNode(item, 'game-icon');
+      const titleEl = el('h2', '', name);
+      const metaEl = el('span', 'game-card-meta' + (isRunning ? ' is-running' : ''), metaText);
+      card.append(iconEl, titleEl, metaEl);
       card.addEventListener('click', () => action(() => openTrainer(id)));
-      entry = { card, name, icon }; libraryCards.set(id, entry);
+      entry = { card, name, icon, iconEl, titleEl, metaEl, metaText, isRunning }; libraryCards.set(id, entry);
     } else {
-      if (entry.name !== name) { entry.card.setAttribute('aria-label', name); entry.card.lastElementChild.textContent = name; entry.name = name; }
-      if (entry.icon !== icon) { entry.card.firstElementChild.replaceWith(iconNode(item, 'game-icon')); entry.icon = icon; }
+      if (entry.name !== name) { entry.card.setAttribute('aria-label', name); entry.titleEl.textContent = name; entry.name = name; }
+      if (entry.icon !== icon) { const nextIcon = iconNode(item, 'game-icon'); entry.iconEl.replaceWith(nextIcon); entry.iconEl = nextIcon; entry.icon = icon; }
+      if (entry.metaText !== metaText) { entry.metaEl.textContent = metaText; entry.metaText = metaText; }
+      if (entry.isRunning !== isRunning) { entry.metaEl.classList.toggle('is-running', isRunning); entry.isRunning = isRunning; }
     }
     if (entry.card !== next) cards.insertBefore(entry.card, next);
     next = entry.card.nextElementSibling;
   }
   if (focused && document.activeElement?.dataset.trainerId !== focused) libraryCards.get(focused)?.card.focus();
   applyLibrarySearch();
+  syncShellChrome();
 }
 function applyLibrarySearch() {
   const result = window.LauncherSearch?.applyLibrary($('cards'), library, $('game-search').value, $('running-filter').checked);
@@ -474,6 +556,7 @@ function updateConnection() {
   $('script-state').hidden = !attached() || !(currentRun && !currentRun.stale ? currentRun.status?.running : runtime.script?.running);
   $('stop-script').disabled = busy;
   updateControls();
+  syncShellChrome();
 }
 // Automatic reloads reuse their captured view; explicit opens start a new navigation.
 async function openTrainer(id, navigation = ++navigationVersion) {
@@ -500,6 +583,7 @@ async function openTrainer(id, navigation = ++navigationVersion) {
     $('control-count').textContent = detail.controls.length;
     $('published-at').textContent = item.publishedAt ? `Published ${new Date(item.publishedAt).toLocaleDateString()}` : '';
     renderControls(); $('library-view').hidden = true; $('detail-view').hidden = false;
+    syncShellChrome();
     await refreshStatus();
     if (currentView() && selected === id && !overlayMode) $('back').focus();
   } catch (error) { if (currentView()) throw error; }
@@ -1294,6 +1378,21 @@ function pickProcess(matches) {
   });
 }
 $('edit-maker').addEventListener('click', () => action(() => api.maker(selected)));
+$('open-maker-library')?.addEventListener('click', () => action(() => api.maker(selected || library[0]?.id || '')));
+$('sidebar-library-nav')?.addEventListener('click', () => {
+  if (!selected) return;
+  void action(async () => { if (runtime.memory?.attached) await api.detach(); showLibrary(); await refreshLibrary(); });
+});
+$('sidebar-quick-jump')?.addEventListener('click', () => {
+  if (selected) void focusControlSearch();
+  else { $('game-search')?.focus(); $('game-search')?.select(); }
+});
+for (const btn of document.querySelectorAll('[data-maker-tool]')) {
+  btn.addEventListener('click', () => {
+    const targetId = selected || library[0]?.id || '';
+    void action(() => api.maker(targetId, btn.dataset.makerTool));
+  });
+}
 $('back').addEventListener('click', () => action(async () => { if (runtime.memory?.attached) await api.detach(); showLibrary(); await refreshLibrary(); }));
 $('launch').addEventListener('click', () => isHustle()
   ? action(() => hustle.connect())
